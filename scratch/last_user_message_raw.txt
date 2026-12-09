@@ -1,0 +1,2400 @@
+<USER_REQUEST>
+coach attendance (Employee ID	Class ID	Class Name	Student Name	Entry Level	Study Level	Start Date	Total Session	Current Session	Remain Session	Attended	Absent	Reschedule	Reschedule by Coach	Reschedule by Student	Reschedule by Holiday	Reschedule by Axcela
+	AXA23522	Nguyễn Thị Thuý Hằng	Nguyễn Thị Thuý Hằng		CEFR-A2	01/01/2022	48	0	48	0	0	0	0	0	0	0
+	PBLB2-2600116	Dương Hoài Nhơn	N - Dương Hoài Nhơn	CEFR-B1	CEFR-B2	11/05/2026	160	139	21	123	16	70	1	64	1	4
+	PBLB1-2500134	N - Dương Hoài Nhơn	N - Dương Hoài Nhơn	CEFR-B1	CEFR-B1	25/08/2025	158	163	-5	160	3	70	7	61	2	0
+	PBLB1-2600183	Lưu Thị Thanh Thuý	Lưu Thị Thanh Thuý	CEFR-A2	CEFR-B1	11/05/2026	158	162	-4	152	10	50	5	40	2	3
+	PBLB1-2600254	Vũ Tae Hee RS	Tae Hee Vũ	CEFR-A2	CEFR-B1	07/09/2026	72	24	48	24	0	6	0	6	0	0
+	PBLA2-2500139	N - Vũ Tae Hee RS	Tae Hee Vũ	CEFR-A2	CEFR-A2	15/09/2025	72	85	-13	84	1	25	1	17	7	0
+	PBLB1-2500163	Trần Thị Mỹ Hạnh RS	N - Trần Thị Mỹ Hạnh	CEFR-A2	CEFR-B1	29/09/2025	72	72	0	72	0	27	3	18	6	0
+	PBLA2-2600238	Trần Thị Hồng Thuý RS	N - Trần Thị Hồng Thuý	CEFR-A1	CEFR-A2	09/03/2026	72	47	25	40	7	66	7	54	4	1
+	PBLB2-2500171	Lê Ngọc Hương Giang RS	Lê Ngọc Hương Giang	CEFR-B1	CEFR-B2	10/11/2025	72	40	32	40	0	47	10	25	6	6
+	PBLB1-2500180	N - Trần Thị Kim Minh RS	N - Trần Thị Kim Minh	CEFR-A2	CEFR-B1	10/11/2025	72	72	0	68	4	99	13	77	7	2
+	PBLB2-2500200	Đào Công Diễm Phúc	N - Đào Công Diễm Phúc	CEFR-B1	CEFR-B2	01/12/2025	160	131	29	131	0	86	7	63	8	8
+	PBLB1-2500217	Nguyễn Lâm Thu Hiền RS	N - Nguyễn Lâm Thu Hiền	CEFR-A2	CEFR-B1	15/12/2025	72	54	18	54	0	59	10	40	9	0
+	PBLB1-2600084	Võ Duy Sơn RS	N - Võ Duy Sơn	CEFR-A2	CEFR-B1	20/03/2026	72	72	0	72	0	39	14	20	4	1
+	PBLB1-2600235	Nguyễn Thị Thúy RS	Nguyễn Thị  Thúy	CEFR-A2	CEFR-B1	03/08/2026	72	38	34	38	0	16	0	15	1	0
+	PBLA2-2500236	Nguyễn Thị Thúy RS	Nguyễn Thị  Thúy	CEFR-A2	CEFR-A2	05/01/2026	72	71	1	71	0	20	4	6	10	0
+	PBLB1-2500238	Nguyễn Hải Nam RS	N - Nguyễn Hải Nam	CEFR-A2	CEFR-B1	05/01/2026	72	72	0	72	0	41	6	26	9	0
+	PBLB1-2500237	Nguyễn Thanh Duy	Nguyễn Thanh  Duy	CEFR-B1	CEFR-B1	13/04/2026	160	21	139	21	0	20	4	9	7	0
+	PBLA2-2600197	Đào Thị Trang	N - Đào Thị Trang	CEFR-A1	CEFR-A2	30/03/2026	162	85	77	68	17	65	0	55	8	2
+	PBLB1-2612026	Hoàng Tiến Đạt RS	Hoàng Tiến Đạt	CEFR-A1+	CEFR-B1	16/11/2026	72	0	72	0	0	0	0	0	0	0
+	PBLA2-2612025	Hoàng Tiến Đạt RS	Hoàng Tiến Đạt	CEFR-A1+	CEFR-A2	03/08/2026	36	43	-7	43	0	2	0	0	2	0
+	PBLA2-2600011	Lê Hoàng Hà RS	N - Lê Hoàng Hà	CEFR-A1	CEFR-A2	30/03/2026	72	68	4	66	2	32	1	24	5	2
+	PBLB1-2600009	Nguyễn Thái Quốc Nam RS	Nguyễn Thái Quốc Nam	CEFR-A2	CEFR-B1	26/01/2026	72	65	7	60	5	62	11	42	9	0
+	PBLA2-2600016	Lương Thị Thùy Trang RS	N - Lương Thị Thuỳ Trang	CEFR-A1+	CEFR-A2	02/03/2026	72	66	6	60	6	62	3	50	5	4
+	PBLB1-2600003	Lê Quỳnh Nga	N - Lê Quỳnh Nga	CEFR-A2	CEFR-B1	16/03/2026	158	158	0	158	0	40	2	26	8	4
+	PBLB1-2600019	Nguyễn Thuỵ Khả Nhi RS	Nguyễn Thuỵ Khả Nhi	CEFR-A2	CEFR-B1	02/03/2026	72	75	-3	75	0	20	5	9	6	0
+	PBLB1-2600026	Lê Trọng Dũng	N - Lê Trọng Dũng	CEFR-A2	CEFR-B1	23/02/2026	158	158	0	158	0	105	35	59	11	0
+	PBLB1-2600023	ĐInh Văn Nhân	N - Đinh Văn Nhân	CEFR-A2	CEFR-B1	09/03/2026	158	161	-3	156	5	81	20	42	12	7
+	PBLB1-2612024	Nguyễn Võ Thu Trâm RS	N - Nguyễn Võ Thu Trâm	CEFR-A2	CEFR-B1	16/03/2026	72	35	37	18	17	43	0	28	5	10
+	AXB2-2600010	Demo Customize Feature	Đặng Hằng		CEFR-A2+	06/04/2026	36	0	36	0	0	0	0	0	0	0
+	PBLA2-2600025	Trương Ngọc Thảo RS	N - Trương Ngọc Thảo	CEFR-A1	CEFR-A2	23/03/2026	72	73	-1	72	1	36	7	18	4	7
+	PBLA2-2600207	Lê Vũ Hải Ngân RS	Lê Vũ Hải  Ngân	CEFR-A1	CEFR-A2	20/04/2026	72	72	0	72	0	1	0	0	1	0
+	PBLB2-2600183	Trần Anh Vĩnh RS	N - Trần Anh Vĩnh	CEFR-B1	CEFR-B2	02/03/2026	72	70	2	50	20	21	2	14	5	0
+	PBLB1-2600184	Mori Kazuki RS	N - Mori Kazuki	CEFR-A2	CEFR-B1	30/03/2026	72	75	-3	75	0	27	3	19	5	0
+	PBLA2-2600214	Phạm Vũ Quyền RS	Phạm Vũ  Quyền	CEFR-A1	CEFR-A2	06/04/2026	72	57	15	56	1	36	2	25	6	3
+	PBLB1-2600012	Nguyễn Công Tuấn RS	Nguyễn Công  Tuấn	CEFR-A2	CEFR-B1	06/04/2026	72	72	0	72	0	15	5	5	4	1
+	PBLA2-2600208	Trần Nguyễn Nghĩa RS	Trần Nguyễn  Nghĩa	CEFR-A1	CEFR-A2	22/06/2026	60	60	0	60	0	4	0	2	2	0
+	PBLB1-2600197	Nguyễn Đắc Thịnh RS	Nguyễn Đắc  Thịnh	CEFR-A2	CEFR-B1	20/04/2026	72	72	0	62	10	29	3	23	3	0
+	PBLB2-2600216	Bùi Nguyễn Mai Trâm RS	Bùi Nguyễn Mai Trâm	CEFR-B1	CEFR-B2	13/04/2026	72	72	0	72	0	52	9	34	5	4
+	PBLB1-2600215	Lê Văn Tùng RS	Lê Văn  Tùng	CEFR-A2	CEFR-B1	06/04/2026	72	72	0	72	0	25	8	10	5	2
+	PBLB1-2600216	Võ Duy Khải RS	Võ Duy  Khải	CEFR-A2	CEFR-B1	06/04/2026	72	82	-10	82	0	18	6	7	5	0
+	PBLB1-2600196	Phan Sơn Tùng	Phan Sơn  Tùng	CEFR-A2	CEFR-B1	13/04/2026	158	158	0	158	0	58	20	28	10	0
+	AXB2-2600196	B2 Extended Class (4w)	Hà Lê Thanh  Thanh	CEFR-B1	CEFR-B2	01/04/2027	12	12	0	12	0	0	0	0	0	0
+	PBLB2-2600168	Hà Lê Thanh Thanh RS	Hà Lê Thanh  Thanh	CEFR-B1	CEFR-B2	13/04/2026	72	72	0	72	0	22	2	14	3	3
+	PBLB1-2600172	Trần Công Huân RS	Trần Công Huân	CEFR-A2	CEFR-B1	20/04/2026	72	31	41	28	3	48	5	36	5	2
+	PBLB1-2600173	Đặng Quốc Thịnh RS	Đặng Quốc  Thịnh	CEFR-A2	CEFR-B1	20/04/2026	72	72	0	71	1	25	0	19	5	1
+	PBLB1-2600208	Trần Thiên Long RS	Trần Thiên Long	CEFR-A2	CEFR-B1	09/11/2026	72	3	69	3	0	1	0	1	0	0
+	PBLA2-2600217	Trần Thiên Long RS	Trần Thiên Long	CEFR-A2	CEFR-A2	13/04/2026	60	60	0	60	0	21	6	8	6	1
+	PBLA2-2600171	Đỗ Hoàng Lộc Minh RS	Đỗ Hoàng Lộc  Minh	CEFR-A1	CEFR-A2	20/04/2026	72	72	0	72	0	11	0	7	4	0
+	PBLB2-2600249	Trần Thị Diễm Hương	Trần Thị Diễm Hương	CEFR-B1	CEFR-B2	24/08/2026	48	11	37	4	7	11	2	9	0	0
+	PBLB2-2600190	Trần Thị Diễm Hương	Trần Thị Diễm Hương	CEFR-B1	CEFR-B2	25/05/2026	160	26	134	14	12	60	2	48	0	10
+	PBLA2-2600212	Võ Thị Như Quỳnh	Võ Thị Như  Quỳnh	CEFR-A1	CEFR-A2	01/06/2026	162	162	0	162	0	51	2	47	2	0
+	PBLA2-2600213	Nguyễn Thị Minh Giang	Nguyễn Thị Minh  Giang	CEFR-A1	CEFR-A2	01/06/2026	162	162	0	162	0	28	6	20	2	0
+	PBLB2-2600113	Thái Minh Nghĩa RS	Thái Minh Nghĩa	CEFR-B1	CEFR-B2	11/05/2026	72	72	0	72	0	6	0	3	0	3
+	PBLB2-2600181	Trần Nguyễn Trâm Anh RS	Trần Nguyễn Trâm Anh	CEFR-B1	CEFR-B2	11/05/2026	72	56	16	52	4	28	7	20	0	1
+	PBLA2-2600020	Nguyễn Ngọc Thành	Nguyễn Ngọc Thành	CEFR-A1	CEFR-A2	04/05/2026	162	118	44	108	10	122	7	109	2	4
+	AXB1-2600210	B1 Extended Class (2w)	Đoàn Hồng  Vân	CEFR-A2	CEFR-B1	31/08/2027	0	6	-6	6	0	4	0	4	0	0
+	PBLB1-2600022	Đoàn Hồng Vân RS	Đoàn Hồng  Vân	CEFR-A2	CEFR-B1	23/04/2026	72	72	0	72	0	11	1	9	1	0
+	PBLA2-2600064	Nguyễn Thị Hương Giang RS	Nguyễn Thị Hương  Giang	CEFR-A1	CEFR-A2	01/06/2026	72	55	17	55	0	35	4	24	0	7
+	PBLB1-2600211	Đào Hoàng Điệp	Đào Hoàng  Điệp	CEFR-A2	CEFR-B1	01/06/2026	158	101	57	101	0	97	13	80	4	0
+	PBLB1-2600189	Tạ Đông Quân RS	Tạ Đông Quân	CEFR-A2	CEFR-B1	11/05/2026	72	62	10	62	0	23	1	11	4	7
+	PBLB1-2600187	Bùi Minh Hiền	Bùi Minh  Hiền	CEFR-A2	CEFR-B1	13/07/2026	158	125	33	125	0	29	0	26	3	0
+	AXA1-2600024	Dev-test app2	Huỳnh Châm		CEFR-A1	09/02/2026	60	0	60	0	0	0	0	0	0	0
+	PBLB2-2600019	Lê Thị Thân Thương	Lê Thị Thân Thương	CEFR-B1	BTB-B2	16/11/2026	72	2	70	2	0	0	0	0	0	0
+	PBLB2-2600191	Lê Thị Thân Thương	Lê Thị Thân Thương	CEFR-B1	CEFR-B2	25/05/2026	160	160	0	160	0	33	5	20	2	6
+	PBLB2-2600209	Phạm Thị Hương Giang RS	Phạm Thị Hương  Giang	CEFR-B1	CEFR-B2	22/06/2026	72	37	35	37	0	27	0	18	0	9
+	PBLB1-2600209	Lê Thị Hồng Hạnh RS	Lê Thị Hồng Hạnh	CEFR-A2	CEFR-B1	25/05/2026	72	64	8	64	0	24	6	13	3	2
+	PBLA1-2600065	Thái Hồng Duy RS	Thái Hồng Duy	CEFR-Beginner	CEFR-A1	08/06/2026	60	60	0	60	0	12	1	8	3	0
+	PBLA1-2600066	Thái Hồng Khang RS	Thái Hồng Khang	CEFR-Beginner	CEFR-A1	08/06/2026	60	54	6	50	4	18	2	14	2	0
+	PBLB1-2600066	Phạm Thị Thu Hà RS	Phạm Thị Thu Hà	CEFR-A2	CEFR-B1	01/06/2026	72	60	12	60	0	28	5	12	3	8
+	PBLA2-2600327	Trần Minh Trung RS	Trần Minh Trung	CEFR-Pre A1	CEFR-A2	18/01/2027	60	0	60	0	0	0	0	0	0	0
+	PBLA1-2600326	Trần Minh Trung RS	Trần Minh Trung	CEFR-Pre A1	CEFR-A1	09/11/2026	30	4	26	4	0	0	0	0	0	0
+	PBLA1-2600182	Trần Lê Hoàng RS	Trần Lê Hoàng	CEFR-Beginner	CEFR-A1	01/06/2026	60	38	22	36	2	27	4	19	2	2
+	PBLA1-2600067	Trần Thị Hồng Nhung RS	Trần Thị Hồng Nhung	CEFR-Beginner	CEFR-A1	08/06/2026	60	49	11	49	0	27	5	22	0	0
+	PBLA2-2600237	Trương Văn Tín Trà RS	Trương Văn Tín  Trà	CEFR-A1	CEFR-A2	08/06/2026	72	67	5	67	0	7	0	4	3	0
+	PBLB2-2600068	Đinh Trọng Đức RS	Đinh Trọng Đức	CEFR-B1	CEFR-B2	08/06/2026	72	65	7	65	0	21	1	19	1	0
+	PBLB2-2600278	Đặng Thị Cẩm Vân RS	Đặng Thị Cẩm  Vân	CEFR-B1	CEFR-B2	05/10/2026	72	18	54	18	0	1	0	1	0	0
+	PBLB1-2600178	Đặng Thị Cẩm Vân RS	Đặng Thị Cẩm  Vân	CEFR-B1	CEFR-B1	06/07/2026	36	36	0	36	0	2	0	0	2	0
+	PBLB2-2600188	Nguyễn Lam Anh	Nguyễn  Lam Anh	CEFR-B1	CEFR-B2	27/07/2026	72	31	41	28	3	18	0	16	0	2
+	PBLB2-2600014	Trần Đức Cảnh	Trần Đức Cảnh	CEFR-A2+	CEFR-B2	05/10/2026	160	48	112	48	0	10	0	10	0	0
+	PBLB1-2600013	Trần Đức Cảnh	Trần Đức Cảnh	CEFR-A2+	CEFR-B1	20/07/2026	80	80	0	80	0	33	4	26	3	0
+	PBLB2-2600186	Lê Ngọc Minh	Lê Ngọc Minh	CEFR-B1	CEFR-B1+	13/07/2026	80	80	0	80	0	22	0	18	4	0
+	PBLB1-2600011	Lê Tú Khanh	Lê Tú  Khanh	CEFR-A2	CEFR-B1	27/07/2026	158	77	81	77	0	67	9	53	4	1
+	PBLB1-2600227	Nguyễn Phi Giảng RS	Nguyễn Phi Giảng	CEFR-A2	CEFR-B1	03/08/2026	72	43	29	43	0	4	0	2	2	0
+	PBLA2-2600014	Nguyễn Thiên Triều RS	Nguyễn Thiên  Triều	CEFR-A1	CEFR-A2	03/08/2026	72	45	27	45	0	9	0	7	2	0
+	PBLB1-2600115	Huỳnh Trọng Huy	Huỳnh Trọng Huy	CEFR-A2	CEFR-B1	03/08/2026	158	113	45	113	0	23	6	14	2	1
+	PBLB1-2600237	Nguyễn Quang Trung Chính RS	Nguyễn Quang Trung Chính	CEFR-A2	CEFR-B1	03/08/2026	72	34	38	34	0	10	1	4	0	5
+	PBLA2-26000239	Nguyễn Thế Khương	Nguyễn Thế  Khương	CEFR-A1	CEFR-A2	03/08/2026	162	114	48	114	0	7	1	4	2	0
+	PBLB2-2600007	Lê Doãn Đăng Khoa RS	Lê Doãn Đăng  Khoa	CEFR-B1	CEFR-B2	24/08/2026	72	34	38	33	1	5	0	3	1	1
+	PBLB2-2600115	Đồng Thị Minh Phương 	Đồng Thị Minh  Phương	CEFR-B1+	CEFR-B2	24/08/2026	80	73	7	72	1	15	0	15	0	0
+	PBLB2-2600250	Đồng Thị Minh Phương	Đồng Thị Minh  Phương	CEFR-B1+	CEFR-B2	24/08/2026	80	34	46	34	0	29	0	25	0	4
+	PBLB1-2600262	Hồ Trung Nam RS	 Hồ Trung  Nam	CEFR-A2	CEFR-B1	21/09/2026	72	10	62	10	0	10	0	8	2	0
+	PBLA2-2600259	Khổng Văn Cường RS	Khổng Văn  Cường	CEFR-A1	CEFR-A2	21/09/2026	72	25	47	25	0	0	0	0	0	0
+	PBLA2-2600271	Nguyễn Ngọc Phương Thảo	Nguyễn Ngọc Phương Thảo	CEFR-A1	CEFR-A2	05/10/2026	162	40	122	40	0	26	0	24	0	2
+	PBLA2-2600260	Nguyễn Ngọc Phương Thảo	Nguyễn Ngọc Phương Thảo	CEFR-A1	CEFR-A2	14/09/2026	162	3	159	3	0	0	0	0	0	0
+	AXB1-2600061	Châm 2 (Test App - Booking)	Yến Nhi		CEFR-B1	07/09/2026	72	0	72	0	0	0	0	0	0	0
+	PBLB2-2600264	Trần Hải Hưng	Trần Hải Hưng	CEFR-A2+	CEFR-B2	28/12/2026	160	0	160	0	0	0	0	0	0	0
+	PBLB1-2600263	Trần Hải Hưng	Trần Hải Hưng	CEFR-A2+	CEFR-B1	21/09/2026	80	64	16	64	0	6	2	4	0	0
+	PBLB1-2600280	Bùi Thị Anh Đào RS	Bùi Thị Anh Đào	CEFR-A2	CEFR-B1	05/10/2026	72	18	54	18	0	3	0	3	0	0
+	PBLB2-2600270	Nguyễn Ngọc Lan RS	Nguyễn Ngọc  Lan	CEFR-A2+	CEFR-B2	04/01/2027	72	0	72	0	0	0	0	0	0	0
+	PBLB1-2600269	Nguyễn Ngọc Lan RS	Nguyễn Ngọc  Lan	CEFR-A2+	CEFR-B1	28/09/2026	36	21	15	21	0	5	1	4	0	0
+	PBLA1-2600287	Thạch Út Giàu RS	Thạch Út Giàu	CEFR-Pre A1	CEFR-A1	12/10/2026	30	15	15	15	0	3	0	2	0	1
+	PBLB2-2600274	Phạm Thuỷ Tiên	Phạm Thuỷ Tiên	CEFR-B1	CEFR-B2	05/10/2026	160	44	116	44	0	6	2	4	0	0
+	PBLA2-2600265	Trương Anh Dũng RS	Trương Anh Dũng	CEFR-A1	CEFR-A2	28/09/2026	72	19	53	19	0	5	1	4	0	0
+	PBLB1-2600297	Nguyễn Đức Lộc RS	Nguyễn Đức  Lộc	CEFR-A2+	CEFR-B1	19/10/2026	36	12	24	12	0	0	0	0	0	0
+	PBLB2-2600282	Nguyễn Văn Thuận RS	Nguyễn Văn  Thuận	CEFR-B1	CEFR-B2	05/10/2026	72	18	54	18	0	2	0	2	0	0
+	PBLA2-2600273	Phạm Thị Kim Vân RS	Phạm Thị Kim Vân	CEFR-A1	CEFR-A2	02/11/2026	72	6	66	6	0	0	0	0	0	0
+	PBLB1-2600271	Nguyễn Thị Thu Hường	 Nguyễn Thị Thu Hường	CEFR-A2	CEFR-B1	05/10/2026	158	38	120	38	0	20	0	20	0	0
+	PBLB2-2600281	Nguyễn Thế Lộc	Nguyễn Thế Lộc	CEFR-B1	CEFR-B2	05/10/2026	160	34	126	34	0	21	0	19	0	2
+	PBLB1-2600294	Hồ Đình Triều RS	Hồ Đình  Triều	CEFR-A2	CEFR-B1	19/10/2026	36	13	23	13	0	0	0	0	0	0
+	PBLA1-2600277	Nguyễn Thị Thu Trang RS	Nguyễn Thị Thu  Trang	CEFR-Beginner	CEFR-A1	05/10/2026	60	18	42	18	0	2	1	1	0	0
+	PBLA2-2600275	Lê Thanh Hoàng RS	Lê Thanh Hoàng	CEFR-A1	CEFR-A2	05/10/2026	72	18	54	18	0	1	1	0	0	0
+	PBLB2-2600301	Nguyễn Thuỵ Hoài Anh RS	Nguyễn Thuỵ Hoài Anh	CEFR-B1	CEFR-B2	19/10/2026	72	12	60	11	1	0	0	0	0	0
+	PBLA2-2600286	Lê Thị Bích	Lê Thị Bích	CEFR-A1	CEFR-A2	09/11/2026	162	8	154	8	0	0	0	0	0	0
+	PBLA1-2600323	Trần Thị Bích Ngọc RS	Trần Thị Bích  Ngọc	CEFR-Beginner	CEFR-A1	02/11/2026	60	6	54	6	0	1	0	1	0	0
+	PBLA2-2600289	Lương Khánh Linh RS	Lương Khánh Linh	CEFR-Beginner	CEFR-A2	08/03/2027	60	0	60	0	0	0	0	0	0	0
+	PBLA1-2600288	Lương Khánh Linh RS	Lương Khánh Linh	CEFR-Beginner	CEFR-A1	12/10/2026	60	15	45	15	0	6	2	4	0	0
+	PBLB1-2600316	Trần Hùng Phước RS	Trần Hùng  Phước	CEFR-A1+	CEFR-B1	05/07/2027	72	0	72	0	0	0	0	0	0	0
+	PBLA2-2600315	Trần Hùng Phước RS	Trần Hùng  Phước	CEFR-A1+	CEFR-A2	08/02/2027	60	0	60	0	0	0	0	0	0	0
+	PBLA1-2600314	Trần Hùng Phước RS	Trần Hùng  Phước	CEFR-A1+	CEFR-A1	30/11/2026	30	0	30	0	0	0	0	0	0	0
+	PBLA1-2600293	Nguyễn Trung Huy RS	Nguyễn Trung Huy	CEFR-Pre A1	CEFR-A1	19/10/2026	30	12	18	12	0	0	0	0	0	0
+	PBLB1-2600306	Trần Hoàng Phúc	Trần Hoàng Phúc	CEFR-A2	CEFR-B1	26/10/2026	158	24	134	24	0	0	0	0	0	0
+	PBLA2-2600296	Nguyễn Thị Hải Châu RS	Nguyễn Thị Hải Châu	CEFR-Pre A1	CEFR-A2	04/01/2027	60	0	60	0	0	0	0	0	0	0
+	PBLA1-2600295	Nguyễn Thị Hải Châu RS	Nguyễn Thị Hải Châu	CEFR-Pre A1	CEFR-A1	19/10/2026	30	12	18	12	0	6	0	6	0	0
+	PBLA2-2600299	Vũ Thị Thu Hiền RS	Vũ Thị Thu  Hiền	CEFR-A1+	CEFR-A2	19/10/2026	36	12	24	12	0	0	0	0	0	0
+	PBLA2-2600318	Nguyễn Thị Tuyết Ngọc RS	Nguyễn Thị Tuyết Ngọc	CEFR-A1	CEFR-A2	02/11/2026	60	6	54	6	0	0	0	0	0	0
+	PBLA2-2600311	Lương Thị Ngọc Hà RS	Lương Thị Ngọc  Hà	CEFR-A1+	CEFR-A2	26/10/2026	30	10	20	10	0	1	0	1	0	0
+	PBLB1-2600313	Đặng Ngọc Tiến	Đặng Ngọc  Tiến	CEFR-A2	CEFR-B1	26/10/2026	158	18	140	18	0	12	0	10	0	2
+	PBLB2-2600319	Lê Thị Huyền Trang	Lê Thị Huyền  Trang	CEFR-B1	CEFR-B2	09/11/2026	160	8	152	8	0	0	0	0	0	0
+	PBLB1-2600324	Hồ Thị Nhi RS	Hồ Thị Nhi	CEFR-A2+	CEFR-B1	02/11/2026	36	6	30	6	0	0	0	0	0	0
+	PBLA2-2600331	Nguyễn Thị Mỹ Tính RS	Nguyễn Thị Mỹ  Tính	CEFR-A1	CEFR-A2	23/11/2026	72	0	72	0	0	0	0	0	0	0
+	PBLA1-2600328	Nguyễn Thu Hương RS	Nguyễn Thu Hương	CEFR-Beginner	CEFR-A1	09/11/2026	60	2	58	2	0	4	0	4	0	0
+	PBLB1-2600330	Phạm Hoàng Nguyên Huy RS	Phạm Hoàng Nguyên  Huy	CEFR-A2+	CEFR-B1	16/11/2026	36	0	36	0	0	0	0	0	0	0
+	PBLB2-2600062	Nguyễn Văn Thạnh RS	Nguyễn Văn Thạnh	CEFR-B1	CEFR-B2	01/06/2026	72	61	11	61	0	14	2	11	1	0
+	ADAB1-2500104	Nguyễn Văn Thạnh	Nguyễn Văn Thạnh	CEFR-B1	CEFR-B1	30/06/2025	158	158	0	158	0	77	11	62	4	0
+	ADAA2-2400007	Nguyễn Văn Thạnh	Nguyễn Văn Thạnh	CEFR-B1	CEFR-A2	09/09/2024	162	170	-8	166	4	64	18	28	16	2
+	DMA2-2400002	Nguyễn Văn Thạnh	Nguyễn Văn Thạnh	CEFR-B1	CEFR-A2	30/07/2024	162	1	161	1	0	0	0	0	0	0
+	PBLB2-2600279	Nguyễn Bảo Gia	N - Nguyễn Bảo Gia	CEFR-A2	CEFR-B2	12/10/2026	80	21	59	21	0	17	0	17	0	0
+	AXA2-2400219	Nguyễn Bảo Gia	N - Nguyễn Bảo Gia	CEFR-A2	CEFR-A2	14/10/2024	162	0	162	0	0	0	0	0	0	0
+	PBLB2-2600173	Nguyễn Thị Trang Giang	Nguyễn Thị Trang Giang	CEFR-B1	CEFR-B2	21/09/2026	160	67	93	67	0	18	1	17	0	0
+	PBLB1-26000253	Phạm Thị Sơn RS	Madam Sơn	CEFR-A2	CEFR-B1	24/08/2026	72	5	67	5	0	13	0	13	0	0); teach feedbakc (Class ID	Class Name	Study Level	Start Date	Lesson	Strengths	Language Use - Need to improve	Language Use - How to improve	Pronunciation - Need to improve	Pronunciation - How to improve	Vocabulary
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	1	Mr. Nhon was aware of making complete sentences. He could also imitate the correct pronunciation of some words, such as the -ed ending /d/. Moreover, he formed correct third conditional sentences for the given prompts, and applied one expression (“That's a valid argument but…”) in the debate activity.	"Make decisions
+I decided to…
+The scenery was breathtakingly beautiful.
+If Anna had prepared well, she wouldn’t have missed out on her dream job."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Breathtaking, Promote, Beneficial, Event, Particular, Route, Prepared /d/, Perspective, Argument.	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"- Previous: We discussed this topic in our previous meeting.
+- Propose: I propose we finalize the project details before scheduling the team meeting.
+- Breathtaking: The scene was one of breathtaking beauty.
+- Force: She forced herself to be polite to them."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	2	Mr. Nhon did an amazing job pronouncing every final sound of each word, and he was willing to practice the -ed ending sounds of verbs. Moreover, he proactively asked questions to clarify a variety of contexts in which certain words can be used, such as “relocate,” “surroundings,” and “move out of.”	"- I arrived at work late, then I realized that I had forgotten my laptop.
+- I had to go to the interview, however, I left the house late.
+- I left my belongings behind because I didn’t want to waste everyone’s time looking for them.
+- It doesn’t mention (not “It’s not mention”)
+- Why don’t we use…? (not “Why we don’t use…?)"	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronuciation of these words: Missed /st/, Spilled /d/, Adjust, Area, Permanently.	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"- Short-term memory: I need to repeat the new phone number out loud so my short-term memory doesn't let me forget it before I dial.
+- Leave something behind: I was in such a rush to catch my flight, I accidentally left my passport behind on the kitchen counter.
+- Make a mistake: I made a careless mistake on the test.
+- Especially:
+"
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	3	Mr. Nhon was able to understand all types of advanced passive voice and proactively asked questions to clarify some points that were not clear to him. Moreover, he tried to rephrase one of his ideas using the passive voice structure after he had understood the grammar.	"- It is less popular than the previous bank.
+- My request for a promotion has been rejected recently.
+- I graduated from university 4 years ago.
+- She is believed to live in London now."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Overwhelmed /d/, Machine, Been, Explore, Explode, Written, Inaccurate, Resigned /d/, Believed /d/, Recently.	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"Get familiar with: I need to get familiar with the new rules before starting my job.
+Charge my phone: I have to charge my phone because the battery is almost empty.
+Overwhelmed: She felt overwhelmed by the amount of homework she had to finish.
+Scope of work: The manager explained the scope of work clearly to the new staff.
+Recently: I have recently moved to a new apartment near my office.
+Due to: The flight was delayed due to bad weather."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	4	Mr. Nhon was able to form three correct sentences using the three types of comparison with the teacher's guidance. Moreover, he proactively asked for different ways to express certain thoughts in Vietnamese, and was aware that there are not always equivalent structures in English.	"My work finishing time is very close to the start of my English class.
+I have a good job but I still wear old clothes.
+My current position is very good, so I get a high salary.
+
+I have a lot of memories from my former company, and they are precious.
+Even though people make fun of me, I still eat a lot.
+Although I have been laughed at by other people, I still eat a lot.
+This is the exercise that I hate the most.
+The view is breathtaking.
+I looked out over the city and enjoyed the breathtaking view.
+Working in a highly collaborative team makes me feel more comfortable than working alone.
+Working in a company that values innovation is not as stable as working in a company that values structure and routine.
+I will outperform other people in the company.
+The more relationships we have, the sooner we succeed."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Clothes, Machine, As /z/.	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"Mood: I am in a good mood today because the weather is nice.
+Work remotely: Many people now work remotely from home using their computers.
+Old-fashioned: My grandfather still wears an old-fashioned hat every day.
+Out-of-date: This phone is out-of-date, so it cannot run new apps.
+Innovation: The company introduced a new innovation that makes the product faster.
+Stable: She wants a stable job that gives her a regular income.
+Go through: He had to go through many problems before he found success."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	5	Mr. Nhon was able to apply the present perfect tense in one sentence and could distinguish between the simple past and present perfect tenses. Moreover, he proactively asked to clarify the meaning of expressions that sounded strange to him, such as “He sings beautifully.”	"- I travelled on the ocean last week with a camera, and it helped me take a picture of a moving turtle.
+- Multitasking drains my energy. However, when I accomplish all my tasks, I feel very satisfied.
+- I learn a lot from my mistakes when I reflect on my work and my life.
+- When I was a senior officer, my line manager often assigned me the task of training new employees. At first, it took up a lot of my time.
+- When I was a senior officer, my line manager often assigned me to train new hires. Initially, it was quite time-consuming.
+- Recently, I was assigned a mentee on my team, and this has been quite a challenge for me. However, I'm sure my line manager did this because they wanted to prepare me for a higher position."	"You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.
+"	You can practice the pronunciation of these words: Caught, Accomplish, Multitask, Prioritize, Reflect. 	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"Put off: I had to put off my trip because of the bad weather.
+Postpone: They decided to postpone the meeting until next week.
+Delay: The flight was delayed due to heavy rain.
+Bring up: She brought up an interesting idea during the discussion.
+Beautifully: He sings beautifully.
+Assign: Two senior detectives were assigned to investigate the case."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	6	Mr. Nhon did well in recalling the three types of conditionals and was able to form several sentences using the mixed type. He also used some new words from the lesson to describe the given pictures with the teacher’s guidance. In addition, he managed to use one linking word and imitate the pronunciation of words correctly.	"It depends on whether it is the working day or the weekend.
+How long have you lived here?
+If he were more responsible, he would accomplish a lot of things excellently.
+If I save more money, I will have enough for a new mobile phone.
+If she had taken that job, she would be getting promoted now.
+If she had been more focused on her fitness last year, she would be slim at the moment.
+If he had eased into the morning, he would feel more relaxed now.
+If he had slept earlier last night, he would have had more time to read the newspaper this morning.
+If I had slept earlier, I would have had more time to get ready the next morning.
+If I had gone to bed earlier, I would have more time to get ready this morning.
+If I had planned my day better, I would have more time to complete my tasks efficiently today."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Bought, Hypothetical, Were, Variety, Showing, Prepared /d/. 	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"As per: As per the teacher’s instructions, we finished the homework before class.
+Variety: This restaurant offers a variety of dishes, including vegetarian options."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	7	Mr. Nhon has shown good progress in fluency and sentence building. One area to improve is grammar control when speaking faster. By slowing down a little, he can avoid small grammar mistakes and make his sentences clearer and more accurate.	"- I can sometimes use the automation system, but the majority of my tasks are manual.
+- It makes me (not “It make me”)
+- The KPI assessment was completed by the team.
+- The factory must have run into electrical problems."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Responsibility, Implement, Associate /əˈsəʊsiət/	"Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/
+"	"The majority of: The majority of employees in the company prefer flexible working hours.
+Foreign language: Learning a foreign language can help you communicate with people from different cultures."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	8	Mr. Nhon was eager to learn new words to express his thoughts. Moreover, he quickly grasped the complexity of the use and structure of the reporting verbs.	"- I don't follow any religion.
+- I'm not religious.
+- My wish was fulfilled.
+- I don't think I'm superstitious.
+- I believe Ba Pagoda is spiritually powerful because my prayers have been answered / have come true.
+- Listen to her music (not “Hear her music”)
+- The manager insisted that his employees should work efficiently during office hours, as long as they reached their KPIs."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Marriage, Revealed /d/. 	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"Used to: I used to play football after school, but now I don’t.
+Sacred: This temple is sacred to many people in the village.
+Pray: Every morning, she prays for her family’s health.
+Advertisement: I saw an advertisement for a new phone on TV.
+Bride and groom: The bride and groom are smiling happily at their wedding.
+Deny: He denied breaking the window, but nobody believed him.
+Emphasize: The teacher emphasized the importance of doing homework every day.
+No matter: No matter how hard it is, I will keep studying English."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	9	Mr. Nhon could quickly understand the use and structure of advanced relative clauses, and distinguish between the main ideas and the relative clause in a sentence. Moreover, he was finally able to understand reduced relative clauses, though he might need more exposure to these structures.	"I remember the day on which we met.
+That’s the company to which we applied.
+The moment at which she arrived was very emotional.
+This is the project on which they were working.
+I really admire the engineer by whom this idea was created.
+The person leading the session is very experienced.
+The proposals rejected will be reviewed again.
+The report written by the intern impressed the manager.
+The employee having completed the task left early.
+The ideas being discussed are innovative."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Download, Admire, Experienced /st/, Intern (noun – stress the 1st syllable)	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"Whom: The teacher asked the students whom they admired the most.  
+Experienced: She is an experienced tour guide who knows many historical sites.  "
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	10		You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	11	Mr. Nhon understood the new grammar points and was able to form a sentence using a modal verb and a mixed conditional, which was good. Moreover, he was willing to learn other grammar rules outside of the lesson and grasped the point quite quickly.	"I feel overwhelmed.
+I want to learn English as fast as I can.
+If I decided to work every weekend, I wouldn’t be able to travel with my friends or spend time with my family.
+I think retiring early or late is not a problem.
+I found the event interesting.
+If Anna had been more confident, she might have a higher position now."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Absorb, Decide, Caught, Studied /d/	"Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/
+"	"Adapt to: You need to adapt to a new working environment quickly.
+Motivation: Good motivation helps you finish your tasks on time.
+Retire: My uncle plans to retire at the age of sixty.
+Overwhelming: The task felt overwhelming."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	12	Mr. Nhon did a very good job with the Midterm Speaking Check. He was able to organize his ideas clearly and elaborate on each answer. Moreover, his use of grammar and vocabulary was noticeably more accurate compared to Day 1. He also communicated naturally with both the mock examiner and his partner.	"Good points
+1. You used a good range of vocabulary to express your ideas. For example, you used words and phrases such as “successful person,” “career ladder,” “KPI,” “pros and cons,” and “history.” 
+2. You developed your answers with relevant ideas and examples. For example, when talking about your mother, you explained your childhood and why she is important to you. You also gave reasons for choosing a traditional market and studying with a teacher. 
+3. You communicated with the examiner and your partner quite naturally. For example, you asked “You know Spiderman?” and gave reactions such as “Yeah, the private time.” This gives a sense of friendliness and openness and helps you engage with your partner. 
+Areas for improvement
+1. Try to use more accurate grammar, especially when using longer and more complex sentences. For example, say “I haven’t lived with my mother for a long time” instead of “I haven’t live with my mother a long time.” 
+2. Use more linking words and fillers to make your ideas clearer and smoother. For example, you can use “Moreover…,” “Nevertheless…,” “For example…,” “Let me think…” or “Let me gather my thoughts…” to organize your ideas and reduce hesitation. 
+3. Try to invite your partner's opinions to create a two-way conversation. When you have a chance to listen to others, respond to their ideas and ask follow-up questions. For example: “I agree with you. What do you think about this?” This will help you maintain and develop the interaction more effectively. "	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Certificate, Coast, Special, History, Pyramid.	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"- Strengthen: I support my team in achieving our KPIs and contribute to strengthening UOB’s brand in Vietnam.
+- MBA degree: She decided to pursue an MBA degree to advance her career.
+- Sphynx: During her trip to Egypt, she admired the Sphynx, the famous statue with a lion’s body and a human head."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	13	Mr. Nhon understood the new grammar points and the teacher’s corrections very quickly. He was able to pronounce some -ed endings accurately and remembered to use “would” in the result clause of hypothetical sentences.	"I wish the world would not have illness.
+Focus on (not “Focus in”).
+Impact something (not “Impact to something”).
+That would cause the temperature to rise.
+Something causes something else + to verb.
+If there were no illness in the world…
+If I were to have unlimited…
+I wish I had a lot of money this year.
+Supposing AI replaced many jobs, I would still work in my bank because I think AI just replaces operational jobs such as IT or Admin, but the sales team has to work face to face with customers to help the company earn money."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: War, World, Own, Abroad, Temperature, Degree, Replaced /st/, Change, Chance.	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"War: Many people hope that war will never happen again.
+Directly: You can talk directly to your teacher if you have a question.
+Optimistic: She is optimistic about finding a new job soon.
+Replace: We need to replace the old computer with a new one.
+Keep up with: It is hard to keep up with all the new technology.
+Exist: Dinosaurs no longer exist, but scientists study their fossils.
+Mental well-being: When people are free from illness, they tend to be happier and have better mental well-being."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	14	Mr. Nhon was able to convert several informal sentences into formal ones correctly. Moreover, he was also able to use some linking words effectively, such as however and honestly.	It seems that the email has been sent to the wrong address.	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Colleague /g/, Stakeholder, Realize, Recently	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"Ad hoc – We had an ad hoc meeting to solve the urgent problem.
+Scheduled meeting – Our scheduled meeting will start at 9 a.m. tomorrow.
+People's Committee – The People's Committee decided to build a new park.
+Rarely – She rarely goes out on weekdays because she is busy.
+Resolve – The manager tried to resolve the conflict between two teams.
+Take something into account – We must take the weather into account when planning the trip."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	15	Mr. Nhon improved his fluency through chit-chatting about reality shows on TV. In the lesson, he demonstrated the ability to absorb new grammar structures and knew how to correct his sentences in order to use the mixed conditional type. Moreover, he understood the use of various linking words and was able to form two sentences that included both a linking word and a mixed conditional.	"I like season 3 more than season 2, but season 1 is still the best.
+I’m not a big fan of season 2 — it’s not my taste.
+
+If you hadn’t managed your time effectively, you would be burned out now.
+Everyone can be bad at something.
+
+If I had tried to learn English more seriously, I would have been promoted to a higher position in my company.
+Nevertheless, I don’t give up and keep trying hard to improve my English day by day and level up my position."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Type, Taste, Special, Cause, Sequence, Consequently, Agenda	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"Pop music: I usually listen to pop music when I want to relax after work.
+Make me impressed: Her presentation really made me impressed because she spoke clearly and confidently.
+Be good/bad at something: I am good at playing football, but I am bad at cooking.
+Tolerate: It is hard to tolerate noisy neighbors when you are trying to study."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	16	Mr. Nhon has developed a very good habit of using linking words when expressing himself (e.g., First, Secondly, and Last but not least). Moreover, he quickly grasped the use of more advanced linking words and enthusiastically discussed the use of some common idioms. The class went smoothly and was enjoyable.	"I don't know if I can use the camera on my phone properly.
+(if = liệu rằng) So, I decided to turn it off.
+Most importantly, you should be confident when talking to new people. Don't be shy. They won't bite!"	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Leg /g/, Own, Ball, Fluently, Consequently	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"Put words in my mouth — Don't put words in my mouth; I never said that I disliked the new policy.
+Watch your mouth — You should watch your mouth when you talk to your manager.
+Own — She owns a small company that sells handmade products.
+Most importantly — Most importantly, you should stay calm and listen carefully.
+Put off — We had to put off the meeting until next Monday.
+Fluently — She can speak English fluently after working with international clients for several years.
+Prepare yourself — You should prepare yourself to talk to new people.
+Despite — She was good at physics despite the fact that she found it boring."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	17	Mr. Nhon spent time chatting in English on a wide range of topics and we both enjoyed the conversations and discussions. He also learned some ways of expressions along the way. Moreover, he discovered different meanings of verbs followed by a gerund and an infinitive.	"I'm quick to catch on to new trends on social media.
+I registered for the basic English communication class yesterday.
+I’ve never forgotten to check my bank account on the 20th every month.
+It's not worth my money."	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Register, Wednesday, Malaysia, China	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	"Survive: Many animals can survive in the desert with very little water.
+Debt: He is trying to pay off his debt before starting a new business.
+Interest: Interest rates have risen by 1%.
+Annoying: The loud noise from the street is really annoying when I study.
+In my mind: In my mind, traveling is the best way to relax and learn new things."
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	18		You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.	You can practice the pronunciation of these words: Relative clauses, Wrote.	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.
+PBLB2-2600116	Dương Hoài Nhơn	CEFR-B2	11/05/2026	19	He could apply "The way I see it" to express his opinion in a given situation. Besides, he showed clear fluency in the Speaking Checkpoint 3 speeches, which were organized using a number of appropriate linking words.	"Refer to A as B:
+Generation Z in Vietnam usually refers to traveling as a way to heal and relax."	"You can try using these expressions in your daily conversations. Pay attention to grammatical mistakes and topic-related vocabulary that you can apply.
+"	You can practice the pronunciation of these words: Presentation, Colleague /g/.	Please check the pronunciation on online dictionaries, for example, https://www.oxfordlearnersdictionaries.com/	Linking words: Therefore, Moreover, Additionally (= In addition), However, In contrast (ở hướng ngược lại thì), On the one hand – On the other hand
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	1	He is dedicated to learn and improve himself.             	He is able to produce simple sentence with minor errors.	                                                     	He has learned to be aware of the ending sounds and correct it himself.	                                                     	He has a certain amount of vocabulary to express what he wants.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	2	He is enthusiatic to learn .                                           	He can make sentences correctly, but he should try to use more complete ideas instead of short answers.	He can practice by adding details such as reasons, examples, or feelings when answering a question	His pronunciation is clear and easy to understand, but he needs to pay attention to the ending sounds (like -s, -ed	He can improve by reading aloud slowly, recording his voice, and checking for missing sounds.	He knows some useful words, but he should try to use new words from class more often in his speaking.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	3	He is willing to learn at his own pace.                            	He can express his ideas, but sometimes sentences are incomplete or word order is not natural.	He should use more linking words (e.g., first, because, however, finally) to make his speaking/writing more connected.	His pronunciation is mostly clear, but some words are not stressed correctly.	He needs to work on word stress (e.g., pho-to-graphy vs. pho-to-grapher) and sentence intonation to sound more natural.	He uses basic vocabulary well, but often repeats the same words.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	4	The student shows a positive attitude toward learning and participates actively in class. They are able to understand instructions well and try to apply new concepts during practice.	The student has a good grasp of basic grammar structures and can form simple sentences accurately.	Try writing short daily journals or practicing speaking in full sentences to improve fluency and sentence variet	Their pronunciation is generally clear and understandable. 	: Practice with tongue twisters, shadowing (repeating after recordings), and focusing on word stress and intonation for more natural speech.	The student has a developing vocabulary and can use familiar words effectively in communication. Expanding their range of words and expressions will help them become more precise and confident in expressing ideas.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	5	He tries his best to learn.                            	Still made mistakes in term of words structure in a sentence.	                                                        	He has great pronunciation, able to catch up the sounds perfectly.	                                                        	Able to understand the words but still struggle to use them in speech.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	6	He is a quick learner.                                                                 	He often makes mistakes with tenses, sentence structure, and word order.	                                                                     	His pronunciation is understandable but sometimes unclear due to missing final sounds or incorrect stress.	                                                                     	He can use basic words to communicate simple ideas but often repeats the same expressions.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	7	He paid a lot of efforts to learn.                              	He uses simple sentence structures correctly most of the time.	He should review verb tenses and linking words to make his speech more natural and connected.	His pronunciation is generally understandable. He needs to pay more attention to word stress and ending sounds to improve 	He needs to pay more attention to word stress and ending sounds to improve clarity. Listening and repeating short English videos can help.	He has a basic vocabulary for everyday topics. He should keep learning new words and try to use them in his sentences to expand his range.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	8	He is enthusiatic to learn.                                                    	He uses a range of basic grammar structures correctly, though there are still some occasional errors with verb tenses and sentence order. 	With more practice, his accuracy and fluency will continue to improve.	His pronunciation is generally clear, and he is becoming more confident when speaking.	Paying more attention to word stress and intonation will make his speech sound more natural and fluent.	He has a good range of everyday vocabulary and is able to use new words learned in class. 
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	9	He is doing great.                                                                  	He has been improved.                                     	                                                         	He has been improved.                                     	                                                         	He has been improved.                                     
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	10	                                                                                                              	                                                                                                              	                                                                                                              	                                                                                                              	                                                                                                              	                                                                                                              
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	11	You participate actively in class and communicate your ideas clearly. You understand new structures quickly and use workplace vocabulary with growing confidence. Your willingness to speak helps you improve fast.	You sometimes make mistakes with Non-defining Relative Clauses, especially with punctuation and using “who/which/where” correctly. You also mix tenses when using the Present Perfect Continuous. Some workplace words are understood but not used accurately.	"Try to build longer sentences and pay attention to the commas in non-defining clauses. Practice choosing the correct relative pronoun by asking yourself: “Is this about a person, a thing, or a place?”
+For the Present Perfect Continuous, think about the timeline: Has the action continued until now?
+Review new workplace words by creating short example sentences or using them in quick voice notes to build fluency."	Some long workplace words and connected sentences sound unclear, especially when speaking quickly.	Practice saying longer phrases slowly, then increase speed. Shadow short audio clips to improve rhythm and stress. Record yourself saying new vocabulary and compare it with a model to adjust difficult sounds.	"Vocabulary – Need to improve
+
+You know many workplace terms but don’t always use them confidently in real communication.
+
+Vocabulary – How to improve
+
+Review vocabulary by grouping words into topics (e.g., meeting, tasks, tools). Use the new words in short sentences every day. Try quick activities like describing your day using 3–5 new terms to make them more automatic."
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	12	Anh Nhơn participates well and can explain his money habits clearly. He shows good understanding of gerunds as subjects and uses them appropriately in simple sentences. He can also use several money-related phrasal verbs correctly during guided speaking tasks.	Sometimes hesitates when choosing the correct gerund structure or phrasal verb.	Practice short sentences using gerunds as subjects (e.g., Saving money is important) and review the 7 phrasal verbs through quick daily examples.	Clearer stress on phrasal verbs and smoother linking in longer explanations.	Repeat each phrasal verb slowly (e.g., cut back on, save up, pay off) and practice saying them in short, natural sentences.	Good recall of money-related vocabulary and phrasal verbs. Continue practicing new expressions in structured speaking tasks to increase accuracy and confidence.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	13	Anh Nhơn can talk about workplace tasks clearly and naturally. He uses training- and instruction-related collocations and phrasal verbs appropriately, which helps his speaking sound more professional.	Using participle clauses accurately and confidently in longer sentences.	Using participle clauses accurately and confidently in longer sentences.	Generally clear and understandable, with good workplace intonation. Minor improvement is needed in stress when speaking longer or more complex sentences.	Practice reading model sentences aloud and marking stress points before speaking.	Good use of collocations and phrasal verbs related to training and instructions. Continue expanding workplace expressions and reuse them in speaking tasks to improve fluency and confidence.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	14	Anh Nhơn can use the Past Perfect to describe earlier past actions in short stories and applies advanced quantifiers with reasonable accuracy. He uses travel-related vocabulary well and can organize ideas clearly when telling a story.	Accuracy and flexibility when combining Past Perfect with other past tenses in longer sentences.	Practice retelling short travel stories and focus on linking events clearly (what happened first vs. later).	Needs to improve final sounds, especially past tense endings and plural forms. Sometimes final sounds are dropped, which can affect clarity.	Practice ending sounds slowly (e.g., worked, planned, trips, flights) and repeat short sentences aloud to build accuracy.	"Listening
+
+Need to improve:
+Listening comprehension needs a lot of practice, especially understanding details and sequence of events.
+
+How to improve:
+Listen to short travel-related audios or videos and practice noting key words (places, times, actions). Repeating and shadowing short clips will help."
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	15	Anh Nhơn understands the meaning and use of modals of probability (must, might, could, can’t) and can apply passive voice structures in both the present and past tenses during guided practice. He can discuss workplace quality issues and give basic explanations using appropriate vocabulary.	He is a little slow when choosing the correct tense and part of speech while speaking, which sometimes affects accuracy and fluency.	Practice short, focused speaking drills that combine modals and passive voice (e.g., “The problem might be caused by…”). Reviewing sentence patterns before speaking will help speed up processing.	Generally clear, but final sounds and sentence stress can be improved to make explanations more precise.	Practice reading model sentences aloud, focusing on verb endings and stressed words.	Good use of workplace-related vocabulary. Continue expanding collocations used to describe causes, problems, and solutions to sound more natural and professional.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	16	Anh Nhơn understands how to use modals of obligation to talk about workplace rules and responsibilities. He can form present perfect continuous sentences to describe recent routines with guidance. He also uses key B1 workplace collocations appropriately in familiar contexts.	Accuracy and speed when combining modals and present perfect continuous in spontaneous speaking.	Practice short speaking tasks about daily work routines and rules, focusing on sentence structure and verb forms.	Generally clear, but final sounds can be clearer in longer sentences.	Slow down slightly and focus on pronouncing final consonant sounds when speaking.	Good basic workplace vocabulary. Continue expanding collocations and using them in full sentences to increase fluency.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	17	"Can report statements and questions using reported speech with generally correct tense shifts and appropriate reporting verbs.
+Uses workplace-related phrasal verbs such as bring up, point out, follow through, and sum up effectively in both speaking and writing.
+Writes short conference summary emails with clear structure and a suitable professional tone.
+Delivers spoken summaries of key ideas from meetings with understandable organisation."	"Consistency in tense shifts and pronoun changes in reported speech.
+Accuracy and natural use of phrasal verbs in more complex sentences.
+Fluency when summarising information orally."	"Practise transforming direct speech into reported speech with different time references.
+Recycle target phrasal verbs in short role-plays and follow-up writing tasks.
+Plan key points before speaking to improve clarity and confidence."	"Sentence stress and intonation when delivering spoken summaries.
+Clear pronunciation of multi-word verbs in connected speech."	"Practise reading aloud short meeting summaries.
+Do guided speaking drills focusing on chunking information.
+Record short summaries and self-check for clarity."	"Adequate range of workplace-related vocabulary for B1 level.
+Can expand range by learning common collocations used in meetings and emails."
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	18	"Can use the Future Perfect tense to describe changes in future homes in guided speaking and writing tasks.
+Applies linking words of contrast (e.g., however, while, whereas) to compare present and future situations.
+Expresses ideas clearly using appropriate B1-level vocabulary and common phrasal verbs."	"Consistency and accuracy when using the Future Perfect in longer sentences.
+Greater variety of linking words in extended responses.
+Fluency when speaking without preparation."	"Practise building sentences using timelines to plan tense choice.
+Recycle linking words of contrast in short comparison tasks.
+Prepare key points before speaking to improve confidence and clarity."	Sentence stress and intonation in future-focused descriptions.	"Practise reading aloud short comparison texts.
+Use chunking techniques to improve flow.
+Record short spoken descriptions and self-evaluate delivery."	"Adequate vocabulary for describing homes and future changes.
+Can improve fluency by expanding collocations related to housing and lifestyle. "
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	19	Mr Nhon demonstrates a good understanding of the Second Conditional and is able to express imagined or ideal life situations with clear ideas. He participates actively in discussions and shows good effort when sharing personal opinions about lifestyle and goals. His use of topic-related vocabulary is appropriate for B1 level, and he can communicate his ideas in a logical way.	"Increase accuracy and consistency when forming Second Conditional sentences.
+Use linking words of addition more naturally to connect ideas in longer responses.
+Expand sentence variety to avoid repeating similar structures."	"Practice building longer answers using “If I were…, I would…” with different verbs and contexts.
+Complete short speaking tasks that require using at least two linking expressions (e.g., besides, in addition to).
+Do sentence-combining exercises to improve flow and coherence."	"Improve fluency when producing longer conditional sentences.
+Strengthen sentence stress in multi-clause responses."	"Practice reading conditional sentences aloud with attention to rhythm.
+Record short responses about ideal life situations and review pacing and clarity."	Mr Nhon can use B1 vocabulary related to lifestyle, goals, and values appropriately. To progress further, he should actively reuse new words such as self-sufficient, minimalist, and purposeful in speaking tasks to build confidence and automaticity.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	20	Mr Nhơn participates actively in class and shows a good understanding of the lesson objectives. He is able to use passive voice structures in guided activities and can communicate everyday situations clearly. He also demonstrates awareness of how question tags are used to confirm information and keep conversations natural and polite.	"Increase accuracy when using different passive voice forms, especially perfect and future passive.
+Use question tags more confidently and naturally in spontaneous speaking.
+Combine passive structures and question tags more smoothly when expressing complaints or concerns."	"Practice transforming active sentences into passive forms using different tenses.
+Do short dialogue exercises focusing on question tags in everyday conversations.
+Engage in role-play activities about making polite complaints in services or daily situations."	"Improve fluency when producing longer sentences with multiple grammar structures.
+Strengthen sentence stress when asking question tags."	"Practice reading short complaint dialogues aloud.
+Record short conversations and focus on natural rhythm and clear question tag pronunciation."	Mr Nhơn shows an adequate range of vocabulary related to everyday situations and services. Continuing to expand expressions for polite complaints and problem-solving will help him communicate more effectively and confidently.
+PBLB1-2500134	N - Dương Hoài Nhơn	CEFR-B1	25/08/2025	21	Mr Nhơn shows good engagement in class and demonstrates a clear understanding of the lesson objectives. He is able to express ideas about past experiences and participates actively in roleplays and speaking tasks. He shows good effort when using new structures and vocabulary, and is willing to reflect on personal situations using English.	"Use the Third Conditional more accurately and consistently when talking about past regrets and missed opportunities.
+Apply phrasal verbs more naturally in conversation.
+Expand sentence variety when expressing reflections and personal experiences."	"Practice forming sentences using “If I had…, I would have…” in different contexts.
+Do speaking tasks that require using target phrasal verbs in real-life situations.
+Engage in storytelling and reflection activities to build more complex responses."	"Improve fluency when producing longer sentences with complex structures.
+Strengthen sentence stress in conditional sentences."	"Practice reading model sentences aloud with attention to rhythm and pauses.
+Record short reflections and review clarity and pacing."	Mr Nhơn demonstrates an appropriate range of vocabulary for B1 level. Continuing to practice and reuse common phrasal verbs in speaking tasks will help him communicate more naturally and confidently.
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	1	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work.	- Please pay attention to the usages and structures of past perfect. 	"- Here are the usages and structures of past perfect:
+Structure
+S + had + V3 (past participle)
+Example: She had left before I arrived.
+
+Negative
+S + had not (hadn’t) + V3
+Example: I hadn’t seen him before.
+
+Questions
+Had + S + V3?
+Example: Had they finished the work?
+
+Usages: an action happened before another past action
+show order in the past"	- You made no errors in this pronunciation section. 	- Keep up the good work and continue peforming at your level. 	"- Please learn these new words:
+1. memorable (adj) /ˈmemərəbl/
+→ easy to remember
+Example: It was a memorable trip.
+
+2. unforgettable (adj) /ˌʌnfəˈɡetəbl/
+→ impossible to forget
+Example: We had an unforgettable experience.
+
+3. point in time (phrase) /pɔɪnt ɪn taɪm/
+→ a specific moment
+Example: At that point in time, I felt lost.
+
+4. milestone (n) /ˈmaɪlstəʊn/
+→ an important achievement or stage
+Example: Graduating was a major milestone.
+
+5. reflect (v) /rɪˈflekt/
+→ to think carefully about something
+Example: I reflected on my mistakes.
+
+6. reflection (n) /rɪˈflekʃn/
+→ careful thought or consideration
+Example: The trip gave me time for reflection.
+
+7. overcome (v) /ˌəʊvəˈkʌm/
+→ to successfully deal with difficulties
+Example: She overcame many obstacles.
+
+8. insight (n) /ˈɪnsaɪt/
+→ deep understanding
+Example: The book gave me new insights.
+
+9. learn the hard way (idiom)
+/lɜːn ðə hɑːd weɪ/
+→ learn through difficult experience
+Example: He learned the hard way.
+
+10. turn out (v) /tɜːn aʊt/
+→ to end in a particular way
+Example: Everything turned out fine.
+
+11. plan ahead (v) /plæn əˈhed/
+→ to prepare in advance
+Example: Successful people plan ahead.
+
+12. look back on (v) /lʊk bæk ɒn/
+→ to think about the past
+Example: I look back on my childhood fondly.
+
+13. miss out on (v) /mɪs aʊt ɒn/
+→ to lose an opportunity or experience
+Example: Don’t miss out on this chance."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	2	- You paid close attention during the lesson and did a good job at expanding your answers. Keep up the good work. 	- Please pay attention to the usages and structures of present perfect. 	"- Here are the usages and structures of present perfect:
+1. Structure:
+S + have/has + V3/ed
+Negative:
+S + have/has not + V3/ed
+Question:
+Have/Has + S + V3/ed...?
+
+2. Usages:
+- experience
+I have visited China.
+- result now
+She has lost her phone.
+- unfinished time
+We have studied a lot this week.
+- continuing action (for/since)
+He has lived here for years."	"- Please pay attention to the pronunciation of these words:
+recently
+despite
+written
+effectively
+physically"	"- Here are the IPA transcription:
+recently /ˈriːsntli/
+despite /dɪˈspaɪt/
+written /ˈrɪtn/
+effectively /ɪˈfektɪvli/
+physically /ˈfɪzɪkli/"	"- Please learn these new words:
+current (adj) /ˈkʌrənt/
+happening now; present:
+My current schedule is very busy.
+
+health condition (n) /helθ kənˈdɪʃən/
+the state of someone’s health:
+His health condition has improved recently.
+
+slight exercises (n) /slaɪt ˈeksəsaɪzɪz/
+light or gentle physical activities:
+My grandmother does slight exercises every morning.
+
+intense exercises (n) /ɪnˈtens ˈeksəsaɪzɪz/
+very hard and demanding physical activities:
+Athletes usually do intense exercises before competitions.
+
+physically demanding (adj) /ˈfɪzɪkli dɪˈmɑːndɪŋ/
+requiring a lot of physical effort:
+Construction work is physically demanding.
+
+physically / mentally tiring (adj) /ˈfɪzɪkli / ˈmentəli ˈtaɪərɪŋ/
+making the body or mind feel tired:
+Preparing for exams can be mentally tiring.
+
+deal with stress from work (phr) /diːl wɪð stres frəm wɜːk/
+to handle pressure caused by work:
+Exercise helps me deal with stress from work.
+
+prioritize (v) /praɪˈɒrətaɪz/
+to decide what is most important:
+You should prioritize your health.
+
+priority (n) /praɪˈɒrəti/
+something more important than other things:
+Family is my top priority.
+
+maintain (v) /meɪnˈteɪn/
+to continue keeping something in good condition:
+She exercises regularly to maintain her fitness.
+
+catch up on (phr v) /kætʃ ʌp ɒn/
+to do something that you did not have time to do earlier:
+I need to catch up on my homework this weekend.
+
+stick to (phr v) /stɪk tuː/
+to continue doing or following something:
+He sticks to his workout routine every day.
+
+work on (phr v) /wɜːk ɒn/
+to spend time improving something:
+I’m working on my pronunciation skills.
+
+keep up with (phr v) /kiːp ʌp wɪð/
+to move or progress at the same speed as someone or something:
+It’s hard to keep up with new technology.
+
+be left behind (phr) /bi left bɪˈhaɪnd/
+to fail to progress as fast as others:
+Students who do not study regularly may be left behind.
+
+keep it up (phr) /kiːp ɪt ʌp/
+to continue doing something well:
+Your English is improving a lot — keep it up!"
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	3	- You paid close attention during lesson and did a good josb at expanding your answers. Keep up the good work. 	- Please pay attention to the usages and structures of future continuous tense. 	"- Here are the usages and structures of future continuous tense:
+Structure
+(+) S + will be + V-ing
+Example: She will be studying at 8 p.m.
+(-) S + will not (won’t) be + V-ing
+Example: They won’t be sleeping early tonight.
+(?) Will + S + be + V-ing?
+Example: Will you be working tomorrow morning?
+
+Usages
+1. An action happening at a specific time in the future
+Example: This time tomorrow, I’ll be flying to Hanoi.
+2. A future action that will continue for a period of time
+Example: He will be living abroad for six months.
+3. Polite questions about future plans
+Example: Will you be using your car this evening?
+4. Two actions happening at the same time in the future
+Example: While I’m studying, my brother will be playing games."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+stay hydrated (v.phr.)
+to drink enough water to keep your body healthy
+Example: You should stay hydrated when exercising in hot weather.
+
+sedentary lifestyle (n.phr.)
+a way of living that involves little physical activity
+Example: A sedentary lifestyle can lead to health problems.
+
+processed food (n.)
+food that has been changed from its natural form, often with additives or preservatives
+Example: Many people are trying to eat less processed food.
+
+not only... but also (conj.)
+used to add another surprising or important piece of information
+Example: Exercise not only improves your health but also boosts your mood.
+
+cut down on (v.phr.)
+to reduce the amount of something
+Example: He is trying to cut down on sugar and fast food.
+
+stay in shape (v.phr.)
+to keep your body healthy and fit through exercise and a good diet
+Example: She goes jogging every morning to stay in shape.
+
+stay fit (v.phr.)
+to remain healthy and physically strong
+Example: Playing sports regularly helps people stay fit.
+
+transform diet (v.phr.)
+to completely change eating habits
+Example: After seeing the doctor, he transformed his diet completely.
+
+carb (n.)
+short for carbohydrate, a type of food that provides energy
+Example: Rice and bread are common sources of carbs.
+
+fat (n.)
+a substance in food that the body uses for energy and growth
+Example: Avocados contain healthy fats.
+
+lose weight / gain weight (v.phr.)
+to become lighter / heavier
+Example: She exercises regularly to lose weight.
+Example: He gained weight after stopping sports activities.
+
+blood pressure (n.)
+the force of blood moving through the body
+Example: Too much salt can increase blood pressure.
+
+obesity (n.)
+the condition of being extremely overweight
+Example: Obesity is becoming a serious health issue in many countries."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	4	- You paid close attention during lesson and did a good job at forming sentences with new words. Keep up the good work. 	- Please pay attention to the structures and usages of future perfect. 	"- Here are the structures and usages of future perfect:
+1. Structure
+(+) S + will have + V3
+→ She will have finished.
+
+(-) S + won't have + V3
+→ She won't have finished.
+
+(?) Will + S + have + V3?
+→ Will she have finished?
+
+2. Uses
+- Completed before a future time: By 2030, I will have graduated.
+- Completed before another future action: By the time you arrive, I will have left."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+arrange
+Definition: to organize or plan something
+Example: We need to arrange a meeting for next week.
+
+coordinate
+Definition: to organize people or activities so that they work together effectively
+Example: She coordinates the marketing team.
+
+coordinator
+Definition: a person who organizes and manages activities or events
+Example: The event coordinator handled all the preparations.
+
+salesperson
+Definition: a person whose job is to sell products or services
+Example: The salesperson helped me choose a laptop.
+
+sales rep (sales representative)
+Definition: a person who sells a company's products or services to customers
+Example: A sales rep contacted us about their new product.
+
+make a phone call with someone
+Definition: to speak with someone on the phone
+Example: I need to make a phone call with my client this afternoon.
+
+carry out
+Definition: to perform or complete a task, plan, or instruction
+Example: The team carried out the project successfully.
+
+execute
+Definition: to perform or implement a plan or task effectively
+Example: The company executed its marketing strategy well.
+
+implement
+Definition: to put a plan, system, or decision into action
+Example: The school implemented a new policy last month.
+
+overlap
+Definition: to happen at the same time or share some common parts
+Example: My classes overlap, so I cannot attend both.
+
+do something at once
+Definition: to do something immediately
+Example: Please reply to the email at once.
+
+feel free to do something
+Definition: used to give permission or encourage someone to do something
+Example: Feel free to ask questions at any time.
+
+face / have difficulties
+Definition: to experience problems or challenges
+Example: Many students face difficulties when learning a new language.
+
+go smoothly
+Definition: to happen without problems or difficulties
+Example: The presentation went smoothly.
+
+map out
+Definition: to carefully plan something in detail
+Example: We mapped out our travel itinerary before the trip.
+
+navigate oneself
+Definition: to find one's way through a place or situation
+Example: He quickly navigated himself through the crowded city.
+
+find one's way
+Definition: to reach a destination without getting lost
+Example: She found her way back to the hotel.
+
+ask for directions
+Definition: to request information about how to get somewhere
+Example: I asked for directions to the train station.
+
+give directions
+Definition: to tell someone how to get somewhere
+Example: The local resident gave us directions to the museum.
+
+follow through with
+Definition: to complete something that was planned or promised
+Example: She followed through with her decision to study abroad.
+
+sort out
+Definition: to solve, organize, or deal with a problem or situation
+Example: We need to sort out this issue before the deadline.
+
+sort out one's feelings
+Definition: to understand and organize one's emotions
+Example: He took some time alone to sort out his feelings.
+
+come up with
+Definition: to think of or create an idea, solution, or plan
+Example: She came up with a brilliant idea for the project."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	5	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work. 	- Please pay attention to the structures and usages of passive voice and 1st conditional. 	"- Here are the structures and usages of passive voice and 1st conditional:
+1. Passive Voice
+Uses
+Focus on the action, not the doer.
+The doer is unknown or unimportant.
+Structure
+
+S + be + V3
+
+The book is published.
+The house was built in 2000.
+The report will be finished tomorrow.
+
+2. First Conditional
+Uses
+A real and possible future situation.
+Structure
+
+If + Present Simple, will + V1
+
+If I study hard, I will pass the exam.
+If it rains, we will stay home."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+crowdfunding /ˈkraʊdˌfʌndɪŋ/ (n.)
+
+Definition: Raising money for a project by collecting small amounts from many people.
+Example: The startup used crowdfunding to launch its product.
+
+crowdfund /ˈkraʊdˌfʌnd/ (v.)
+
+Definition: To raise money from a large number of people, usually online.
+Example: They crowdfunded enough money to open a café.
+
+finance /ˈfaɪnæns/ (v.)
+
+Definition: To provide money for a project, business, or activity.
+Example: The company financed the construction of the new building.
+
+savings /ˈseɪvɪŋz/ (n.)
+
+Definition: Money that has been saved for future use.
+Example: She used her savings to study abroad.
+
+save up money /seɪv ʌp ˈmʌni/ (v. phr.)
+
+Definition: To gradually collect money for a specific purpose.
+Example: I'm saving up money to buy a new laptop.
+
+backer /ˈbækər/ (n.)
+
+Definition: A person who gives support or money to a project.
+Example: The project attracted several wealthy backers.
+
+back somebody up /bæk ˈsʌmbədi ʌp/ (phrasal v.)
+
+Definition: To support or help someone.
+Example: My colleagues backed me up during the meeting.
+
+pledge /pledʒ/ (n., v.)
+
+Definition: A serious promise; to promise money or support.
+Example: Many people pledged money to the campaign.
+
+find somebody/something + adjective /faɪnd .../ (structure)
+
+Definition: To consider someone or something to have a particular quality.
+Example: I find this book interesting.
+
+Structure:
+find + sb/sth + adj
+
+I find English challenging.
+She found the movie boring.
+profitable /ˈprɒfɪtəbl/ (adj.)
+
+Definition: Producing a profit or financial gain.
+Example: The business became profitable after two years.
+
+invest in something /ɪnˈvest ɪn ˈsʌmθɪŋ/ (v. phr.)
+
+Definition: To put money into something to earn a return.
+Example: Many people invest in real estate.
+
+chip in /tʃɪp ɪn/ (phrasal v.)
+
+Definition: To contribute money or help.
+Example: Everyone chipped in to buy a gift for the teacher.
+
+pay off /peɪ ɒf/ (phrasal v.)
+
+Definition: To produce a good result after effort or investment.
+Example: All her hard work finally paid off.
+
+set up /set ʌp/ (phrasal v.)
+
+Definition: To establish or start a business, organization, or system.
+Example: He set up his own company last year.
+
+run out of /rʌn aʊt əv/ (phrasal v.)
+
+Definition: To have no more of something left.
+Example: We ran out of money before the end of the trip.
+
+turn down /tɜːrn daʊn/ (phrasal v.)
+
+Definition: To reject or refuse an offer or request.
+Example: She turned down the job offer.
+
+job offer /dʒɒb ˈɒfər/ (n.)
+
+Definition: An invitation from an employer to take a job.
+Example: He received a job offer from a multinational company."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	6	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work. 	- You made no errors in this language use section. 	- Keep up the good work and continue performing at your level. 	"- Please pay attention to the pronunciation of these words:
+lose
+reputation
+media
+"	"- Here are the IPA transcription of these words:
+lose /luːz/
+reputation /ˌrep.jəˈteɪ.ʃən/
+media /ˈmiː.di.ə/"	"- Please learn these new words:
+distraction (n.)
+Definition: something that takes your attention away from what you are doing
+Example: The constant notifications on my phone are a major distraction when I study.
+
+be distracted from (v. phr.)
+Definition: to have your attention taken away from something important
+Example: Don't be distracted from your goals by negative comments.
+
+cold call (v./n.)
+Definition: to contact a potential customer without any previous communication, usually by phone
+Example: Sales representatives often cold call businesses to find new clients.
+
+be engaged in sth (v. phr.)
+Definition: to be actively involved in an activity or task
+Example: She is engaged in several research projects at the university.
+
+engagement (n.)
+Definition: involvement, interest, and active participation in an activity
+Example: Student engagement is essential for effective learning.
+
+cut down on (phr. v.)
+Definition: to reduce the amount or frequency of something
+Example: I'm trying to cut down on sugar to improve my health.
+
+keep up with (phr. v.)
+Definition: to stay informed about or move at the same pace as someone or something
+Example: It's difficult to keep up with the latest technological developments.
+
+screen time (n.)
+Definition: the amount of time spent using devices such as phones, computers, or televisions
+Example: Parents often limit their children's screen time.
+
+gain trust from sb (v. phr.)
+Definition: to earn someone's confidence and belief in your reliability or honesty
+Example: It takes time to gain trust from customers.
+
+lose reputation to (v. phr.)
+Definition: to become less respected or admired than a competitor or another person
+Example: The company lost reputation to its competitors after the scandal.
+
+go bankrupt (v. phr.)
+Definition: to become unable to pay debts and officially declare financial failure
+Example: Many small businesses went bankrupt during the economic crisis."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	7	- You paid close attention during lesson and did a good job at forming sentences with new words. Keep up the good work. 	- Please pay attention to the usage and structure of third conditional sentence. 	"- Here are the usage and structure of third conditional sentence:
+1. Use: Talk about an unreal past situation and its imagined result.
+
+2. Structure:
+If + past perfect, would have + V3
+
+3. Example:
+If I had studied harder, I would have passed the exam.
+If they had left earlier, they wouldn't have missed the train."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+regret (v./n.)
+Definition: to feel sorry about something that happened or something you did
+Example: I regret not studying harder when I was younger.
+
+charity work (n.)
+Definition: unpaid work done to help people in need
+Example: She spends weekends doing charity work.
+
+make a contribution to (v. phr.)
+Definition: to help or provide something valuable to a person, group, or cause
+Example: Everyone should make a contribution to society.
+
+contribute to (v. phr.)
+Definition: to help cause or improve something
+Example: Regular exercise contributes to good health.
+
+give back (phr. v.)
+Definition: to help others or the community in return for what you have received
+Example: Successful people often look for ways to give back to society.
+
+return one's favor (v. phr.)
+Definition: to do something kind for someone who previously helped you
+Example: I hope I can return your favor someday.
+
+do sb a favor (v. phr.)
+Definition: to do something helpful for someone
+Example: Could you do me a favor and carry this box?
+
+donate (v.)
+Definition: to give money, goods, or time to help others
+Example: Many people donated money to the charity.
+
+pitch in (phr. v.)
+Definition: to help with work or contribute effort
+Example: Everyone pitched in to clean the park.
+
+reach out (phr. v.)
+Definition: to contact someone to offer help or ask for assistance
+Example: Don't hesitate to reach out if you need support.
+
+probation (n.)
+Definition: a trial period during which a new employee is evaluated
+Example: She successfully completed her three-month probation.
+
+trainee (n.)
+Definition: a person who is learning skills for a particular job
+Example: The trainees attended a safety workshop.
+
+trainer (n.)
+Definition: a person who teaches or trains others
+Example: The trainer explained the new software to the staff."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	8	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work. 	- You made no errors in this language use section. 	- Keep up the good work and continue performing at your level. 	"- Please pay attention to the pronunciation of these words:
+sustainability
+whether
+choice
+panel
+disposable
+reusable"	"- Here are the IPA transcription:
+sustainability /səˌsteɪ.nəˈbɪl.ə.ti/
+whether /ˈweð.ɚ/ (US) /ˈweð.ə/ (UK)
+choice /tʃɔɪs/
+panel /ˈpæn.əl/
+disposable /dɪˈspoʊ.zə.bəl/ (US) /dɪˈspəʊ.zə.bəl/ (UK)
+reusable /ˌriːˈjuː.zə.bəl/"	"- Please learn these new words:
+sustainable (adj.)
+Definition: able to continue without harming the environment or using up resources
+Example: The company uses sustainable materials.
+
+sustainability (n.)
+Definition: the ability to maintain environmental, social, or economic balance over time
+Example: Sustainability is becoming a global priority.
+
+impact (n./v.)
+Definition: a strong effect; to strongly affect something
+Example: Pollution has a negative impact on wildlife.
+
+effect (n.)
+Definition: the result or consequence of something
+Example: Regular exercise has a positive effect on health.
+
+affect (v.)
+Definition: to influence or change something
+Example: Climate change affects everyone.
+
+influence (n./v.)
+Definition: the power to affect someone or something; to affect someone or something
+Example: Parents have a strong influence on their children.
+
+contribute to sth/doing sth (v. phr.)
+Definition: to help cause or improve something
+Example: Recycling contributes to protecting the environment.
+
+dispose of (phr. v.)
+Definition: to throw away or get rid of something properly
+Example: Please dispose of the waste responsibly.
+
+disposable (adj.)
+Definition: designed to be used once and then thrown away
+Example: Many cafés are reducing disposable cups.
+
+single-use (adj.)
+Definition: intended to be used only once
+Example: Many countries are banning single-use plastics.
+
+solar panel (n.)
+Definition: a device that converts sunlight into electricity
+Example: The house has solar panels on the roof.
+
+whether (conj.)
+Definition: used to express a choice between alternatives or to introduce uncertainty
+Example: I don't know whether he will come.
+
+make a contribution to (v. phr.)
+Definition: to help or provide something valuable to a person, group, or cause
+Example: Everyone can make a contribution to environmental protection."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	9	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work. 	- Please pay attention to the structure and usage of past perfect. 	"- Here is the structure and usage of past perfect:
+Use: An action that happened before another past action.
+
+Structure: S + had + V₃ (past participle)
+
+Example:
+I had finished my homework before dinner.
+She had left when I arrived."	- You made no error in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+belongings (n. pl.)
+Definition: personal possessions
+Example: Please keep your belongings with you.
+
+get on (phr. v.)
+Definition: to board a bus, train, plane, etc.
+Example: We got on the bus at 8 a.m.
+
+get off (phr. v.)
+Definition: to leave a bus, train, plane, etc.
+Example: I got off at the next stop.
+
+misplacement (n.)
+Definition: the act of putting something in the wrong place
+Example: The misplacement of the documents caused confusion.
+
+misplace (v.)
+Definition: to put something in the wrong place and be unable to find it
+Example: I misplaced my keys this morning.
+
+belong to (phr. v.)
+Definition: to be owned by someone
+Example: This backpack belongs to Sarah.
+
+ID badge (n.)
+Definition: an identification card worn to show who you are
+Example: Employees must wear their ID badges at work.
+
+look for (phr. v.)
+Definition: to try to find something or someone
+Example: I'm looking for my wallet.
+
+turn up (phr. v.)
+Definition: to appear or be found unexpectedly
+Example: My missing phone finally turned up.
+
+drawer (n.)
+Definition: a sliding box in a desk or cabinet used for storage
+Example: The documents are in the top drawer.
+
+leave sth behind (v. phr.)
+Definition: to forget to take something with you when leaving
+Example: I left my umbrella behind at the café.
+
+in time (adv. phr.)
+Definition: early enough; before it is too late
+Example: We arrived just in time for the movie.
+
+on time (adv. phr.)
+Definition: at the planned or scheduled time; not late
+Example: The train arrived on time."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	10	- You paid close attention during lesson and did a good job at the reading exercise. Keep up the good work. 	- Please pay attention to the structure and usage of cleft sentence. 	"- Here are the structure and usage of cleft sentence:
+1. Use: To emphasize a specific part of a sentence.
+
+2. Structures:
+- It is/was + emphasized part + that/who + clause
+It was John who called me.
+
+- What + clause + is/was + emphasized part
+What I need is a break."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+get away (phr. v.)
+Definition: to leave a place for a short break or holiday
+Example: I need to get away this weekend.
+
+getaway (n.)
+Definition: a short vacation or trip
+Example: We planned a weekend getaway.
+
+escape (v.)
+Definition: to get away from an unpleasant situation or place
+Example: She escaped the stress by going hiking.
+
+my mood is down (expression)
+Definition: I feel sad or unhappy
+Example: My mood is down today because I'm exhausted.
+
+sightseeing (n.)
+Definition: visiting famous places as a tourist
+Example: We spent the afternoon sightseeing.
+
+tourist attractions (n. pl.)
+Definition: places that tourists like to visit
+Example: Paris has many famous tourist attractions.
+
+a whole day (n. phr.)
+Definition: the entire day
+Example: We spent a whole day at the beach.
+
+admire (v.)
+Definition: to look at something with pleasure or respect
+Example: We admired the beautiful sunset.
+
+landscape (n.)
+Definition: the visible features of an area of land
+Example: The mountain landscape was breathtaking.
+
+scenery (n.)
+Definition: the natural beauty of an area
+Example: The scenery along the coast was amazing.
+
+take out travel insurance (v. phr.)
+Definition: to buy travel insurance before a trip
+Example: We took out travel insurance before flying abroad.
+
+it's worth doing sth (structure)
+Definition: something deserves the time or effort
+Example: It's worth visiting this museum.
+
+refund (v./n.)
+Definition: to return money; money returned after payment
+Example: The airline refunded my ticket. (v.)
+
+repay (v.)
+Definition: to pay back money that you owe
+Example: He repaid the loan last month.
+
+drop by (phr. v.)
+Definition: to visit someone informally for a short time
+Example: Feel free to drop by anytime.
+
+stop by (phr. v.)
+Definition: to make a short visit to a place
+Example: I'll stop by the supermarket after work.
+
+head for (phr. v.)
+Definition: to go toward a place
+Example: We headed for the airport early.
+
+terrace (n.)
+Definition: a flat outdoor area next to a building, often used for sitting or dining
+Example: We had breakfast on the hotel terrace."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	11	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work. 	- Please pay attention to the usages and structures of relative clause. 	"- Here are the usages and structures of relative clause:
+1. Use: To give more information about a person, thing, or place.
+
+2. Structures:
+- Noun (person) + who + clause
+The woman who teaches me is very kind.
+
+- Noun (thing) + which + clause
+The book which I borrowed is interesting.
+
+- Noun (place) + where + clause
+This is the café where we first met."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+controversy (n.)
+Definition: a public disagreement or debate about an issue
+Example: The new policy caused a lot of controversy.
+
+controversial (adj.)
+Definition: causing strong disagreement or debate
+Example: It is a controversial decision.
+
+take effect (v. phr.)
+Definition: to start to become effective or operative
+Example: The new law will take effect next month.
+
+put into effect (v. phr.)
+Definition: to make a plan, rule, or law start operating
+Example: The government put the new policy into effect.
+
+authority (n.)
+Definition: a person or organization with the power to enforce rules
+Example: The local authorities are investigating the case.
+
+upskilling (n.)
+Definition: the process of learning new or improving existing skills
+Example: Many companies invest in employee upskilling.
+
+upgrade skills (v. phr.)
+Definition: to improve or develop your skills
+Example: Workers need to upgrade their skills regularly.
+
+allocate (v.)
+Definition: to distribute or assign resources for a purpose
+Example: The company allocated more money to research.
+
+crack down on (phr. v.)
+Definition: to take strong action against illegal or unacceptable behavior
+Example: The police are cracking down on drug trafficking.
+
+drug dealing (n.)
+Definition: the illegal buying and selling of drugs
+Example: He was arrested for drug dealing.
+
+call on sb to do sth (v. phr.)
+Definition: to publicly ask or encourage someone to do something
+Example: The president called on citizens to save energy.
+
+take drugs (v. phr.)
+Definition: to use illegal drugs or non-prescribed drugs
+Example: Teenagers should be educated about the dangers of taking drugs.
+
+step up (phr. v.)
+Definition: to increase the level or intensity of an effort
+Example: The government stepped up security measures.
+
+come under (phr. v.)
+Definition: to begin receiving criticism, pressure, or attention
+Example: The company came under public criticism.
+
+scrutiny (n.)
+Definition: careful and detailed examination
+Example: The proposal came under intense scrutiny.
+
+scrutinize (v.)
+Definition: to examine something very carefully
+Example: The report was carefully scrutinized before publication."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	12	- You paid close attention during lesson and did a good job at the reading exercise. Keep up the good work. 	- Please pay attention to the usage and structure of gerund as subject. 	"- Here are the usage and structure of gerund as subject:
+Use: Use V-ing as the subject to talk about an activity or action in general.
+
+Structure: V-ing + singular verb + ...
+
+Examples:
+Reading is good for you.
+Exercising regularly helps you stay healthy.
+Learning English takes time."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+cut down on (phr. v.)
+Definition: to reduce the amount or frequency of something
+Example: I'm trying to cut down on unnecessary spending.
+
+save up for (phr. v.)
+Definition: to save money gradually for a specific purpose
+Example: I'm saving up for a new laptop.
+
+pay off (phr. v.)
+Definition: to finish paying a debt or loan
+Example: She finally paid off her student loan.
+
+expense (n.)
+Definition: money that you spend on something
+Example: Rent is my biggest monthly expense.
+
+spending (n.)
+Definition: the money you use to buy things or services
+Example: I need to reduce my spending.
+
+cost of living (n. phr.)
+Definition: the amount of money needed to pay for basic needs in a particular place
+Example: The cost of living in big cities is usually high.
+
+tend to (v. phr.)
+Definition: to usually or generally do something
+Example: I tend to spend more money on weekends.
+
+have a tendency to (v. phr.)
+Definition: to be likely to do something regularly
+Example: He has a tendency to buy things he doesn't need.
+
+dip into (phr. v.)
+Definition: to use some of your savings or money that you had planned to keep
+Example: I had to dip into my savings to cover the medical expenses.
+
+dipping sauce (n.)
+Definition: a sauce used for dipping food into
+Example: This restaurant serves a spicy dipping sauce with the spring rolls.
+
+within my/your/their paying ability (phr.)
+Definition: affordable with the amount of money someone can pay
+Example: We should choose a house within our paying ability.
+
+More natural: within my budget / within what I can afford.
+
+beyond my/your/their paying ability (phr.)
+Definition: too expensive for someone to afford
+Example: That luxury apartment is beyond my paying ability.
+
+put aside (phr. v.)
+Definition: to save money for future use
+Example: I put aside $100 every month.
+
+splash out on (phr. v.)
+Definition: to spend a lot of money on something enjoyable or luxurious
+Example: They splashed out on a five-star hotel.
+
+shopaholic (n.)
+Definition: a person who feels a strong need to shop frequently
+Example: She's a real shopaholic and spends hours shopping online.
+
+break the bank (idiom)
+Definition: to cost so much money that you cannot afford it
+Example: You can have a great vacation without breaking the bank.
+
+income (n.)
+Definition: money that you regularly receive from work, investments, or other sources
+Example: His monthly income isn't enough to cover all his expenses.
+
+side job (n.)
+Definition: an additional job done besides your main job
+Example: She has a side job as an English tutor.
+
+peace of mind (n. phr.)
+Definition: a feeling of calm because you are not worried
+Example: Having some savings gives me peace of mind."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	13	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work. 	- Please pay attention to the usage and structure of participle clauses. 	"- Here are the usage and structure of participle clauses:
+Use: To make sentences shorter and more concise, usually with the same subject.
+
+Structures:
+V-ing → active action
+Walking home, I saw Tom.
+
+V3/ed → passive meaning
+Built in 1990, the house is old.
+
+Having + V3 → earlier action
+Having finished work, she went home."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+carry out (phr. v.)
+Definition: to perform or complete a task, plan, or activity
+Example: The researchers carried out a survey.
+
+implement (v.)
+Definition: to put a plan, policy, or decision into action
+Example: The company implemented a new policy.
+
+execute (v.)
+Definition: to carry out a plan or task successfully
+Example: The team executed the plan effectively.
+
+gain practical experience (v. phr.)
+Definition: to get experience through real work or activities
+Example: Internships help students gain practical experience.
+
+hands-on (adj.)
+Definition: involving direct practical experience
+Example: The course provides hands-on training.
+
+adhere to (phr. v.)
+Definition: to follow a rule, standard, or agreement
+Example: Employees must adhere to safety regulations.
+
+abide by (phr. v.)
+Definition: to accept and follow a rule, law, or agreement
+Example: Everyone must abide by the company's policies.
+
+comply with (phr. v.)
+Definition: to obey a rule, law, or requirement
+Example: All employees must comply with company regulations.
+
+violate (v.)
+Definition: to break a law, rule, or agreement
+Example: He violated the company's safety rules.
+
+break the rules (v. phr.)
+Definition: to do something that is against the rules
+Example: Students who break the rules may be punished.
+
+meet the standards / expectations / needs (v. phr.)
+Definition: to be good enough or suitable according to a required level, expectation, or need
+Example: The product meets international safety standards.
+
+work out (phr. v.)
+Definition: to find a solution to a problem or understand something
+Example: We need to work out how to reduce costs.
+
+result in (phr. v.)
+Definition: to cause a particular result
+Example: Poor planning can result in serious problems.
+
+result from (phr. v.)
+Definition: to be caused by something
+Example: The delay resulted from a technical problem.
+
+talk sb through sth (phr. v.)
+Definition: to explain something to someone step by step
+Example: Could you talk me through the procedure?
+
+back up (phr. v.)
+Definition: to support a claim or idea with evidence
+Example: You need evidence to back up your argument."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	14	- You paid close attention during lesson and did a good job at the listening exercise. Keep up the good work. 	- Please pay attention to usages and structures of past perfect. 	"- Here are the usages and structures of past perfect:
+Use: To talk about an action that happened before another past action/time.
+
+Structure:
+(+) S + had + V3
+She had left before I arrived.
+(-) S + had not + V3
+She hadn't left before I arrived.
+(?) Had + S + V3?
+Had she left before you arrived?
+
+Common words: before, after, by the time, already, just, when."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+make a reservation for (v. phr.)
+Definition: to arrange and book a place or service in advance
+Example: I'd like to make a reservation for two people.
+
+pull oneself together (idiom)
+Definition: to calm down and regain control of your emotions
+Example: She took a deep breath and pulled herself together.
+
+look forward to sth / doing sth (phr. v.)
+Definition: to feel excited about something that will happen in the future
+Example: I'm looking forward to the trip.
+Example: I look forward to meeting you."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	15	- You paid close attention during lesson and did a good job at forming sentences with new words. Keep up the good work. 	- Please pay attention to the usages of modals of probability. 	"- Here are the usages of modals of probability:
+Structure:
+S + modal + V (base form)
+
+must + V → very likely / almost certain
+She must be tired.
+may / might / could + V → possible
+He might be busy.
+can't + V → impossible / very unlikely
+That can't be true.
+
+For past situations:
+modal + have + V3
+
+She must have forgotten.
+He might have missed the bus."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+meet standards (v. phr.)
+Definition: to reach the required level of quality or performance
+Example: All products must meet safety standards.
+
+production process (n. phr.)
+Definition: the series of steps used to make a product
+Example: The company is improving its production process.
+
+progress (n./v.)
+Definition: development or improvement toward a goal; to develop or improve
+Example: She is making good progress in her studies.
+
+defective (adj.)
+Definition: having a fault that prevents something from working properly
+Example: The customer returned the defective product.
+
+defect (n.)
+Definition: a fault or problem in a product or system
+Example: The inspection found a defect in the machine.
+
+recall (n./v.)
+Definition: an official request to return a product because it has a safety or quality problem
+Example: The company recalled thousands of defective cars.
+
+find out (phr. v.)
+Definition: to discover or learn information
+Example: We need to find out what caused the problem.
+
+fire (v.)
+Definition: to dismiss someone from their job
+Example: The company fired the employee for violating the rules.
+
+violate rules (v. phr.)
+Definition: to break or fail to follow rules
+Example: Employees who violate the rules may be punished.
+
+check over (phr. v.)
+Definition: to examine something carefully to make sure it is correct or safe
+Example: Please check over the report before submitting it.
+
+throw out (phr. v.)
+Definition: to get rid of something by putting it in the trash
+Example: We had to throw out the defective products."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	16	- You paid close attention during lesson and did a good job at the listening exercise. Keep up the good work. 	- Please pay attention to the usages of modals of obligation. 	"- Here are the usages of modals of obligation:
+must → strong obligation: You must wear a helmet.
+have to → external obligation/rule: I have to wear a uniform.
+should → advice/mild obligation: You should exercise regularly.
+mustn’t → prohibition: You mustn’t smoke here.
+don’t have to → no obligation: You don’t have to come early."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+on track (phrase): progressing as planned
+Example: The project is on track.
+
+violate (v.): to break a rule or law
+Example: He violated the safety rules.
+
+enforce (v.): to make sure a rule or law is obeyed
+Example: The police enforce traffic laws.
+
+delegate (v.): to give a task or responsibility to someone else
+Example: She delegated the task to her assistant.
+
+adhere to (v.): to follow a rule, plan, or principle
+Example: Employees must adhere to company policies.
+
+comply with (v.): to obey a rule, law, or request
+Example: Employees must comply with safety regulations."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	17	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work. 	- Please pay attention to the usage and structure of reported speech. 	"- Here are the usage and structure of reported speech:
+Use: Report what someone said without using their exact words.
+
+Structure:
+
+Statements: S + said (that) + clause
+→ She said (that) she was tired.
+With an object: S + told + O + (that) + clause
+→ He told me (that) he was busy.
+Yes/No questions: S + asked + if/whether + clause
+→ She asked if I was ready.
+Wh-questions: S + asked + question word + clause
+→ He asked where I lived.
+Commands/requests: S + told/asked + O + to + V
+→ She told me to wait.
+
+Common tense changes:
+
+Present → Past: am → was
+Past → Past Perfect: went → had gone
+will → would
+can → could
+may → might
+"	- You made no errors in this prounciation section. 	- Keep up the good work and continu performing at your level. 	"- Please learn these new words:
+go over (phrasal v): to review or examine something carefully.
+Example: Let’s go over the report before the meeting.
+
+point out (phrasal v): to draw attention to something or show something clearly.
+Example: She pointed out a few mistakes in my presentation.
+
+follow up on (phrasal v): to take further action or check on something previously discussed.
+Example: I’ll follow up on your request tomorrow.
+
+follow through on (phrasal v): to do what you said or promised you would do.
+Example: He always follows through on his commitments.
+
+sum up (phrasal v): to give a brief summary of the main points.
+Example: To sum up, we need to improve communication within the team.
+
+bring up (phrasal v): to mention or introduce a topic for discussion.
+Example: She brought up an important issue during the meeting."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	18	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work.	- Please pay attention to the usages and structures of future perfect. 	"- Here are the usages and structures of future perfect:
+Use:
+
+An action that will be completed before a specific time in the future.
+
+Structure:
+
+(+): S + will have + V3/ed
+→ I will have finished the report by Friday.
+(-): S + will not (won’t) have + V3/ed
+→ She won’t have finished it by 5 p.m.
+(?): Will + S + have + V3/ed?
+→ Will you have completed the project by then?
+
+Common time expressions: by + future time, by then, by the end of..., before..."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+smart appliances (n): electronic devices that can operate automatically or be controlled using technology.
+Example: Smart appliances can make daily tasks easier.
+
+energy-efficient (adj): using less energy to do the same job.
+Example: We replaced the old fridge with an energy-efficient one.
+
+energy-consuming (adj): using a lot of energy.
+Example: Air conditioners can be energy-consuming.
+
+automated lighting (n): lights that turn on/off or adjust automatically.
+Example: The house has automated lighting that responds to movement.
+
+carry out (phrasal v): to do or complete a task, plan, or procedure.
+Example: The technician carried out a safety inspection.
+
+plug in (phrasal v): to connect a device to an electrical socket.
+Example: Plug in the charger before using the laptop.
+
+2/3-prong socket (n): an electrical socket designed for a plug with two or three prongs.
+Example: This appliance needs a 3-prong socket.
+
+outlet (n): a place in a wall where you connect an electrical device.
+Example: There isn't an available outlet near my desk.
+
+adapter (n): a device that allows two incompatible electrical connections to work together.
+Example: You need an adapter to use this plug.
+
+compatible (adj): able to work correctly with another device or system.
+Example: Make sure the charger is compatible with your phone.
+
+break down (phrasal v): to stop working because of a problem.
+Example: My washing machine broke down yesterday.
+
+out of order (phrase): not working correctly.
+Example: The elevator is out of order."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	19	- You paid close attention during lesson and did a good job at expanding your answers. Keep up the good work. 	- Please pay attention to the usage and structure of second conditional. 	"- Here are the usage and structure of second conditional:
+Use: Describe unreal, unlikely, or hypothetical situations in the present or future.
+Structure:
+- (+) If + S + past simple, S + would + V.
+- (-) If + S + past simple, S + wouldn’t + V.
+- Alternative: S + would + V + if + S + past simple.
+Examples:
+- If I had more money, I would travel the world.
+- If I didn’t have to work, I would spend more time with my family.
+- I would follow my passion if I had enough savings."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+1. Peaceful life (noun phrase): A life without much stress, conflict, or worry.
+Example: I want to live a peaceful life close to nature.
+2. Define (verb): To explain the meaning of a word or concept.
+Example: Can you define the term “happiness”?
+3. Follow a passion (verb phrase): To do something you deeply love or are interested in.
+Example: She decided to follow her passion for photography.
+4. Passionate (adjective): Having strong enthusiasm or love for something.
+Example: He is passionate about teaching English.
+5. At the moment (adverbial phrase): At the present time; now.
+Example: I am focusing on improving my language skills at the moment.
+6. Landscape (noun): The visible features of an area of land, especially its natural scenery.
+Example: The mountain landscape was breathtaking.
+7. Scenery (noun): The natural features of a place that are beautiful to look at.
+Example: We enjoyed the beautiful scenery along the coast.
+8. Self-sufficient (adjective): Able to provide for your own needs without depending on others.
+Example: She wants to become financially self-sufficient.
+9. Living expenses (plural noun): The money needed for daily necessities, such as rent, food, and transportation.
+Example: Living expenses in big cities can be quite high.
+10. Console (verb): To comfort someone who is sad or disappointed.
+Example: I tried to console my friend after she failed the exam.
+11. Financial support (noun phrase): Money given to help someone pay for their needs.
+Example: My parents provided financial support while I was at university.
+12. Mental support (noun phrase): Help that supports someone's emotional well-being. More commonly, we say emotional support.
+Example: My friends always give me emotional support when I feel stressed.
+13. Rely on somebody for something (verb phrase): To depend on someone to provide or do something.
+Example: I rely on my parents for financial support.
+14. Minimalist (adjective/noun): Preferring a simple lifestyle with few possessions; a person who follows this lifestyle.
+Example: She adopts a minimalist lifestyle and avoids buying unnecessary things.
+15. At one's disposal (phrase): Available for someone to use whenever needed.
+Example: I have several online resources at my disposal.
+16. Feel at ease (verb phrase): To feel relaxed, comfortable, and free from worry.
+Example: I feel at ease when I spend time in nature.
+17. Peace of mind (noun phrase): A feeling of calmness because you are not worried.
+Example: Having some savings gives me peace of mind.
+18. Tend to do something (verb phrase): To usually do something or behave in a particular way.
+Example: I tend to feel more productive in the morning.
+19. Have a tendency to do something (verb phrase): To be likely to do something regularly.
+Example: He has a tendency to overthink small problems.
+20. Purposeful (adjective): Having a clear purpose or meaning; done intentionally.
+Example: I want to live a purposeful life and spend my time on things that matter."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	20	- You paid close attention during lesson and did a good job at the reading exercise. Keep up the good work. 	- Please pay attention to the usage and structrue of passive voice. 	"- Here are the usage and structrue of passive voice:
+Usage: Focus on the action or the person/thing receiving it, rather than who does it.
+
+Structure:
+- (+): S + be + V3/ed (+ by + agent)
+- (-): S + be not + V3/ed
+- (?): Be + S + V3/ed?
+Examples:
+- The food is prepared fresh every day.
+- My order wasn't delivered on time.
+- Was the mistake corrected?"	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+1. Poor service (noun phrase)
+Meaning: Service that is unsatisfactory or below expectations.
+
+Example: We received poor service at the restaurant, so we decided not to return.
+2. Overcharge (verb)
+Meaning: To ask someone to pay more than the correct or reasonable price.
+
+Example: The waiter overcharged us for our meal.
+3. Delay (verb/noun)
+Meaning: To make something happen later than expected; a situation in which something is late.
+
+Example: The delivery was delayed because of heavy traffic.
+4. Delivery (noun)
+Meaning: The act of bringing goods or items to someone.
+
+Example: My food delivery arrived 30 minutes late.
+5. Mess up (phrasal verb)
+Meaning: To make a mistake or do something badly.
+
+Example: The restaurant messed up my order.
+6. Leave something out (phrasal verb)
+Meaning: To fail to include something.
+
+Example: The waiter left a drink out of our order.
+7. Put something right (phrase)
+Meaning: To correct a mistake or fix a problem.
+
+Example: The manager apologized and offered a refund to put things right."
+PBLB1-2600183	Lưu Thị Thanh Thuý	CEFR-B1	11/05/2026	21	- You paid close attention during lesson and did a good job at forming sentences with new words. Keep up the good work. 	- Please pay attention to the structure and usage of third conditional sentence. 	"- Here are the structure and usage of third conditional sentence:
+Usage: To imagine a different past situation and its unreal result; often used to express regret.
+
+Structure:
+- (+): If + S + had + V3, S + would have + V3.
+- (-): If + S + hadn't + V3, S + wouldn't have + V3.
+- (?): Would + S + have + V3 if + S + had + V3?
+Example: If I had studied harder, I would have passed the exam."	- You made no errors in this pronunciation section. 	- Keep up the good work and continue performing at your level. 	"- Please learn these new words:
+1. Take up (phrasal verb)
+Meaning: To start a new activity, hobby, or job.
+Example: I took up yoga to improve my health.
+2. Look back on (phrasal verb)
+Meaning: To remember or think about past experiences.
+Example: I often look back on my university years.
+3. Reflect on (verb phrase)
+Meaning: To think carefully about something, especially an experience or decision.
+Example: She took some time to reflect on her career choices.
+4. Catch up (phrasal verb)
+Meaning: To reach the same level or get up to date.
+Example: I need to catch up after missing two classes.
+5. Go over (phrasal verb)
+Meaning: To review or examine something carefully.
+Example: Let's go over the main points before the test.
+6. Stick with (phrasal verb)
+Meaning: To continue doing or using something rather than giving up or changing.
+Example: I'll stick with my study plan.
+7. Open up (phrasal verb)
+Meaning: To talk more freely about your feelings or experiences.
+Example: He slowly opened up about his problems.
+
+Other meaning: To create new opportunities.
+Learning English can open up more career opportunities."
+PBLB1-2600254	Vũ Tae Hee RS	CEFR-B1	07/09/2026	1	Tae Hee was able to answer the teacher’s questions and made a good effort to participate in speaking activities. She also actively worked on the grammar and vocabulary exercises during the lesson. Although she may still need support at times, she showed willingness to practise and communicate her ideas in English.	"Tae Hee has a basic understanding of the past perfect tense and can recognize the situations in which it is used. However, she sometimes becomes confused when identifying which action happened first and which happened later, which can lead to uncertainty when choosing between the past perfect and past simple.
+She also needs to pay closer attention to verb forms, verb patterns, sentence structure, and subject–verb agreement.
+
+Past Perfect vs. Past Simple
+Tae Hee sometimes has difficulty identifying the sequence of past events and deciding which action should be expressed using the past perfect.
+Verb forms after modal verbs
+She should remember that modal verbs such as will, can, should, and must are followed by the base form of the verb.
+❌ I will to America in September.
+✅ I will go to America in September.
+
+Verb tense and sentence structure
+When describing past experiences, she needs to use the appropriate past tense.
+❌ In the morning, I give two children presents.
+✅ In the morning, I gave my two children presents.
+
+Subject–verb agreement
+She should pay attention to whether the subject is singular or plural and choose the correct form of be.
+❌ The presents is small characters.
+✅ The presents were small characters.
+
+Verb patterns and sequencing
+She needs to use the correct verb forms when describing a sequence of actions.
+❌ They take present go to the desk.
+✅ They took the presents and went to the desk."	"Practise identifying the sequence of events before choosing between past simple and past perfect. A useful strategy is to ask: “Which action happened first?”
+Review the basic structures of common verb patterns, especially after modal verbs.
+Practise telling short stories about past events using a combination of past simple and past perfect.
+Review subject–verb agreement, particularly with is/are and was/were.
+When speaking, pause briefly to check the subject + verb relationship before completing a sentence.
+After completing a speaking task, review common errors and reformulate the incorrect sentences using the correct grammar."	"Tae Hee can communicate her ideas, but her pronunciation is sometimes difficult to understand. She would benefit from spending more time developing her pronunciation accuracy and clarity.
+
+Improve the accuracy of vowel and consonant sounds.
+Pay closer attention to ending sounds, especially final consonants, as they can affect both clarity and meaning.
+Work on clear articulation so that individual words are easier to understand.
+Improve natural word stress when speaking."	"Practise IPA regularly to become more familiar with English vowel and consonant sounds.
+Focus on pronouncing final consonants clearly, especially when practising individual words and short sentences.
+Use short model sentences to practise clear articulation and word stress.
+Record herself speaking and compare her pronunciation with a model to identify sounds that need further practice.
+Practise speaking aloud regularly rather than focusing only on pronunciation at the word level."	Tae Hee was able to understand the vocabulary presented in the lesson and remember the meanings of the target words. Her vocabulary comprehension was generally good. She should continue reviewing and using the new words in sentences to strengthen her ability to recall and use them naturally in speaking.
+PBLB1-2600254	Vũ Tae Hee RS	CEFR-B1	07/09/2026	2	Today’s lesson covered quite a lot of content, so Tae Hee may need some time to fully process and review the new knowledge. However, she was able to apply the target grammar in speaking immediately. Although she still made some grammatical mistakes, she showed good effort and was able to use several newly learned vocabulary items in context.	"Tae Hee can express her ideas and apply the target grammar in speaking, but she still needs to improve grammatical accuracy, especially verb tenses, verb forms, subject-verb agreement, prepositions, and sentence structure. For example:
+“I had studied English for 30 years ago.” → “I studied English 30 years ago.”
+“I watching film by English.” → “I watch films in English.”
+“It improve my listening.” → “It improves my listening.”
+“2–3 hour or all day.” → “for 2–3 hours or all day.”"	Tae Hee should review the target grammar after each lesson and practice using it in short speaking sentences. She should also pay attention to verb forms and sentence structure when speaking, then review and correct her common errors after practice.	Tae Hee’s pronunciation is generally understandable, but she needs to pay more attention to vowel sounds, final sounds, and word stress. She tends to pronounce the /ɪ/ sound as /aɪ/ in words such as “since” and “skills.” She also needs to improve the pronunciation of “prioritize,” pay attention to the final sound in “manage,” and place the correct stress on the first syllable of “balance.”	Tae Hee should practice these target words regularly, focusing on the correct vowel sounds, final consonants, and word stress. Repeating the words after a clear audio model and recording herself can help her notice and correct pronunciation errors.	Tae Hee should continue reviewing and practicing the following vocabulary and expressions: attention, balance, baking cakes, catch up on, direct, focus on, good condition, improve, keep up with, maintain, manage, play the violin, prioritize, put effort into, rock climbing, scuba diving, sign languages, stay informed, stay updated, stick to, work on.
+PBLB1-2600254	Vũ Tae Hee RS	CEFR-B1	07/09/2026	3	Tae Hee is willing to interact with the coach and performs well in the assigned exercises. She is able to apply the newly learned grammar structures to both grammar exercises and speaking activities. However, she still finds some listening activities challenging and would benefit from additional listening practice. 	"Tae Hee demonstrated a good understanding of the target grammar and was able to use the future perfect tense correctly when talking about her future achievements. She also applied the target structure effectively in the grammar exercises.
+At this stage, she should focus on becoming more consistent and confident when using the target grammar spontaneously in speaking."	"Continue practising the future perfect tense in both written and speaking activities.
+Create sentences about personal goals and future achievements using the target structure.
+Practise using the grammar without relying too much on prepared examples.
+Apply the target grammar in short conversations to make the structure more automatic."	"Overall, Tae Hee’s pronunciation is understandable and does not significantly affect communication. However, she should pay closer attention to several specific sounds:
+arrangement: Pay attention to the /dʒ/ sound in the middle of the word.
+coordinate: Make sure to pronounce the final vowel sound clearly.
+organize: Stress the first syllable and pronounce the final /z/ sound clearly."	"Practise the target words slowly first, focusing on the specific sounds and stress patterns.
+Repeat each word several times and then use it in a complete sentence.
+Pay attention to word stress and final sounds, especially when speaking at a natural pace.
+Use shadowing and self-recording to compare her pronunciation with a model and monitor her progress."	"Tae Hee should pay closer attention to the following vocabulary and expressions:
+make arrangements
+the whole event
+map out a study schedule
+fitness goal
+carry out
+sort out
+She is encouraged to review these expressions regularly and practise using them in different contexts to improve her retention and active vocabulary use."
+PBLB1-2600254	Vũ Tae Hee RS	CEFR-B1	07/09/2026	4	Tae Hee demonstrated a positive attitude throughout the lesson. She stayed focused while listening to the teacher, followed the lesson well, and completed the exercises effectively. She also participated in speaking activities and showed a good ability to understand the lesson content. Overall, she was attentive and engaged, and she was able to apply newly learned knowledge in practice.	"Tae Hee demonstrated a good understanding of the Future Continuous tense and was able to use it to talk about future plans. She applied the target grammar effectively during the lesson and showed positive progress in using the structure in speaking activities.
+Tae Hee should continue reviewing and consolidating her understanding of the three future tenses:
+Future Simple: for predictions, spontaneous decisions, and future actions.
+Future Continuous: for actions that will be in progress at a specific time in the future.
+Future Perfect: for actions that will have been completed before a specific time in the future.
+She needs to strengthen her understanding of the differences between these tenses to ensure that she can select and use the correct tense in different contexts."	"Review the structures and uses of all three future tenses regularly.
+Compare the tenses through example sentences to understand how their meanings differ.
+Complete grammar exercises that require choosing the appropriate future tense based on context.
+Practise describing future plans and schedules using all three tenses.
+Apply the tenses in short speaking and writing activities to improve accuracy and build confidence."	"Tae Hee's pronunciation was generally good during today's lesson. She was able to communicate clearly, but there are still a few words that require more attention to improve her pronunciation accuracy.
+hydrated: Pay attention to the final -ed sound.
+sedentary: Place the primary stress on the first syllable.
+processed: Pronounce the final consonant cluster /st/ clearly.
+shape: Practise the /eɪ/ diphthong to produce the correct vowel sound."	"Listen to the teacher's pronunciation and repeat each target word several times.
+Practise the words slowly before gradually increasing your speaking speed.
+Pay special attention to word stress, final consonant sounds, and vowel sounds.
+Record yourself reading the words and compare your pronunciation with a reliable audio model.
+Use the target vocabulary in short sentences to practise pronunciation in context."	"Tae Hee should continue reviewing and practising the following vocabulary and expressions to improve her understanding and use of English in daily conversations:
+Daily routines: having breakfast, having dinner, staying at home
+Health and lifestyle: stay hydrated, avoid a sedentary lifestyle, exercising regularly, eat fewer processed foods, cut down on my sugar intake, stay in shape, physical activity, stay active
+Other useful vocabulary: aware, opportunities, stretching, take short breaks, decade
+She is encouraged to practise these words and expressions in complete sentences and use them in different contexts to improve her vocabulary retention and speaking fluency."
+PBLB1-2600254	Vũ Tae Hee RS	CEFR-B1	07/09/2026	5	Tae Hee needs to improve her reading speed and process information more efficiently. She should practise identifying key ideas and expressing her opinions based on the texts.	Tae Hee can identify the structures of the first conditional and passive voice and complete grammar exercises successfully. However, she still needs support to use these structures independently and naturally in speaking.	Practise making her own sentences using the first conditional, passive voice, and future simple. Gradually apply these structures in short speaking tasks without relying on the teacher’s prompts.	Tae Hee needs to improve her ending sounds and the accuracy of vowel and consonant sounds, particularly in words such as rewards, donations, emergencies, loans, businesses, pledge, and favorable.	Practise pronouncing these words slowly, focusing on final sounds and accurate vowel and consonant production. Use repetition and read-aloud exercises to improve clarity.	Tae Hee should review and practise using the following vocabulary and expressions: raise money, receive rewards, emergencies, community projects, loans, crowdfunding, backer, pledge, supporters, generate, chip in, pay off, in the long run, soon, and favorable.
+PBLB1-2600254	Vũ Tae Hee RS	CEFR-B1	07/09/2026	6	Tae Hee participated in a variety of activities, including speaking, grammar, vocabulary, and listening practice. She showed a good understanding of adjective order after some initial difficulty and performed well in the past perfect multiple-choice exercise. However, she still needs to work on developing longer, more detailed speaking responses and improving her grammatical accuracy. Her listening comprehension also needs further practice.	"Tae Hee was able to identify the components of the O-S-A-S-C-O adjective order rule and apply them to sentence-ordering exercises. Although she initially struggled, she improved and completed the final three examples quite successfully.
+
+She also needs to review the definition and usage of the past perfect, particularly how it combines with the past simple to describe events in the correct sequence. She performed well in the multiple-choice exercise after reviewing the grammar.
+
+Apply adjective order more consistently when describing objects.
+
+Review the form and use of the past perfect and distinguish it from the past simple.
+
+Improve sentence structure and grammatical accuracy when speaking, especially when describing past experiences and challenging situations."	"Review the O-S-A-S-C-O-M-P adjective order rule and practice describing familiar objects using multiple adjectives.
+
+Write sentences combining the past perfect and past simple to show which event happened first.
+
+Practice expanding short answers into complete responses using the past, present, and future tenses.
+
+Review common sentence structures and check verb forms, articles, and prepositions when speaking."	"Tae Hee was generally able to pronounce the target vocabulary, but some sounds and syllable stress patterns require further attention.
+
+Devastated: Focus on the schwa sound /ə/ in the second syllable.
+
+Priceless: Pronounce the /s/ sound clearly in both the middle and at the end of the word. Also, focus on the schwa sound /ə/ in the second syllable.
+
+Unforgettable: Pay attention to the schwa sound /ə/ in the fourth syllable."	"Listen to the model pronunciation of each word and repeat it several times.
+
+Practice breaking longer words into syllables and identifying the stressed syllable.
+
+Record yourself saying the words and compare your pronunciation with the model."	"Tae Hee was able to translate Vietnamese sentences into English and understand the meanings of the target vocabulary. However, she needs to pay closer attention to grammatical structures and word combinations when constructing sentences. Target vocabulary and expressions to review:
+my beautiful new black leather wallet
+a priceless old silver necklace
+misplaced
+airline
+cancel our flight
+the recipient's address
+She should also continue practicing the target vocabulary from the lesson, including devastated, priceless, and unforgettable, with a focus on pronunciation and using the words in complete sentences.
+
+Tae Hee answered 2 out of 5 listening questions correctly, indicating that her listening comprehension needs further development. She should listen to the audio again, redo the exercise, and carefully review the transcript to identify the correct answers and understand why her original answers were incorrect."
+PBLB1-2600254	Vũ Tae Hee RS	CEFR-B1	07/09/2026	7	Tae Hee demonstrated a good understanding of previously learned material and actively completed the lesson activities.	Continue practising the Second Conditional to improve sentence formation and accuracy.	Practise completing sentences by independently creating the second half of Second Conditional structures.	Pay attention to word stress when pronouncing destruction, reputation, and engagement.	Practise saying these words aloud, focusing on the correct stressed syllables.	Tae Hee was able to understand and use the lesson vocabulary in the exercises.
+PBLB1-2600254	Vũ Tae Hee RS	CEFR-B1	07/09/2026	8	"Tae Hee was generally engaged and cooperative throughout the lesson. In the opening quiz, she had some difficulty understanding the questions but was able to choose answers with the teacher's support. She demonstrated good interaction and was able to express her ideas, even though some answers were incorrect, as the quiz was mainly designed to assess her prior knowledge.
+
+During the lead-in activity, she successfully used the sentence starter to describe the nationalities of her international students. In the discussion about the benefits and drawbacks of working abroad, she was able to identify and explain two benefits and two drawbacks, providing relevant examples with the help of the suggested mind map and speaking structure.
+
+In the Culture in Context section, she could give brief answers to follow-up questions about Germany, Brazil, and Poland with teacher support. Listening was more challenging, even after vocabulary preparation and keyword identification, so she needs further listening practice. In the final speaking activity, she demonstrated good idea development and was able to expand on her chosen topic with teacher guidance."	Tae Hee needs to improve her ability to construct and expand sentences when expressing opinions and explaining ideas, particularly when responding to follow-up questions.	Practise using complete sentences instead of relying on short answers. Review common sentence structures for expressing opinions, giving reasons, and providing examples. Practise answering open-ended questions independently to improve sentence formation and fluency.	"Tae Hee should pay more attention to word stress, syllable clarity, and final consonant sounds to improve her overall pronunciation.
+
+Words to practise:
+
+countries
+
+international students
+
+language improvement
+
+punctual
+
+barriers
+
+politely
+
+confrontation
+
+incense
+
+loss of face
+
+mantra music
+
+executives
+
+shrine"	"Listen to the correct pronunciation of unfamiliar words and repeat them several times.
+
+Pay attention to word stress and final consonant sounds.
+
+Practise reading vocabulary aloud in full sentences to improve pronunciation in context."	Tae Hee was able to understand and use topic-related vocabulary about international students, working abroad, and cultural practices. She could also apply the given vocabulary to express ideas about the benefits and drawbacks of working overseas. She should continue reviewing new words and practising them in complete sentences to improve retention and use them more confidently in speaking.
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	1	She is very active in speaking practice, always tries to repeat the sentences with correct pronunciation after the teacher, and shows strong focus during the lesson. She demonstrates good effort in using new words and structures in her own sentences.	She sometimes confuses prepositions, for example using talk with instead of talk to. She also occasionally struggles with sentence building when applying new grammar.	She can review common verb + preposition combinations and practice them in short speaking drills. To strengthen sentence building, she should continue making simple sentences with new structures and then gradually extend them.	She often misses final consonant sounds, such as in beach /biːtʃ/, sometimes /ˈsʌm.taɪmz/, always /ˈɔːl.weɪz/, and commute /kəˈmjuːt/. She also confuses some sounds influenced by Korean, for example /f/ vs /p/ (frequently), /l/ vs /n/ (ignore), and /r/ vs /l/ (prefer, break).	She should practice minimal pairs for /f/–/p/, /l/–/n/, and /r/–/l/, using repetition drills. Reading aloud short sentences that include final consonants will help her strengthen the habit of pronouncing endings clearly.	"Commute /kəˈmjuːt/ – to travel regularly to work or school. 
+Example: She commutes to the city every day by train. 
+
+Take a break /teɪk ə breɪk/ – to stop working to rest. 
+Example: Let’s take a break and grab some coffee. 
+
+Prefer /prɪˈfɜːr/ – to like something better than another. 
+Example: I prefer tea over coffee. 
+
+Schedule /ˈskɛdʒuːl/ or /ˈʃɛdjuːl/ – a plan of events or tasks. 
+Example: The meeting is scheduled for 3 PM. 
+
+Get ready /ɡɛt ˈrɛdi/ – to prepare. 
+Example: I need to get ready for the presentation. 
+
+Plan ahead /plæn əˈhɛd/ – to prepare for the future. 
+Example: They always plan ahead for family vacations. 
+
+Help out /hɛlp aʊt/ – to assist. 
+Example: Can you help out with the decorations? 
+
+Work on /wɜːrk ɒn/ – to focus on or improve. 
+Example: He’s working on his final project. 
+
+Run out of /rʌn aʊt ʌv/ – to have no more of something. 
+Example: We ran out of milk this morning. "
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	2	The learner is very active and shows strong motivation in class. She is willing to try speaking even when she is not confident, and she asks questions to check her understanding.	She sometimes forgets to review new vocabulary and grammar, so she may forget quickly after class.	She should spend a few minutes after each lesson to review words and structures with simple sentences. Repeating them aloud or using them in daily examples will help her remember longer.	She has some difficulty with final consonant clusters such as /st/ in relaxed and focused. She also finds it hard to pronounce /r/ and /l/ sounds in words like different, relaxing, and challenging.	She can practice slowly by breaking the sounds into parts, for example fo-cus-t for focused. Recording her voice and comparing with a model can also help. For /r/ and /l/, she should exaggerate the tongue position and practice with minimal pairs (e.g. right vs. light).	"Take up /teɪk ʌp/ – To start a new hobby or activity (Bắt đầu một sở thích mới).
+Example: I am taking up photography because I love capturing moments.
+
+Get back into /ɡɛt bæk ˈɪntuː/ – To start doing something again after a break (Bắt đầu lại sau khi dừng).
+Example: She is getting back into jogging after a long time.
+
+Try out /traɪ aʊt/ – To test something new (Thử một điều mới).
+Example: We are trying out a new board game this weekend.
+
+Keep up with /kiːp ʌp wɪð/ – To continue learning or improving (Theo kịp, duy trì).
+Example: He is keeping up with his piano lessons by practicing daily.
+
+Give up /ɡɪv ʌp/ – To stop doing something (Bỏ cuộc).
+Example: I am not giving up on learning to swim.
+
+Creative /kriˈeɪtɪv/ – Good at making new ideas (Sáng tạo).
+Example: She is being very creative with her new painting.
+
+Challenging /ˈtʃælɪndʒɪŋ/ – Difficult but interesting and rewarding (Thử thách, khó nhưng thú vị/đáng làm).
+Example: I am finding knitting very challenging.
+
+Relaxing /rɪˈlæksɪŋ/ – Making you calm and comfortable (Thư giãn).
+Example: They are listening to music because it is very relaxing.
+
+Exciting /ɪkˈsaɪtɪŋ/ – Making you happy and full of energy (Hào hứng).
+Example: We are learning to dance, and it is really exciting.
+
+Focused /ˈfoʊ.kəst/ – Concentrating without distractions (Tập trung).
+Example: She is staying focused while practicing the guitar."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	3	The learner is very active and always tries to participate, even when she feels less confident. She is eager to learn, asks questions, and shows strong effort during speaking practice.	She sometimes forgets to review grammar and vocabulary after class, so she cannot use new words easily in the next lesson. She also makes small mistakes with comparatives and superlatives, especially with longer adjectives and irregular forms.	She should spend a few minutes after class to practice short sentences such as “This restaurant is more expensive than that one” or “He is the best colleague in the office.” Repeating and comparing with examples will help her remember.	She has difficulty with some words like "comfortable, careful, temperature, deepest, colleague and opinion". She also often misses final consonants such as in "tax, because or best" which may change the meaning.	She should practice breaking words into syllables and saying them slowly, then speed up step by step. Recording her voice and checking the final sounds with a model will make her pronunciation clearer.	"Salary /ˈsæləri/ – Money earned for work (tiền lương).
+Example: His salary is higher than hers.
+
+Promotion /prəˈmoʊʃən/ – Moving to a higher position at work (sự thăng chức).
+Example: She got the biggest promotion in the company.
+
+Flexible /ˈflɛksəbl/ – Able to change easily (linh hoạt).
+Example: His schedule is more flexible than mine.
+
+Colleague /ˈkɒliːɡ/ – A person you work with (đồng nghiệp).
+Example: My colleague is the friendliest in the office.
+
+Take on /teɪk ɒn/ – To accept or start doing a responsibility (đảm nhận).
+Example: I took on a new project at work.
+
+Follow up /ˈfɒloʊ ʌp/ – To check again or continue something (theo dõi, kiểm tra lại).
+Example: I sent the customer an email and will follow up next week.
+
+Hand in /hænd ɪn/ – To submit work (nộp bài, nộp công việc).
+Example: He handed in the longest report.
+
+Call off /kɔːl ɒf/ – To cancel an event (hủy bỏ).
+Example: They called off the least important meeting.
+
+Fill out /fɪl aʊt/ – To complete a form (điền vào).
+Example: I filled out the longest form today."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	4	The learner is active and willing to participate in speaking activities. She can use simple past forms correctly in short sentences and tries to apply new vocabulary in her speech.	She sometimes confuses irregular verbs in the past tense and needs to pay more attention to verb endings.	She should review the -ed pronunciation rules and practice short past tense drills daily to make her usage more automatic.	She sometimes mispronounces past as fast and replaces the /ʃ/ sound with /s/ in words like she and delicious. She also has difficulty with words like rob, judge, scientist, and sometimes reads great as greet or since with the wrong vowel sound. Long words like communicate and technology are often rushed, causing missing sounds.	She should slow down when pronouncing longer words and focus on clear individual sounds. Listening and shadowing short recordings of these words will help her fix small pronunciation mistakes.	"Invent /ɪnˈvent/ - To create something new (phát minh).
+Example: Scientists invented the first computer in the 20th century.
+
+Develop /dɪˈvel.əp/ - To improve or create something over time (phát triển).
+Example: Technology developed very quickly in the last 20 years.
+
+Connect /kəˈnekt/ - To join things together, like the internet or people (kết nối).
+Example: People connected with friends online more than before.
+
+Set up /set ʌp/ - To install, arrange or start something (thiết lập, bắt đầu).
+Example: He set up his first email account in 2005.
+
+Log in /lɒɡ ɪn/ - To enter a system using a password (đăng nhập).
+Example: I logged in to my social media account last night.
+
+Turn on /tɜːrn ɒn/ - To start a device (bật lên).
+Example: She turned on her old computer, but it didn’t work."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	5	She made an effort to use Simple Future to describe what she will do in some specific circumstances.	She misused verb forms in the Present Simple and Simple Past Tenses.	"Remember
+1) In the simple present, a verb form depends on the subject, whether it is singular or plural.
+2) In the simple past, you need to change the verb form using irregular or regular verbs."	She mispronounced some complex words, such as journey, guess. She didn't pronounce the ending sound, for example, luggage.	You need to pronounce the ending sounds clearly in English.	"Journey
+Ticket
+Luggage
+Check in
+Set off
+Get on
+Think
+Guess
+"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	6	She was active and confident during speaking practice and used the structure “be going to” correctly in many examples.	She sometimes mixes up “will” and “be going to” when talking about future actions. A few sentences were missing verbs or had incorrect word order when describing plans.	She should practice by repeating complete sentences that contrast “will” and “be going to.” Doing short speaking drills such as “I think it will rain” vs. “It is going to rain” will help her remember when to use each form.	She sometimes speaks too fast and drops ending sounds like /t/ and /d/. Longer verbs such as prepare and improve are occasionally said without clear stress.	She should slow down when saying longer verbs and mark the stressed syllable when reviewing vocabulary. Practicing new words in short sentences out loud will help her sound clearer and more confident.	"Improve /ɪmˈpruːv/ – To make something better (cải thiện, nâng cao).
+Example: She is going to improve her English this year.
+
+Decide /dɪˈsaɪd/ – To choose what to do (quyết định).
+Example: She is going to decide on her next travel plan soon.
+
+Prepare /prɪˈpeə/ – To get ready for something (chuẩn bị).
+Example: She is going to prepare for her presentation next week.
+
+Follow through (with) /ˈfɒləʊ θruː/ – To complete something planned (làm đến cùng, thực hiện kế hoạch).
+Example: She is going to follow through with her study plan.
+
+Map out /mæp aʊt/ – To carefully plan something in detail (lên kế hoạch chi tiết).
+Example: She is going to map out her goals for the next year.
+
+Step up /stɛp ʌp/ – To take responsibility or improve efforts (nỗ lực hơn, đảm nhận trách nhiệm).
+Example: She is going to step up her work performance."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	7	She was very engaged during the speaking activities and could use the Present Perfect and Simple Past in familiar situations. The learner shared her ideas clearly and connected the topic to her own experiences.	She can already tell the difference between the Simple Past and Present Perfect, but she sometimes forgets the structure of the Perfect tense and misses "have" or "has" in her sentences.	She should review the full form of the Present Perfect by repeating short patterns such as “I have done” or “She has finished.” Doing small sentence-building drills will help her remember the structure naturally.	She still feels unsure when pronouncing some longer words such as "daredevil" and "accomplish". She also tends to drop ending sounds.	Practicing pronunciation with short daily repetition will help her sound clearer and more confident.	"Accomplish /əˈkʌmplɪʃ/ – To successfully complete something (hoàn thành, đạt được).
+Example: She has accomplished her goal of learning a new language.
+
+Daredevil /ˈderˌdevəl/ – A person who enjoys risky activities (người ưa mạo hiểm).
+Example: She has always been a daredevil who loves trying extreme sports.
+
+Lifetime goal /ˈlaɪf.taɪm ɡoʊl/ – A very important goal in life (mục tiêu lớn trong đời).
+Example: Visiting Paris has been her lifetime goal since she was young.
+
+Live out (something) /lɪv aʊt/ – To do something you have always dreamed of (thực hiện được ước mơ).
+Example: She has lived out her dream of opening a small café.
+
+Embark on (something) /ɪmˈbɑːrk ɒn/ – To begin an exciting journey or challenge (bắt đầu hành trình, thử thách mới).
+Example: She has embarked on a new challenge to learn photography.
+
+Push oneself (to do something) /pʊʃ wʌnˈsɛlf/ – To challenge yourself to go beyond your limits (thúc đẩy bản thân).
+Example: She has pushed herself to finish a difficult project successfully."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	8	The learner is attentive and participates actively during speaking practice. She can now use the Present Continuous and possessive adjectives more confidently when forming sentences. Her effort to use new vocabulary in context is improving steadily.	She sometimes forgets to add plural endings and articles when speaking, and there are still small errors in sentence structure. She also confuses “through” and “though” in both pronunciation and usage.	She should review sentence patterns and check for plural and article use when speaking. Practicing short dialogues and rewriting corrected sentences after class will help reinforce the correct structure.	She often drops final sounds in words like “mix,” “next,” and “watch,” which makes speech less clear. The learner also confuses similar sounds such as “through” and “though.”	She should slow down and emphasize final sounds while reading aloud. Listening and repeating after short audio clips will help her distinguish and pronounce similar sounds correctly.	"colleague /ˈkɒliːɡ/ – a person you work with (đồng nghiệp)
+Example: “My colleague is helping me with the report right now.”
+
+collaboration /kəˌlæbəˈreɪʃən/ – working together to achieve something (sự hợp tác)
+Example: “Their collaboration is making the project go smoothly.”
+
+allocate /ˈæləkeɪt/ – to assign or give something officially (phân bổ, giao việc)
+Example: “The manager is allocating tasks to her team members now.”
+
+step in /step ɪn/ – to help or take action when needed (can thiệp, giúp đỡ khi cần)
+Example: “Her colleague is busy, so she is stepping in to lead the meeting.”
+
+deal with /diːl wɪð/ – to manage or handle a task or situation (xử lý, giải quyết)
+Example: “She is dealing with her client’s request at the moment.”
+
+run through /rʌn θruː/ – to quickly go over or review something (xem lại nhanh)
+Example: “She is running through her slides before the presentation.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	9	She can use Possessive ’s and Past Simple in simple sentences correctly most of the time. She follows listening instructions carefully and answers comprehension questions accurately.	She sometimes makes mistakes with Past Simple tense, especially irregular verbs.	She should practice forming Past Simple sentences with both regular and irregular verbs by writing 5–10 sentences per day.	Some vowels in words like “refund” /ˈriː.fʌnd/ and “receipt” /rɪˈsiːt/ are sometimes mispronounced.	She can listen to audio examples and repeat the words slowly, then gradually increase speed. Practicing minimal pairs and marking stressed syllables in multi-syllable words will help.	"Refund /ˈriː.fʌnd/ – Money returned after a product is returned (Hoàn tiền)
+My friend's shoes didn’t fit, so she got a refund yesterday.
+
+Receipt /rɪˈsiːt/ – A paper or digital proof of purchase (Biên lai, phiếu thanh toán)
+I found Anna’s receipt in the bag she bought last week.
+
+Discount /ˈdɪs.kaʊnt/ – A reduction in price (Giảm giá)
+There was a big discount on Sarah’s jacket last weekend.
+
+Try on /traɪ ɒn/ – To put on clothes to check fit or look (Thử quần áo, giày dép)
+He tried on his friend’s jacket but didn’t buy it.
+
+Shop around /ʃɒp əˈraʊnd/ – To compare prices before buying (So sánh giá cả trước khi mua)
+We shopped around before buying my sister’s new shoes.
+
+Take back /teɪk bæk/ – To return something to the store (Trả lại sản phẩm)
+Tom took back his wife’s gift because it was too small."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	10	She listens carefully and tries her best to use new grammar and vocabulary in her answers. The learner participates actively and gives clear examples from her personal experience. She stays focused and shows good effort throughout the lesson.	She sometimes struggles with placing adverbs of frequency correctly in sentences. She also needs more practice choosing the correct word form when building longer sentences.	She can review simple sentence patterns like “I usually…”, “She often…”, or “We never…” to get used to word order. Writing short daily sentences using different adverbs of frequency will help her remember the structure.	She often connects sounds too strongly, which causes some syllables to disappear, especially in words like “traveler”, “instruction”, and “coordinate”. She also finds certain words hard to pronounce, such as “rarely”, “conference”, and “argument”.	She can slow down slightly and practice breaking difficult words into clear syllables before saying them at a natural speed. Repeating short recordings of these words will help her improve clarity and reduce sound loss.	"coordinate /koʊˈɔːrdəneɪt/ – To organize different parts to work smoothly together (Điều phối, sắp xếp để các phần hoạt động nhịp nhàng)
+We usually coordinate our travel plans with the head office.
+
+inquiry /ɪnˈkwaɪəri/ – A request for information (Yêu cầu thông tin)
+We often receive inquiries about hotel availability.
+
+accommodation /əˌkɑːməˈdeɪʃən/ – A place to stay during a trip (Chỗ ở khi đi du lịch hoặc công tác)
+The company always books accommodation in advance.
+
+sort out /sɔːrt aʊt/ – To deal with or solve a problem or situation (Giải quyết, xử lý vấn đề)
+She usually sorts out the travel documents before her trips.
+
+follow up on /ˈfɑːloʊ ʌp ɑːn/ – To check progress or continue communication (Theo dõi, kiểm tra tiến độ hoặc liên hệ lại)
+I often follow up on booking confirmations.
+
+turn down /tɜːrn daʊn/ – To refuse or reject something (Từ chối, bác bỏ)
+He rarely turns down an invitation to a conference."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	11	She tries her best in every activity and stays focused during the lesson. She can slowly build full sentences, and this is already good progress compared to the beginning.	She still misses prepositions and articles when forming sentences. She needs more time to remember basic question–answer patterns from previous lessons.	She can review past lessons for 5–10 minutes before class, especially the everyday questions the teacher has taught. She should practice making short sentences with clear prepositions and articles to build accuracy step by step.	She sometimes drops final sounds, which makes some words unclear (lost, always, sometimes, belongings). Longer words are not always stressed correctly.	She can practice reading short sentences aloud and pay attention to final consonants. Listening and repeating simple model sentences will help her improve word stress.	"Belongings /bɪˈlɒŋɪŋz/: the things you own (đồ đạc, tư trang).
+Example: “I packed my belongings in the suitcase at the hotel yesterday.”
+
+Valuable /ˈvæljuəbl/: important or expensive (quý giá, có giá trị).
+Example: “She lost a valuable ring at the restaurant on Saturday night.”
+
+Unattended /ˌʌnəˈtɛndɪd/: not being watched or taken care of (không được trông coi).
+Example: “Someone left an unattended bag in the office this morning.”
+
+Hold on to /hoʊld ɒn tuː/: to keep something safe (giữ chặt, giữ an toàn).
+Example: “I held on to my ticket at the train station yesterday afternoon.”
+
+Turn in /tɜrn ɪn/: to give something to someone in authority (nộp lại, giao nộp).
+Example: “A man turned in my lost wallet at the police station last night.”
+
+Run across /rʌn əˈkrɒs/: to find something by chance (tình cờ tìm thấy).
+Example: “I ran across my old passport in the drawer last week.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	12	She tries her best in every activity and stays engaged throughout the lesson. She is willing to practice new vocabulary and structures, even when the words are long or difficult.	She sometimes mixes countable and uncountable nouns. 	Using simple sentence frames like “I’m going to…” or “I need some…” will help her speak more confidently and with fewer mistakes.	She has difficulty pronouncing longer or unfamiliar words such as appliance, furniture, wardrobe, and asparagus. Some sounds are influenced by Korean pronunciation patterns (Konglish), so certain English sounds change or disappear. 	She can break long words into small syllables and repeat them slowly to reduce Korean sound influence. Shadowing short audio clips will help her hear the vowel and consonant differences more clearly.	"Appliance /əˈplaɪ.əns/: a machine used at home (đồ điện gia dụng).
+Example: “We’re going to buy some small appliances for the kitchen.”
+
+Furniture /ˈfɜː.nɪ.tʃər/: large items in a home like chairs or tables (đồ nội thất).
+Example: “We’re not going to get much furniture until next month.”
+
+Assemble /əˈsem.bəl/: to build or put something together (lắp ráp).
+Example: “I’m going to assemble the new table tonight.”
+
+Move in /muːv ɪn/: to start living in a new home (chuyển vào ở).
+Example: “They’re going to move in this weekend.”
+
+Sort out /sɔːt aʊt/: to organize or fix something (sắp xếp, chỉnh lại).
+Example: “I’m going to sort out the kitchen cupboards today.”
+
+Hang up /hæŋ ʌp/: to put something on a wall or hook (treo lên).
+Example: “We’re going to hang up some art in the living room.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	13	She stays focused and makes a clear effort to use new grammar and vocabulary in class. She is willing to try speaking even when she is not fully confident.	She still forgets key points of the present perfect, especially the use of past participles. She also sometimes mixes present perfect with other tenses and is not confident when choosing the correct form.	She can review a short list of common past participles and practice using them in simple present perfect sentences. Repeating fixed sentence patterns like “I have + past participle” will help her remember the structure more easily.	She forgets the -ed ending quite often, which affects clarity in the present perfect. Some verb phrases also sound unclear when the final sounds are missing.	She can practice saying past participles slowly and clearly, focusing on the -ed ending. Listening and repeating short model sentences will help her remember both the sound and the structure.	"Handle a project /ˈhændl ə ˈprɒdʒɛkt/: to manage a work assignment (quản lý một dự án).
+Example: “I have handled a lot of projects this month.”
+
+Deal with clients /diːl wɪð ˈklaɪənts/: to communicate and solve problems with customers (làm việc với khách hàng).
+Example: “I have dealt with many clients this week.”
+
+Complete a task /kəmˈpliːt ə tæsk/: to finish a job or assignment (hoàn thành nhiệm vụ).
+Example: “I have completed many important tasks today.”
+
+Catch up on /kætʃ ʌp ɒn/: to do something you did not have time to do before (làm bù).
+Example: “I have caught up on a lot of emails recently.”
+
+Hand in /hænd ɪn/: to submit work (nộp).
+Example: “I have handed in many reports this quarter.”
+
+Take on /teɪk ɒn/: to accept new work or responsibility (đảm nhận thêm công việc, trách nhiệm).
+Example: “I have taken on a lot of new responsibilities lately.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	14	She stays engaged and is willing to talk about her habits during speaking activities. She can use simple gerunds and infinitives with teacher support.	She is still confused about when to use gerunds or infinitives, especially with verbs like “enjoy”, “want”, and “avoid”. She sometimes needs extra time to choose the correct structure before speaking.	She can remember simple rules such as “enjoy + -ing” and “want + to”. Practicing short model sentences from the lesson will help her respond more quickly and confidently.	Some longer verb phrases and phrasal verbs are not pronounced clearly. Final sounds are sometimes missing, which can affect understanding.	She can practice saying phrases slowly and clearly, focusing on the last sound of each word. Repeating short sentences after the teacher will help improve clarity and rhythm.	"Break a habit /breɪk ə ˈhæbɪt/: to stop doing something that is a regular bad behavior (bỏ một thói quen xấu).
+Example: “I’m trying to break the habit of checking my phone every night.”
+
+Make an effort /meɪk ən ˈefət/: to try hard to do something (cố gắng).
+Example: “She made an effort to sleep earlier this week.”
+
+Form a routine /fɔːm ə ruːˈtiːn/: to create a regular pattern of behavior (tạo thói quen).
+Example: “He wants to form a routine of exercising every morning.”
+
+Fall back into /fɔːl bæk ˈɪntuː/: to return to a bad habit after stopping (quay lại thói quen xấu).
+Example: “She fell back into eating junk food at night.”
+
+Get over /ɡɛt ˈəʊvə(r)/: to recover from something difficult (vượt qua).
+Example: “He got over his bad sleeping habits last month.”
+
+Hold back /həʊld bæk/: to stop yourself from doing or saying something (kìm lại, kiềm chế).
+Example: “She held back from saying what she really thought.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	15	She is cooperative and willing to practice customer service situations using “will”. She tries to respond politely and follow the lesson structure with teacher guidance. The teacher supported her by explaining the meaning of each discussion question and clearly guiding what points were needed for a complete answer in an exam setting. Her speaking skill will need more focused practice in the coming lessons to best support her before the exam in March next year.	She sometimes forgets to add -s for third-person singular verbs, especially in the present simple. During speaking discussion questions, she has difficulty fully understanding the question and deciding what information is needed in her answer.	She can review common present simple sentence patterns and practice adding -s with he/she/it. For speaking, breaking the question into small parts and planning key ideas before answering will help her give more complete responses.	Some sentences sound incomplete because of unclear verb endings. 	She can focus on clear verb endings in short sentences. Repeating model answers from the lesson will help improve accuracy and confidence.	"Provide a solution /prəˈvaɪd ə səˈluːʃən/: to give or offer an answer to a problem (đưa ra giải pháp).
+Example: “I’ll provide a solution by the end of the day.”
+
+Handle the issue /ˈhændl ði ˈɪʃuː/: to take responsibility for solving a problem (xử lý vấn đề).
+Example: “Don’t worry, I’ll handle the issue for you.”
+
+Follow up (with) /ˈfɒləʊ ʌp/: to contact someone again after a first interaction (theo dõi, liên hệ lại).
+Example: “I’ll follow up with an email tomorrow morning.”
+
+Run into (a problem) /rʌn ˈɪntuː/: to unexpectedly face a problem (gặp phải vấn đề).
+Example: “It seems you ran into a login issue.”
+
+Bring up (a concern) /brɪŋ ʌp/: to mention something for discussion (đề cập vấn đề).
+Example: “Thank you for bringing up the delay.”
+
+Look over (details) /lʊk ˈəʊvə(r)/: to examine something carefully (xem xét kỹ).
+Example: “I’ll look over your order and get back to you soon.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	16	She is willing to speak and tries to use the lesson vocabulary when describing festivals. She stays cooperative and follows teacher guidance during speaking practice.	She still needs more support to use longer phrases smoothly when speaking. Sometimes she pauses because she is not fully confident with word forms.	She can practice key phrases from the lesson in short sentences before speaking tasks. Using simple sentence frames will help her respond more smoothly.	She has difficulty pronouncing some words from the lesson, especially longer words or words with similar sounds. Words like necklace, wrestling, wrestler, special, especially, rule, and costume are still challenging, and rule is sometimes pronounced like ruler.	She can practice these words slowly and clearly, focusing on vowel length and consonant sounds. Repeating the words in short lesson sentences will help her remember the correct pronunciation.	"Set off fireworks /set ɒf ˈfaɪəwɜːks/: to light fireworks for celebration (bắn pháo hoa).
+Example: “People set off fireworks during Bastille Day.”
+
+Dance in the parade /dɑːns ɪn ðə pəˈreɪd/: to dance in a public celebration (nhảy múa trong lễ diễu hành).
+Example: “People dance in the parade to celebrate Mardi Gras.”
+
+Throw bead necklaces /θrəʊ biːd ˈnɛkləsɪz/: to throw necklaces during a parade (ném vòng hạt).
+Example: “They throw bead necklaces during the parade.”
+
+Watch wrestling /wɒtʃ ˈrɛslɪŋ/: to watch a wrestling competition (xem đấu vật).
+Example: “People watch wrestling during the festival.”
+
+Wish each other well /wɪʃ iːtʃ ˈʌðə wel/: to say good wishes (chúc nhau điều tốt đẹp).
+Example: “Families wish each other well during the holiday.”
+
+Wear costumes /weə ˈkɒstjuːmz/: to dress in special clothes (mặc trang phục hóa trang).
+Example: “People wear costumes for the street parade.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	17	She is cooperative and tries to respond to questions during speaking activities. She follows the lesson structure and makes an effort to apply the target grammar.	She has not fully remembered some adverbs of frequency such as “rarely” and “seldom”, so she cannot recall them when speaking. During speaking tasks, she relies too much on reading questions from the slide instead of listening to the teacher’s questions, which makes her responses more passive.	She can review and practice common adverbs of frequency in short sentences to improve recall. For speaking, she should focus more on listening to the teacher’s questions and answering based on meaning, as this will better prepare her for exam situations where questions are spoken, not written.	She sometimes pronounces “wear” /weə(r)/ like “were” /wɜː(r)/, which can cause confusion. The word “culture” /ˈkʌl.tʃər/ is often mispronounced with the /uː/ sound instead of the correct /ʌ/ sound.	She can practice minimal pairs like “wear” and “were” to clearly hear and produce the vowel difference. Repeating words like “culture” slowly in short sentences will help her remember the correct vowel sound.	"Catch a cold /kætʃ ə kəʊld/: to become sick because of cold or rain (bị cảm lạnh).
+Example: “If you don’t wear a jacket, you will catch a cold.”
+
+Check the weather /tʃek ðə ˈweðə(r)/: to look at a forecast before going out (kiểm tra thời tiết).
+Example: “If I check the weather, I will bring my umbrella.”
+
+Stay indoors /steɪ ˌɪnˈdɔːz/: to remain inside and not go outside (ở trong nhà).
+Example: “If it rains, we will stay indoors.”
+
+Warm up /wɔːm ʌp/: to become warmer (ấm lên).
+Example: “If the sun comes out, it will warm up.”
+
+Cool down /kuːl daʊn/: to become cooler (mát xuống).
+Example: “If the wind blows, it will cool down.”
+
+Clear up /klɪə(r) ʌp/: when the weather becomes clear after rain (trời quang).
+Example: “If it clears up, we will go for a walk.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	18	She is cooperative and willing to participate in activities related to art and artists. She can understand the general meaning of passive sentences with teacher support.	She is not yet confident in distinguishing between active and passive sentences, which causes hesitation when forming answers. She sometimes needs extra time to decide the correct sentence structure.	She can practice identifying the subject and focus of each sentence before choosing active or passive form. Using simple sentence patterns like “be + past participle” will help her build accuracy.	She has difficulty pronouncing -ed endings, especially in passive structures. Some longer words and phrases in today’s lesson are also challenging for her pronunciation.	She should practice the three -ed sounds (/t/, /d/, /ɪd/) with short passive sentences. Repeating longer phrases slowly and breaking them into smaller parts will help improve clarity.	"be inspired by /bi ɪnˈspaɪəd baɪ/: to feel motivated or full of ideas because of someone or something (được truyền cảm hứng bởi).
+Example: She was inspired by the book to become a writer.
+
+be influenced by /bi ˈɪnfluənst baɪ/: to have your ideas or style changed by someone or something (bị ảnh hưởng bởi).
+Example: His art was influenced by Japanese culture.
+
+be fascinated by /bi ˈfæsɪneɪtɪd baɪ/: to be very interested in something (bị cuốn hút/hứng thú bởi).
+Example: The children were fascinated by the magician.
+
+be moved by /bi muːvd baɪ/: to feel strong emotions because of something meaningful (xúc động/cảm động bởi).
+Example: I was moved by the speech at the ceremony."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	19	She is cooperative and willing to practice reported speech in guided activities. With teacher support, she can understand the general idea of reporting health questions.	She finds it difficult to understand tense backshifting in reported speech and often translates sentences word by word into Vietnamese, which makes the meaning unclear. For example, she is confused when changing “Are you tired?” into “She asked if I was tired.”	She can focus on understanding the meaning first instead of translating word by word. Learning reported speech as a meaning-based structure (e.g. present → past) and practicing simple examples will help her translate more naturally into Vietnamese.	She has difficulty pronouncing some words in the lesson, especially longer words and similar sound pairs. Words such as medicine (/ˈmedɪsən/), pressure (/ˈpreʃər/), and illness (/ˈɪlnəs/) are still challenging, especially with the /l/ and /n/ sounds. She also often confuses pill (/pɪl/) and fill (/fɪl/) due to the influence of Korean pronunciation, and sometimes mixes up form (/fɔːm/) and from (/frɒm/).	She should practice minimal pairs and repeat words slowly in short sentences. Listening and repeating after the teacher will help reduce the influence of Korean pronunciation on English sounds.	"take medicine /teɪk ˈmedɪsən/: to consume medicine to feel better (uống thuốc).
+Example: “The doctor asked if I took medicine every day.”
+
+have a check-up /hæv ə ˈtʃekʌp/: to go to the doctor for a general exam (đi khám tổng quát).
+Example: “She asked when I last had a check-up.”
+
+follow a diet /ˈfɒləʊ ə ˈdaɪət/: to eat specific food for health reasons (ăn theo chế độ).
+Example: “He asked if I followed a low-sugar diet.”
+
+get over (an illness) /ɡet ˈəʊvə(r)/: to recover from being sick (khỏi bệnh).
+Example: “She asked if I had gotten over the flu.”
+
+fill out (a form) /fɪl aʊt/: to complete a document (điền đơn).
+Example: “The nurse asked me to fill out the form.”
+
+come in (for a test) /kʌm ɪn/: to arrive for an appointment (đến để làm xét nghiệm).
+Example: “The receptionist asked if I could come in at 2 p.m.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	20	She is cooperative and willing to practice speaking about technology and personal experiences. She can follow the structure of Present Perfect and question tags with teacher support.	She is still not fully confident in using Present Perfect and sometimes hesitates with the past participle form. She also needs more time to use question tags correctly and choose the right auxiliary.	She can review the form “have/has + past participle” and practice short fixed patterns such as “I’ve done…, haven’t I?”. Repeating model sentences from class will help her respond faster and more accurately.	Some longer words and phrasal verbs in the lesson are not pronounced clearly, which can affect understanding in speaking activities.	She can practice breaking long words into syllables and repeat them slowly in full sentences. Listening and shadowing the teacher’s model will help improve clarity and confidence.	"reset a password /ˈriːset ə ˈpɑːswɜːd/: to change your password to a new one (đặt lại mật khẩu).
+Example: “I’ve just reset my password, haven’t I?”
+
+install an app /ɪnˈstɔːl ən æp/: to add a new app to a device (cài đặt ứng dụng).
+Example: “He’s installed a new app, hasn’t he?”
+
+access your account /ˈækses jɔːr əˈkaʊnt/: to log into your online account (truy cập tài khoản).
+Example: “They haven’t accessed their account yet, have they?”
+
+log in (to) /lɒɡ ɪn/: to enter a system with a username and password (đăng nhập).
+Example: “You’ve logged in already, haven’t you?”
+
+turn off /tɜːn ɒf/: to stop a device by pressing a button (tắt thiết bị).
+Example: “She’s turned off her phone, hasn’t she?”
+
+plug in /plʌɡ ɪn/: to connect a device to electricity (cắm điện).
+Example: “You haven’t plugged in the charger yet, have you?”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	21	She is cooperative and willing to describe how products are made using the passive voice. She follows the speaking frame and tries to use linking words in complete sentences.	She still needs more practice with the passive voice, especially keeping the full structure “be + past participle” when speaking. She sometimes hesitates when forming longer sentences in steps.	She can practice fixed patterns such as “It is made of…”, “It is used to… because…”. Repeating the speaking frame and building sentences step by step will help her gain confidence and accuracy.	She has difficulty pronouncing some key words from the lesson, and several words are still often mispronounced. These include “metal” /ˈmetl/, “shape” /ʃeɪp/, “charge” /tʃɑːdʒ/ (sometimes confused with “change” /tʃeɪndʒ/), “use” /juːz/, “user” /ˈjuːzə(r)/, and “used” /juːzd/ (often pronounced the same as “user”), “fabric” /ˈfæbrɪk/, and “device” /dɪˈvaɪs/.	She should practice minimal pairs such as “charge” and “change”, and clearly distinguish verb, noun, and past forms like “use”, “user”, and “used”. Breaking longer words into syllables and repeating them in short passive sentences will help improve clarity.	"make a product /meɪk ə ˈprɒdʌkt/: to create or produce something (sản xuất một sản phẩm).
+Example: “Factories make products in large quantities.”
+
+use a machine /juːz ə məˈʃiːn/: to operate a machine (sử dụng máy móc).
+Example: “We use a machine to cut the paper.”
+
+solve a problem /sɒlv ə ˈprɒbləm/: to find a solution (giải quyết vấn đề).
+Example: “This tool helps solve a problem at work.”
+
+take apart /teɪk əˈpɑːt/: to separate something into pieces (tháo rời).
+Example: “The phone was taken apart to fix the screen.”
+
+put together /pʊt təˈɡeðə(r)/: to assemble or build (lắp ráp).
+Example: “The table was put together in ten minutes.”
+
+find out /faɪnd aʊt/: to discover or learn (tìm ra, phát hiện).
+Example: “We found out how the machine was made.”"
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	22	She can understand the basic meaning of “I wish” to talk about unreal or different situations in the present. She is willing to use the structure to express her wishes about appearance and life.	She is still confused about using the Past Simple after “I wish” to talk about the present. She sometimes forgets to change the verb form and still uses the present tense.	She should remember the pattern “I wish + S + V2/ed” for present wishes, for example: “I wish I were taller.” Practicing short fixed sentences with different subjects and adjectives will help her use the structure more naturally.	She has difficulty with some key words in the lesson: muscular /ˈmʌs.kjə.lər/ (often missing the /s/ sound in the middle), technology /tekˈnɒl.ə.dʒi/, appearance /əˈpɪə.rəns/, shape /ʃeɪp/ (sometimes confused with “set”), health /helθ/ (sometimes read like “head”), wear /weər/ (confused with “were” /wɜːr/), and necessary /ˈnes.ə.ser.i/.	She should practice breaking long words into syllables and repeat them slowly in full “I wish” sentences. Focusing on minimal pairs such as wear – were and health – head will help her improve clarity.	"Good shape /gʊd ʃeɪp/: healthy and physically fit (khỏe mạnh, vóc dáng tốt).
+Example: I wish I were in good shape like my brother.
+
+Perfect eyesight /ˈpɜː.fɪkt ˈaɪ.saɪt/: very good vision (thị lực hoàn hảo).
+Example: She wishes she had perfect eyesight.
+
+Muscular build /ˈmʌs.kjə.lər bɪld/: a strong and well-developed body (thân hình cơ bắp).
+Example: He wishes he had a more muscular build.
+
+Shape up /ʃeɪp ʌp/: improve physical condition or fitness (cải thiện thể lực, vóc dáng).
+Example: I wish I could shape up before summer.
+
+Keep up with /kiːp ʌp wɪð/: maintain the same pace or standard (theo kịp).
+Example: I wish I could keep up with my fitness class.
+
+Put on (weight) /pʊt ɒn/: gain weight (tăng cân).
+Example: I wish I didn’t put on weight so easily."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	23	Ms. Tae Hee shows effort in following the lesson and is willing to try forming sentences based on the teacher’s guidance. She is cooperative in class and actively participates when given clear examples and support.	She still has difficulty distinguishing between adjectives and adverbs, especially their correct usage and position in a sentence. This causes frequent confusion when she tries to express ideas more clearly.	She should review basic sentence patterns that show where adjectives and adverbs are placed. Practicing short model sentences and rewriting them with adverbs will help her build better accuracy.	Ms. Tae Hee often forgets to pronounce the -ed ending of verbs. This affects how clearly her meaning is understood, especially when talking about past actions.	She is encouraged to practice -ed endings by grouping verbs into /t/, /d/, and /ɪd/ sounds and reading them aloud regularly. Repeating short sentences instead of single words will help her remember the correct pronunciation more naturally.	"give a presentation /ɡɪv ə ˌprez.ənˈteɪ.ʃən/: to speak formally in front of a group (thuyết trình).
+Example: I have given a presentation confidently.
+
+follow instructions /ˈfɒl.əʊ ɪnˈstrʌk.ʃənz/: to do what is written or told (làm theo hướng dẫn).
+Example: He has followed instructions carefully.
+
+solve a problem /sɒlv ə ˈprɒb.ləm/: to find an answer to something difficult (giải quyết vấn đề).
+Example: She has solved a problem successfully.
+
+figure out /ˈfɪɡ.ər aʊt/: to understand something (hiểu ra, tìm ra).
+Example: I have figured out how to use this machine.
+
+carry on /ˈkæri ɒn/: to continue doing something (tiếp tục).
+Example: We have carried on practicing every day.
+
+work on /wɜːk ɒn/: to try to improve or complete something (cố gắng hoàn thành công việc, cải thiện).
+Example: She has worked on her cooking skills patiently."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	24	She was able to follow the lesson topic about safety situations and understood the main use of “can”, “should”, and “must” with teacher guidance. She tried to apply the first conditional structure in simple sentences during practice activities.	In situation-based speaking activities, she still needs time to understand the problem clearly before giving advice. When forming sentences with “if… will…”, she sometimes hesitates and is not fully confident with the sentence structure.	She should practice using short fixed patterns such as “You should…”, “You must…”, and “If…, you will…” to build stronger sentence structure habits. More repetition through role-play will help her respond more naturally and confidently.	She occasionally forgets final sounds when speaking longer sentences, especially in conditional structures. This affects the clarity of her ideas during discussion activities.	She should slow down and focus on completing each word clearly when giving advice. Practicing full model sentences aloud will help improve both fluency and pronunciation accuracy.	"emergency exit /ɪˈmɜːrdʒənsi ˈɛɡzɪt/: a special door used to leave a place quickly in danger (cửa thoát hiểm).
+Example: Always find the emergency exit when you enter a building.
+
+safety rules /ˈseɪfti ruːlz/: rules to keep people safe (quy tắc an toàn).
+Example: You must follow the safety rules at work.
+
+fire alarm /ˈfaɪər əˈlɑːrm/: a device that makes noise when there is a fire (chuông báo cháy).
+Example: If the fire alarm rings, leave the building immediately.
+
+get out (of) /ɡet aʊt/: leave a place quickly (ra khỏi, thoát ra).
+Example: Get out of the room if there is smoke.
+
+look out (for) /lʊk aʊt fɔːr/: be careful or watch for danger (chú ý, coi chừng).
+Example: Look out for cars before you cross the street.
+
+call for (help) /kɔːl fɔːr/: ask someone to help (kêu gọi giúp đỡ).
+Example: You must call for help in an emergency."
+PBLA2-2500139	N - Vũ Tae Hee RS	CEFR-A2	15/09/2025	25	Ms. Tae Hee actively participated in this review session and carefully went through a full speaking test with the teacher. She was cooperative and showed good focus when learning how to structure answers and develop ideas more clearly for the exam.	She sometimes overuses simple words such as “like”, which makes her answers less varied and less natural. In longer answers, she also needs to organize her ideas more clearly instead of speaking in short, repeated patterns.	The teacher guided her to use more varied expressions such as “I enjoy”, “I love”, and “I really like” to improve lexical range. She should continue practicing full model answers and follow the suggested structure for each speaking part to build more confidence and fluency before the exam.	She still pronounces “wear” /weər/ and “were” /wɜːr/ similarly, which may cause confusion for listeners. She is also not consistent with -ed endings and tends to pronounce most verbs as /ɪd/, even when words like “confused” /kənˈfjuːzd/ and “learned” /lɜːrnd/ should not be pronounced with /ɪd/.	She should practice minimal pairs such as “wear” and “were” and pay attention to vowel differences. For -ed endings, she needs to review the three sounds /t/, /d/, and /ɪd/ and practice them in full speaking sentences instead of single words.	"1. relaxed /rɪˈlækst/: feeling calm and comfortable (cảm thấy thư giãn)
+2. boost (our mood) /buːst/: to improve or increase something (tăng, cải thiện – ví dụ cải thiện tâm trạng)
+3. energetic /ˌenəˈdʒetɪk/: full of energy (tràn đầy năng lượng)
+4. camping /ˈkæmpɪŋ/: staying outside in a tent (cắm trại)
+5. roasted food /ˈrəʊstɪd fuːd/: food cooked over fire (đồ ăn nướng)
+6. campfire /ˈkæmpfaɪər/: a fire made outside when camping (lửa trại)
+7. go sightseeing /ɡəʊ ˈsaɪtsiːɪŋ/: visit places of interest (đi tham quan, ngắm cảnh)
+8. landmarks /ˈlændmɑːrks/: famous places or buildings (địa danh nổi tiếng)
+9. sun-bathing /ˈsʌnbeɪðɪŋ/: lying in the sun to get tan (tắm nắng)
+10. share our stories /ʃeər aʊər ˈstɔːriz/: tell personal experiences (chia sẻ câu chuyện)"
+PBLB1-2500163	Trần Thị Mỹ Hạnh RS	CEFR-B1	29/09/2025	1	She stays focused during the lesson, grasps the Past Perfect quickly, and does well on the related grammar exercises. Well done!	"She communicates well and uses a range of grammar. She just needs to remember to:
+1. Use the correct tense when talking about the past (I had eaten eggs before I drank coffee yesterday).
+2. Use an adverb instead of an adjective to modify the verb (get your achievement more effective => achieve your goals more effectively)."	"She should: 
+1. Practice using past tenses.
+2. Review common collocations and adverbs for accuracy."	Overall, her pronunciation is clear and easy to follow. She just needs to review -ed endings.	She can review the rules and practice -ed endings more to keep improving.	"Memorable
+Milestone
+Reflect
+Overcome
+Insight
+Learn the hard way
+Plan ahead
+Turn out
+Look back on
+Miss out on"
+PBLB1-2500163	Trần Thị Mỹ Hạnh RS	CEFR-B1	29/09/2025	2	She uses the Present Perfect Continuous tense correctly and clearly recognizes the difference with the Simple form. Her pronunciation is great, and she did the reading tasks well. Well done! 	"1. I’m not usually working overtime.
+2. I has been ...
+"	"1. I don’t usually work overtime. 
+“Usually” + Present Simple => thói quen
+2. I have been ..."	Overall, she has good pronunciation, with clear ending sounds and correct word stress. She just needs to practice these words more: "recently" and "presentation".	She can listen to model recordings on the Oxford Dictionary and record her voice to compare it with the correct pronunciation to notice mistakes.	"Prioritize
+Maintain
+Manage
+Improve
+Balance
+Catch up on
+Stick to
+Work on
+Focus on
+Keep up with"
+PBLB1-2500163	Trần Thị Mỹ Hạnh RS	CEFR-B1	29/09/2025	3	She has good listening skills and uses the future perfect quite well. She just needs a little more practice to produce her answers more quickly and naturally.	"1. When I crossed the bridge, I dropped my suitcase.
+2. We will have organizing a meeting by next week.
+3. It was rained heavily."	"1. When I was crossing the bridge, I dropped my suitcase.
+2. We will have organized a meeting by next week.
+3. It rained heavily.
+4. He should research the culture and lifestyle of the country he will move to, as well as the tech company he will work for."	"Her pronunciation is clear and generally good; she only mispronounced two words:
+1. finished
+2. international "	She can listen to the correct pronunciation and repeat the two words several times to fix them.	"Arrangement
+Coordinate
+Organize
+Map out 
+Follow through
+Carry out
+Sort out 
+Come up with "
+PBLB1-2500163	Trần Thị Mỹ Hạnh RS	CEFR-B1	29/09/2025	4	Overall, she has a good grasp of the future continuous tense. Well done!	Sometimes her ideas are not delivered very clearly, so further practice will help. To improve, she can use more linking words and phrases such as I think, I believe, in addition, moreover, to sum up, and because of these reasons.	"I believe / I think that people’s health will be better by 2030.
+People will be taking better care of their health by investing in modern tools.
+In addition / Moreover, medical equipment will be more modern, and doctors and hospitals will be using better technology to treat diseases.
+Because of these reasons, people will have healthier lives in the future."	"Her pronunciation is generally clear and easy to understand.
+She just needs to pay more attention to a few words, such as “tasty,” “international,” and “processed."	She can practice saying these words to make her pronunciation more accurate.	"Hydrated
+Sedentary
+Processed
+Cut down on
+Stay in shape
+Transform my diet"
+PBLB1-2500163	Trần Thị Mỹ Hạnh RS	CEFR-B1	29/09/2025	5	She understands how to use the first conditional and passive voice correctly. She also shows great effort by actively engaging and attempting to respond even when facing unfamiliar topics.	"To achieve greater fluency, she should practice speaking more regularly.
+She also needs to pay closer attention to specific vocabulary and common phrases. "	"1. 'save electric' should be 'save electricity' (or 'save energy').
+2. 'recycle cook oil' should be 'recycle cooking oil'."	Her pronunciation is generally clear. More practice with these words will help her improve further: pledge, oil, sustainable, sustainability.	She can focus on practicing the words to sound more natural and confident.	"Crowdfunding
+Backer
+Pledge
+Income
+Investment
+Chip in
+Pay off
+Set up
+Run out of
+Turn down"
+PBLB1-2500163	Trần Thị Mỹ Hạnh RS	CEFR-B1	29/09/2025	6	She understands how to use the correct adjective order and the past perfect tense.	"1. My husband usually give me small gifts for no special reason.
+2. to well-prepared for the interview
+3. improve my skill on presentation
+4. When I was young, I can't control my emotions very well."	"1. My husband usually gives me small gifts for no special reason.
+2. to be well-prepared for the interview
+3. improve my presentation skills
+4. When I was young, I couldn't control my emotions very well."	Her pronunciation is very on point, clear, and understandable. She pronounced new words very well, with correct word stress and clear ending sounds. Well done! 	She should continue practicing to maintain her good pronunciation.	"Devastated
+Priceless
+Unforgettable
+Go wrong
+Figure out
+Mess up "
+PBLB1-2500163	Trần Thị Mỹ Hạnh RS	CEFR-B1	29/09/2025	7	She understands how to use the zero and first conditional, and she makes an effort to apply the new structures and vocabulary in her speaking. However, she sometimes uses “will” instead of “would” in the second conditional, so she should pay more attention to this point.	"1. spend more time for my family
+2. It depend on what are you watching online.
+3. If there were no social media, people would not connect to each other easy and they wouldn't have ways for relax."	"1. spend more time with my family
+2. It depends on what you are watching online.
+3. If there were no social media, people would not be able to connect with each other easily, and they wouldn’t have many ways to relax."	Her pronunciation is generally clear. With more practice on the words “engagement” and “colleague,” she will improve even further.	She can focus on practicing the words to sound more natural and confident.	"Distraction
+Reputation
+Engagement
+Cut down on
+Keep up with
+Sign up for"
+PBLB1-2500163	Trần Thị Mỹ Hạnh RS	CEFR-B1	29/09/2025	8	She understands how to use the third conditional but needs more practice to sound more fluent.	"1. I joined in  a charity organization.
+2. a big event for donation
+3. This was our event for donating food to people who have been affected by the flood in central 
+Vietnam.
+4. We had shared the information, kind of stuff people need at that time.
+5. It was success even though we didn’t have more time."	"1. I joined a charity organization.
+2. a big donation event (tự nhiên hơn)
+3. This was our event for donating food to people who were affected by the flood in central Vietnam.
+4. We had shared the information about the types of supplies people needed at that time.
+5. It was a success even though we didn’t have much time."	"1. accurately
+2. imagine
+3. imaginary
+4. experiences"	She can improve by listening to the pronunciation on Oxford Dictionary, repeating the words slowly, recording herself, and using them in sentences.	"Charity
+Community
+Contribution
+Give back
+Pitch in 
+Reach out"
+PBLB1-2500163	Trần Thị Mỹ Hạnh RS	CEFR-B1	29/09/202
+<truncated 2241050 bytes>
+
+NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.
