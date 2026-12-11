@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   X,
   Download,
@@ -41,6 +41,7 @@ import {
   DatePreset,
   PortalVisitRecord,
   PortalSurveyStatus,
+  FollowUpClickResponse,
   loadSurveyResponses,
   calculateSurveyMetrics,
   exportSurveyResponsesToCsv,
@@ -49,7 +50,13 @@ import {
   isDateInPreset,
   loadPortalVisits,
   calculatePortalTrackingMetrics,
+  getLowRatingCriteria,
+  getFourWeekFollowUpDueDate,
+  buildFourWeekFollowUpEmail,
+  fetchFollowUpResponsesFromServer,
+  sendFollowUpEmailViaServer,
 } from '../services/surveyService';
+import { inferHonorific } from '../utils/formatters';
 import { AxcelaLogo } from './AxcelaLogo';
 
 interface SurveyManagementModalProps {
@@ -67,7 +74,43 @@ export const SurveyManagementModal: React.FC<SurveyManagementModalProps> = ({
 
   const [surveys, setSurveys] = useState<SurveyResponse[]>(() => loadSurveyResponses());
   const [portalVisits, setPortalVisits] = useState<PortalVisitRecord[]>(() => loadPortalVisits());
-  const [activeTab, setActiveTab] = useState<'DASHBOARD' | 'LIST' | 'PORTAL_TRACKING'>('DASHBOARD');
+  const [activeTab, setActiveTab] = useState<'DASHBOARD' | 'LIST' | 'PORTAL_TRACKING' | 'FOLLOWUP_4W'>('DASHBOARD');
+  const [followUpClicks, setFollowUpClicks] = useState<FollowUpClickResponse[]>([]);
+  const [isLoadingFollowUps, setIsLoadingFollowUps] = useState(false);
+  const [sendingFollowUpId, setSendingFollowUpId] = useState<string | null>(null);
+  const [previewFollowUpEmail, setPreviewFollowUpEmail] = useState<{
+    to: string;
+    subject: string;
+    htmlBody: string;
+    textBody: string;
+    studentName: string;
+  } | null>(null);
+
+  const refreshFollowUpClicks = async () => {
+    setIsLoadingFollowUps(true);
+    try {
+      const data = await fetchFollowUpResponsesFromServer();
+      setFollowUpClicks(data);
+    } finally {
+      setIsLoadingFollowUps(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      void refreshFollowUpClicks();
+    }
+  }, [isOpen]);
+
+  const followUpQueue = useMemo(() => {
+    return surveys
+      .map((s) => ({
+        survey: s,
+        lowCriteria: getLowRatingCriteria(s),
+        dueDate: getFourWeekFollowUpDueDate(s.submittedAt),
+      }))
+      .filter((item) => item.lowCriteria.length > 0);
+  }, [surveys]);
 
   // Filters
   const [filterSegment, setFilterSegment] = useState<'ALL' | CustomerSegment>('ALL');
@@ -279,6 +322,21 @@ export const SurveyManagementModal: React.FC<SurveyManagementModalProps> = ({
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Theo Dõi Mở Báo Cáo &amp; Khảo Sát ({portalMetrics.viewedCount}/{portalMetrics.total})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('FOLLOWUP_4W');
+                  void refreshFollowUpClicks();
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  activeTab === 'FOLLOWUP_4W'
+                    ? 'bg-rose-600 text-white shadow-xs font-black'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <MailCheck className="w-3.5 h-3.5" />
+                <span>Follow-up 4 Tuần ({followUpQueue.length} · 1-Click: {followUpClicks.length})</span>
               </button>
             </div>
 
@@ -1295,7 +1353,241 @@ export const SurveyManagementModal: React.FC<SurveyManagementModalProps> = ({
               </div>
             </div>
           )}
+
+          {/* TAB 4: FOLLOW-UP 4 TUẦN (RATING 1-2) & PHẢN HỒI 1-CLICK TỪ EMAIL */}
+          {activeTab === 'FOLLOWUP_4W' && (
+            <div className="space-y-6">
+              {/* 1. Phản hồi 1-Click mới nhận từ Email */}
+              <div className="bg-white rounded-2xl border border-emerald-200 shadow-xs overflow-hidden">
+                <div className="px-5 py-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 className="text-sm font-black text-emerald-950 flex items-center gap-2">
+                      <span>📬 Phản hồi 1-Click từ Email Follow-up 4 tuần</span>
+                      <span className="px-2 py-0.5 rounded-full text-[11px] bg-emerald-700 text-white">
+                        {followUpClicks.length} phản hồi
+                      </span>
+                    </h4>
+                    <p className="text-[11px] text-emerald-800 mt-0.5">
+                      Khi học viên bấm chọn trực tiếp trên Email (😍 Rất hài lòng / 😊 Hài lòng / ⚠️ Vẫn cần cải thiện), hệ thống tự động lưu tại đây và bắn cảnh báo ngay vào group Lark QA.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={isLoadingFollowUps}
+                    onClick={() => void refreshFollowUpClicks()}
+                    className="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold cursor-pointer"
+                  >
+                    {isLoadingFollowUps ? 'Đang tải...' : '🔄 Làm mới dữ liệu'}
+                  </button>
+                </div>
+
+                {followUpClicks.length === 0 ? (
+                  <div className="p-8 text-center text-xs text-slate-500">
+                    Chưa có học viên nào bấm phản hồi 1-Click từ email Follow-up. Khi học viên bấm nút trong email, kết quả sẽ xuất hiện ngay tại đây và báo về group Lark!
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500">
+                        <tr>
+                          <th className="py-2.5 px-4">Học viên</th>
+                          <th className="py-2.5 px-4">Tiêu chí &amp; Ngày góp ý gốc</th>
+                          <th className="py-2.5 px-4">Thay đổi cảm nhận</th>
+                          <th className="py-2.5 px-4">Ghi chú thêm của HV</th>
+                          <th className="py-2.5 px-4">Thời gian bấm</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {followUpClicks.map((fc) => (
+                          <tr key={fc.id} className={fc.newRating <= 2 ? 'bg-rose-50/40' : 'hover:bg-slate-50'}>
+                            <td className="py-2.5 px-4">
+                              <div className="font-bold text-slate-900">{fc.studentName}</div>
+                              <div className="text-[11px] font-mono text-slate-500">{fc.studentId || fc.email}</div>
+                            </td>
+                            <td className="py-2.5 px-4">
+                              <div className="font-semibold text-slate-800">{fc.criterion}</div>
+                              <div className="text-[11px] text-slate-500">
+                                {fc.checkpoint}{fc.previousDate ? ` · Góp ý ngày ${fc.previousDate}` : ''}
+                              </div>
+                            </td>
+                            <td className="py-2.5 px-4">
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300">
+                                  Mức {fc.previousRating}/4
+                                </span>
+                                <span className="text-slate-400">→</span>
+                                <span
+                                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                                    fc.newRating === 4
+                                      ? 'bg-emerald-600 text-white'
+                                      : fc.newRating === 3
+                                        ? 'bg-sky-600 text-white'
+                                        : 'bg-rose-600 text-white'
+                                  }`}
+                                >
+                                  {fc.newLabel}
+                                </span>
+                              </div>
+                            </td>
+                            <td className="py-2.5 px-4 text-slate-700 max-w-xs">
+                              {fc.comment ? <span className="italic">&ldquo;{fc.comment}&rdquo;</span> : <span className="text-slate-400">—</span>}
+                            </td>
+                            <td className="py-2.5 px-4 font-mono text-[11px] text-slate-500 whitespace-nowrap">
+                              {new Date(fc.clickedAt).toLocaleString('vi-VN')}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+
+              {/* 2. Hàng đợi học viên cần gửi Email Follow-up sau 4 tuần (Rating 1 & 2) */}
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 className="text-sm font-black text-[#182D4D]">
+                      📅 Danh sách học viên đánh giá Mức 1 (Chưa hài lòng) &amp; Mức 2 (Bình thường)
+                    </h4>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      Email gửi đi đã có sẵn 3 nút bấm 1-Click cho từng tiêu chí + nêu rõ ngày học viên chia sẻ góp ý.
+                    </p>
+                  </div>
+                </div>
+
+                {followUpQueue.length === 0 ? (
+                  <div className="p-8 text-center text-xs text-slate-500">
+                    🎉 Tuyệt vời! Hiện không có học viên nào đánh giá Mức 1 hoặc Mức 2 cần Follow-up.
+                  </div>
+                ) : (
+                  <div className="divide-y divide-slate-200">
+                    {followUpQueue.map(({ survey, lowCriteria, dueDate }) => {
+                      const honorific = inferHonorific(survey.studentName);
+                      const emailPayload = buildFourWeekFollowUpEmail({
+                        studentName: survey.studentName,
+                        honorific,
+                        studentId: survey.studentId,
+                        studentEmail: survey.email,
+                        classCode: survey.classId,
+                        checkpoint: survey.checkpoint,
+                        submittedAt: survey.submittedAt,
+                        lowCriteria,
+                        reSurveyUrl: `${window.location.origin}/axcela-report/${survey.studentId}-${survey.checkpoint}?openSurvey=true`,
+                      });
+                      const isOverdue = dueDate.getTime() <= Date.now();
+                      return (
+                        <div key={survey.id} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50/70">
+                          <div className="space-y-1.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-bold text-slate-900 text-sm">{survey.studentName}</span>
+                              <span className="text-[11px] font-mono text-slate-500">{survey.studentId} · {survey.email}</span>
+                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isOverdue ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}`}>
+                                {isOverdue ? '🔔 Đến hạn gửi Follow-up' : `Hẹn gửi: ${dueDate.toLocaleDateString('vi-VN')}`}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-slate-500">
+                              Khảo sát {survey.checkpoint} ngày <b>{survey.submittedAt.slice(0, 10)}</b> · Tiêu chí Mức 1–2:
+                            </div>
+                            <div className="flex flex-wrap gap-1.5">
+                              {lowCriteria.map((c) => (
+                                <span
+                                  key={c.key}
+                                  className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${
+                                    c.ratingLevel === 1
+                                      ? 'bg-rose-50 text-rose-800 border-rose-200'
+                                      : 'bg-amber-50 text-amber-800 border-amber-200'
+                                  }`}
+                                >
+                                  {c.labelVi}: {c.ratingTextVi}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setPreviewFollowUpEmail({
+                                  to: survey.email,
+                                  subject: emailPayload.subject,
+                                  htmlBody: emailPayload.htmlBody,
+                                  textBody: emailPayload.textBody,
+                                  studentName: survey.studentName,
+                                })
+                              }
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>Xem trước Email 1-Click</span>
+                            </button>
+                            <button
+                              type="button"
+                              disabled={sendingFollowUpId === survey.id || !survey.email}
+                              onClick={async () => {
+                                setSendingFollowUpId(survey.id);
+                                const res = await sendFollowUpEmailViaServer({
+                                  to: survey.email,
+                                  subject: emailPayload.subject,
+                                  htmlBody: emailPayload.htmlBody,
+                                  textBody: emailPayload.textBody,
+                                });
+                                setSendingFollowUpId(null);
+                                if (res.success) {
+                                  onNotify?.('success', `Đã gửi Email Follow-up 1-Click đến ${survey.email}!`);
+                                } else {
+                                  onNotify?.('error', res.error || 'Gửi email thất bại.');
+                                }
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00764B] hover:bg-[#005e3c] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                            >
+                              <Send className="w-3.5 h-3.5" />
+                              <span>{sendingFollowUpId === survey.id ? 'Đang gửi...' : 'Gửi ngay'}</span>
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
+
+        {/* Preview Modal cho Email Follow-up 4 tuần (1-Click) */}
+        {previewFollowUpEmail && (
+          <div className="fixed inset-0 z-70 flex items-center justify-center bg-black/60 p-4">
+            <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+              <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-bold text-slate-500">To: {previewFollowUpEmail.to}</div>
+                  <div className="text-sm font-black text-[#182D4D]">{previewFollowUpEmail.subject}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewFollowUpEmail(null)}
+                  className="p-1 rounded-lg text-slate-400 hover:bg-slate-200 cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="p-5 overflow-y-auto flex-1 bg-slate-100/60">
+                <div dangerouslySetInnerHTML={{ __html: previewFollowUpEmail.htmlBody }} />
+              </div>
+              <div className="px-5 py-3 bg-white border-t border-slate-200 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPreviewFollowUpEmail(null)}
+                  className="px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 cursor-pointer"
+                >
+                  Đóng
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Detail Modal View */}
         {selectedResponse && (

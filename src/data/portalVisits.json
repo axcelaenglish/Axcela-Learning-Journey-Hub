@@ -1,5 +1,18 @@
 [
   {
+    "id": "C-2600939_CP2",
+    "studentId": "C-2600939",
+    "studentName": "C-2600939",
+    "checkpoint": "CP2",
+    "classCode": "",
+    "email": "",
+    "firstVisitedAt": "2026-12-09 08:18:36",
+    "lastVisitedAt": "2026-12-09 08:18:36",
+    "visitCount": 1,
+    "source": "email",
+    "surveyStatus": "VIEWED_NOT_SUBMITTED"
+  },
+  {
     "id": "C-2500011_CP3",
     "studentId": "C-2500011",
     "studentName": "C-2500011",
@@ -7,9 +20,9 @@
     "classCode": "",
     "email": "",
     "firstVisitedAt": "2026-12-09 07:08:16",
-    "lastVisitedAt": "2026-12-09 07:23:19",
-    "visitCount": 15,
-    "source": "email",
+    "lastVisitedAt": "2026-12-09 10:13:57",
+    "visitCount": 85,
+    "source": "portal",
     "surveyStatus": "VIEWED_NOT_SUBMITTED"
   },
   {
@@ -33,8 +46,8 @@
     "classCode": "",
     "email": "",
     "firstVisitedAt": "2026-12-08 10:16:49",
-    "lastVisitedAt": "2026-12-09 04:00:37",
-    "visitCount": 4,
+    "lastVisitedAt": "2026-12-09 09:38:23",
+    "visitCount": 10,
     "source": "email",
     "surveyStatus": "VIEWED_NOT_SUBMITTED"
   },

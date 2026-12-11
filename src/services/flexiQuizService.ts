@@ -72,6 +72,7 @@ export interface FlexiQuizResult {
   speakingCefr?: string;
   overallScale?: number;
   overallCefr?: string;
+  writingPrompt?: string; // Đề bài / câu hỏi Writing gốc từ FlexiQuiz để đối chiếu chấm Content
   writingSubmission: string; // Phần trả lời writing của học viên
   rawText?: string;
   source: 'email' | 'pdf_upload';
@@ -478,59 +479,115 @@ export function parseFlexiQuizContent(
     }
   }
 
-  // 9. Bóc tách đoạn bài Writing học viên viết (hỗ trợ nhiều Part / nhiều đoạn văn từ FlexiQuiz)
+  // 9. Bóc tách ĐỀ BÀI (câu hỏi) + ĐOẠN BÀI VIẾT của học viên (hỗ trợ chuẩn PDF Report - Responses.pdf của FlexiQuiz)
+  let writingPrompt = '';
   let writingSubmission = '';
   if (detectedSkill === 'Writing' || detectedSkill === 'Mixed' || detectedSkill === 'Unknown') {
+    const cleanPdfNoise = (s: string) =>
+      s
+        .replace(/--\s*\d+\s*of\s*\d+\s*--/gi, '')
+        .replace(/For the Speaking Part[\s\S]*$/i, '')
+        .replace(/We wish you all the best[\s\S]*$/i, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+
     const isBoilerplateLine = (line: string): boolean => {
       const l = line.trim();
       if (!l) return true;
-      return /^(?:Quiz\s*Name|First\s*Name|Last\s*Name|Full\s*Name|User\s*Name|Email|Date|Submitted|Completed|Time\s*Taken|Score|Points|Grade|Pass\s*Mark|Result|Status|View\s*results|Powered\s*by\s*FlexiQuiz|Unsubscribe|http|www\.|---\s*ATTACHMENT)/i.test(
+      return /^(?:Quiz\s*Name|First\s*Name|Last\s*Name|Full\s*Name|User\s*Name|Email|Date|Submitted|Completed|Time\s*Taken|Score|Points|Grade|Pass\s*Mark|Result|Status|View\s*results|Powered\s*by\s*FlexiQuiz|Unsubscribe|http|www\.|---\s*ATTACHMENT|IMPORTANT\s*NOTE|Time:|Page:|Duration)/i.test(
         l
       );
     };
 
-    // Cách 1: Bắt tất cả các khối Answer / Response / Student's Response (hỗ trợ cả Part 1 + Part 2)
-    const answerBlockRegex =
-      /(?:Student['’]?s?\s*Response|Your\s*Answer|Learner['’]?s?\s*Answer|Writing\s*Answer|Câu trả lời(?:\s*writing)?|Response|Answer)\s*[:|]\s*([\s\S]*?)(?=\n\s*(?:Question\s*\d+|Part\s*\d+|Correct\s*Answer|Points\s*[:|]|Marks\s*[:|]|Score\s*[:|]|Powered\s*by\s*FlexiQuiz|View\s*results|Unsubscribe|$))/gi;
-    const extractedBlocks: string[] = [];
-    let m: RegExpExecArray | null;
-    while ((m = answerBlockRegex.exec(clean)) !== null) {
-      const candidate = (m[1] || '').replace(/^\|\s*/, '').trim();
-      if (candidate.length >= 25 && !isBoilerplateLine(candidate)) {
-        extractedBlocks.push(candidate);
+    // Cách 0 (CHUẨN NHẤT CHO FLEXIQUIZ PDF): Tách riêng ĐỀ BÀI và BÀI LÀM cho từng Part / Question
+    const writingSectionIdx = clean.search(/\bWRITING\b/i);
+    const pdfZone = writingSectionIdx >= 0 ? clean.slice(writingSectionIdx) : clean;
+    const extractedPrompts: string[] = [];
+    const extractedParts: string[] = [];
+
+    // 0a. Part 1 Prompt + Answer
+    const part1FullMatch = pdfZone.match(
+      /(Part\s*1[\s\S]*?(?:\(your\s+own\s+idea[.)]?|Write\s+your\s+essay\.?))\s*\n+([\s\S]*?)(?=\n\s*(?:Part\s*2|Question\s*2\s*:|For\s+the\s+Speaking\s+Part|We\s+wish\s+you|$))/i
+    );
+    if (part1FullMatch) {
+      const p1Prompt = cleanPdfNoise(part1FullMatch[1] || '');
+      const p1Ans = cleanPdfNoise(part1FullMatch[2] || '');
+      if (p1Prompt.length >= 20) extractedPrompts.push(`[Đề Part 1]\n${p1Prompt}`);
+      if (p1Ans.length >= 25) extractedParts.push(`[Part 1 - Essay]\n${p1Ans}`);
+    }
+
+    // 0b. Part 2 / các câu hỏi viết có mốc "Write your email/report/review/article/story/letter/note/message."
+    const taskPromptRegex =
+      /((?:Question\s*(\d+)\s*:[\s\S]{0,900}?)?Write\s+your\s+(email|report|review|article|story|letter|note|message|answer|essay)\.?)\s*\n+([\s\S]*?)(?=\n\s*(?:Question\s*\d+\s*:|Part\s*\d+|For\s+the\s+Speaking\s+Part|We\s+wish\s+you|---\s*ATTACHMENT|$))/gi;
+    let tm: RegExpExecArray | null;
+    while ((tm = taskPromptRegex.exec(pdfZone)) !== null) {
+      const qPrompt = cleanPdfNoise(tm[1] || '');
+      const qNum = tm[2];
+      const taskType = (tm[3] || 'Writing').trim();
+      const body = cleanPdfNoise(tm[4] || '');
+      if (body.length >= 25 && !/^Write\s+an\s+answer\s+to/i.test(body)) {
+        const label = qNum
+          ? `[Part 2 - Question ${qNum} (${taskType})]`
+          : `[Writing - ${taskType}]`;
+        if (qPrompt.length >= 15) {
+          extractedPrompts.push(`[Đề ${qNum ? `Question ${qNum}` : taskType}]\n${qPrompt}`);
+        }
+        if (!extractedParts.some((p) => p.includes(body.slice(0, 60)))) {
+          extractedParts.push(`${label}\n${body}`);
+        }
       }
     }
 
-    if (extractedBlocks.length > 0) {
-      writingSubmission =
-        extractedBlocks.length > 1
-          ? extractedBlocks.map((b, i) => `[Part ${i + 1}]\n${b}`).join('\n\n')
-          : extractedBlocks[0];
+    if (extractedPrompts.length > 0) {
+      writingPrompt = extractedPrompts.join('\n\n');
+    }
+    if (extractedParts.length > 0) {
+      writingSubmission = extractedParts.join('\n\n');
     }
 
-    // Cách 2: Bắt từ các mốc mở đầu phổ biến của bài viết tiếng Anh (Email/Essay/Story)
+    // Cách 1: Bắt tất cả các khối Answer / Response / Student's Response
     if (!writingSubmission) {
-      const greetingMatch = clean.match(
-        /(?:^|\n)\s*((?:Dear|Hi|Hello|To whom it may concern|I am writing|In my opinion|Nowadays|Last weekend|One day|Regarding)[\s\S]{35,2800}?)(?=\n\s*(?:Points\s*[:|]|Score\s*[:|]|Powered\s*by\s*FlexiQuiz|View\s*results|Unsubscribe|©|$))/i
-      );
-      if (greetingMatch && greetingMatch[1]) {
-        writingSubmission = greetingMatch[1].trim();
+      const answerBlockRegex =
+        /(?:Student['’]?s?\s*Response|Your\s*Answer|Learner['’]?s?\s*Answer|Writing\s*Answer|Câu trả lời(?:\s*writing)?|Response|Answer)\s*[:|]\s*([\s\S]*?)(?=\n\s*(?:Question\s*\d+|Part\s*\d+|Correct\s*Answer|Points\s*[:|]|Marks\s*[:|]|Score\s*[:|]|Powered\s*by\s*FlexiQuiz|View\s*results|Unsubscribe|$))/gi;
+      const extractedBlocks: string[] = [];
+      let m: RegExpExecArray | null;
+      while ((m = answerBlockRegex.exec(clean)) !== null) {
+        const candidate = cleanPdfNoise((m[1] || '').replace(/^\|\s*/, ''));
+        if (candidate.length >= 25 && !isBoilerplateLine(candidate)) {
+          extractedBlocks.push(candidate);
+        }
+      }
+      if (extractedBlocks.length > 0) {
+        writingSubmission =
+          extractedBlocks.length > 1
+            ? extractedBlocks.map((b, i) => `[Part ${i + 1}]\n${b}`).join('\n\n')
+            : extractedBlocks[0];
       }
     }
 
-    // Cách 3: Nếu email chắc chắn là Writing, gom tất cả các đoạn văn thực của học viên (lọc bỏ boilerplate)
+    // Cách 2: Bắt từ các mốc mở đầu phổ biến của bài viết tiếng Anh (bỏ qua email xác nhận tiếng Việt "Dear Anh/Chị")
+    if (!writingSubmission) {
+      const greetingMatch = pdfZone.match(
+        /(?:^|\n)\s*((?:Dear(?!\s+Anh\/Chị)|Hi|Hello|Good morning|To whom it may concern|I am writing|I agree|In my opinion|Nowadays|Nowaday|Last weekend|One day|Regarding)[\s\S]{35,3500}?)(?=\n\s*(?:Points\s*[:|]|Score\s*[:|]|For\s+the\s+Speaking\s+Part|Powered\s*by\s*FlexiQuiz|View\s*results|Unsubscribe|©|$))/i
+      );
+      if (greetingMatch && greetingMatch[1] && !/Axcela xin xác nhận/i.test(greetingMatch[1])) {
+        writingSubmission = cleanPdfNoise(greetingMatch[1]);
+      }
+    }
+
+    // Cách 3: Nếu email chắc chắn là Writing, gom tất cả các đoạn văn thực của học viên
     if (!writingSubmission && detectedSkill === 'Writing') {
-      const paras = clean
+      const paras = cleanPdfNoise(pdfZone)
         .split(/\n{2,}/)
         .map((p) => p.trim())
         .filter(
           (p) =>
             p.length >= 45 &&
             !isBoilerplateLine(p) &&
-            !/flexiquiz\.com|unsubscribe|all rights reserved|instructions\s*:/i.test(p)
+            !/flexiquiz\.com|unsubscribe|all rights reserved|instructions\s*:|cambridgeenglish\.org|bài test được thiết kế/i.test(p)
         );
       if (paras.length > 0) {
-        writingSubmission = paras.slice(0, 6).join('\n\n').slice(0, 3500);
+        writingSubmission = paras.slice(0, 8).join('\n\n').slice(0, 5000);
       }
     }
   }
@@ -578,6 +635,7 @@ export function parseFlexiQuizContent(
     listeningCefr,
     overallScale: overall.overallScale || undefined,
     overallCefr: overall.overallScale ? overall.overallCefr : undefined,
+    writingPrompt: writingPrompt || undefined,
     writingSubmission:
       writingSubmission ||
       '*(Chưa bóc tách được bài Writing hoặc học viên chưa hoàn thành bài viết)*',
@@ -635,9 +693,21 @@ export function mergeFlexiQuizResultsByStudent(items: FlexiQuizResult[]): FlexiQ
     const writingScale = item.writingScale ?? existing.writingScale;
     const writingCefr = item.writingCefr ?? existing.writingCefr;
     const writingFeedback = item.writingFeedback ?? existing.writingFeedback;
-    const writingSubmission = hasValidWriting(item.writingSubmission)
-      ? item.writingSubmission
-      : existing.writingSubmission;
+    const writingPrompt =
+      (item.writingPrompt && item.writingPrompt.length >= (existing.writingPrompt?.length || 0))
+        ? item.writingPrompt
+        : existing.writingPrompt;
+    // Khi cùng 1 học viên nộp 2 lần (VD: 1 bản nháp ngắn + 1 bản đầy đủ), luôn giữ bản bài viết DÀI & ĐẦY ĐỦ HƠN
+    const itemHasW = hasValidWriting(item.writingSubmission);
+    const existHasW = hasValidWriting(existing.writingSubmission);
+    const writingSubmission =
+      itemHasW && existHasW
+        ? item.writingSubmission.length >= existing.writingSubmission.length
+          ? item.writingSubmission
+          : existing.writingSubmission
+        : itemHasW
+          ? item.writingSubmission
+          : existing.writingSubmission;
 
     const overall = calculateOverallCambridge(
       {
@@ -672,6 +742,7 @@ export function mergeFlexiQuizResultsByStudent(items: FlexiQuizResult[]): FlexiQ
       writingScale,
       writingCefr,
       writingFeedback,
+      writingPrompt,
       writingSubmission,
       overallScale: overall.overallScale || existing.overallScale,
       overallCefr: overall.overallScale ? overall.overallCefr : existing.overallCefr,
@@ -681,14 +752,52 @@ export function mergeFlexiQuizResultsByStudent(items: FlexiQuizResult[]): FlexiQ
   return Array.from(map.values());
 }
 
+export async function fetchFlexiQuizCacheFromServer(): Promise<{
+  success: boolean;
+  lastSyncedAt?: string | null;
+  totalMatchedInInbox?: number;
+  seenCount?: number;
+  rawEmails?: any[];
+  results?: FlexiQuizResult[];
+  emailLogs?: FlexiQuizScannedEmailLog[];
+}> {
+  try {
+    const res = await fetch('/api/flexiquiz/cached');
+    if (!res.ok) return { success: false };
+    return await res.json();
+  } catch {
+    return { success: false };
+  }
+}
+
+export async function saveFlexiQuizStateToServer(
+  results: FlexiQuizResult[],
+  emailLogs: FlexiQuizScannedEmailLog[]
+): Promise<void> {
+  try {
+    await fetch('/api/flexiquiz/save-state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ results, emailLogs }),
+    });
+  } catch {
+    // localStorage already persisted
+  }
+}
+
 export async function syncFlexiQuizFromGmail(params: {
   email: string;
   appPassword: string;
   limit?: number;
+  forceFull?: boolean;
 }): Promise<{
   success: boolean;
+  alreadyRunning?: boolean;
+  newCount?: number;
   count?: number;
   totalMatchedInInbox?: number;
+  lastSyncedAt?: string | null;
+  newEmails?: any[];
   data?: any[];
   message?: string;
 }> {
@@ -725,6 +834,7 @@ export async function uploadAndParseFlexiQuizFile(
 export async function gradeWritingWithAi(params: {
   studentName: string;
   targetLevel?: 'A2' | 'B1' | 'B2';
+  writingPrompt?: string;
   writingSubmission: string;
 }): Promise<{
   success: boolean;
@@ -750,6 +860,7 @@ export async function gradeWritingWithAi(params: {
       body: JSON.stringify({
         studentName: params.studentName,
         targetLevel: level,
+        writingPrompt: params.writingPrompt || '',
         writingSubmission: params.writingSubmission,
       }),
     });

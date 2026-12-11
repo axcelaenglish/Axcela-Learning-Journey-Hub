@@ -5,6 +5,8 @@ import {
   RawIngestionDataset,
   TeacherFeedbackRow,
   buildRawDatasetFromProjectTables,
+  loadRawIngestionDataset,
+  saveRawIngestionDataset,
 } from './rawIngestion';
 import { cleanStudentFullName } from '../utils/formatters';
 
@@ -228,39 +230,69 @@ export function collectMilestoneFeedbackRows(
   ranges: ReturnType<typeof getMilestoneLessonRanges>;
   teachFeedbacks: TeacherFeedbackRow[];
   coachFeedbacks: CoachFeedbackRow[];
+  matchedClassId: string;
 } {
   const ranges = getMilestoneLessonRanges(checkpoint, coachingPerWeek);
   const cid = (classId || '').trim().toLowerCase();
   const sNorm = normText(studentName);
 
-  const teachFeedbacks = (dataset.teacherFeedback || [])
-    .filter((tf) => {
-      if ((tf.classId || '').trim().toLowerCase() !== cid) return false;
-      const lesson = tf.lesson || 0;
-      return lesson >= ranges.teachStart && lesson <= ranges.teachEnd;
-    })
-    .sort((a, b) => (a.lesson || 0) - (b.lesson || 0));
+  const nameMatches = (rowName?: string) => {
+    const rNorm = normText(rowName);
+    if (!rNorm || !sNorm) return false;
+    return rNorm === sNorm || rNorm.includes(sNorm) || sNorm.includes(rNorm);
+  };
 
-  const classCoachRows = (dataset.coachFeedback || []).filter(
-    (cf) => (cf.classId || '').trim().toLowerCase() === cid
-  );
+  const classMatches = (rowClassId?: string, targetCid = cid) => {
+    if (!targetCid) return false;
+    const rc = (rowClassId || '').trim().toLowerCase();
+    return rc === targetCid || rc.includes(targetCid) || targetCid.includes(rc);
+  };
 
-  // Ưu tiên khớp đúng Tên học viên trong tab Coach Feedback (cực quan trọng cho lớp nhóm như STR)
-  const studentMatchedCoachRows = classCoachRows.filter((cf) => {
-    const cfName = normText(cf.studentName);
-    if (!cfName || !sNorm) return false;
-    return cfName === sNorm || cfName.includes(sNorm) || sNorm.includes(cfName);
-  });
+  const allCoach = dataset.coachFeedback || [];
+  const allTeach = dataset.teacherFeedback || [];
 
-  const targetCoachRows = studentMatchedCoachRows.length > 0 ? studentMatchedCoachRows : classCoachRows;
-  const coachFeedbacks = targetCoachRows
+  // 1. Đối chiếu tab Coach Feedback theo cả Mã lớp (Col A) + Tên học viên (Col C)
+  let matchedCoachAllLessons: CoachFeedbackRow[] = [];
+  if (cid) {
+    const byClass = allCoach.filter((cf) => classMatches(cf.classId, cid));
+    const byBoth = byClass.filter((cf) => nameMatches(cf.studentName));
+    matchedCoachAllLessons = byBoth.length > 0 ? byBoth : byClass;
+  }
+  // Nếu chưa có mã lớp hoặc không khớp mã lớp -> đối chiếu trực tiếp theo Tên học viên ở Col C
+  if (matchedCoachAllLessons.length === 0 && sNorm) {
+    matchedCoachAllLessons = allCoach.filter((cf) => nameMatches(cf.studentName));
+  }
+
+  // Suy ra mã lớp chuẩn từ Coach Feedback nếu học viên chưa có classCode trên Master
+  const inferredClassId =
+    (cid || (matchedCoachAllLessons[0]?.classId || '').trim().toLowerCase());
+
+  const coachFeedbacks = matchedCoachAllLessons
     .filter((cf) => {
       const lesson = cf.lesson || 0;
       return lesson >= ranges.coachStart && lesson <= ranges.coachEnd;
     })
     .sort((a, b) => (a.lesson || 0) - (b.lesson || 0));
 
-  return { ranges, teachFeedbacks, coachFeedbacks };
+  // 2. Đối chiếu tab Teach Feedback theo Mã lớp (hoặc mã lớp vừa suy ra) + khoảng buổi Lesson của chặng
+  const teachFeedbacks = allTeach
+    .filter((tf) => {
+      const okClass = inferredClassId
+        ? classMatches(tf.classId, inferredClassId)
+        : false;
+      const okName = nameMatches((tf as any).studentName);
+      if (!okClass && !okName) return false;
+      const lesson = tf.lesson || 0;
+      return lesson >= ranges.teachStart && lesson <= ranges.teachEnd;
+    })
+    .sort((a, b) => (a.lesson || 0) - (b.lesson || 0));
+
+  return {
+    ranges,
+    teachFeedbacks,
+    coachFeedbacks,
+    matchedClassId: inferredClassId.toUpperCase(),
+  };
 }
 
 export async function syncEnabledProjectsFromSheets(
@@ -449,4 +481,86 @@ export async function synthesizeMilestoneFeedbackWithGemini(params: {
   };
   saveSynthesisToCache(cacheKey, fallbackResult);
   return fallbackResult;
+}
+
+/**
+ * Tự động đồng bộ các Project Sheet đang bật (STR, PBL...) nếu chưa có data,
+ * đối chiếu đúng Tên học viên + Mã lớp trên 2 tab Teach Feedback & Coach Feedback,
+ * rồi gọi Gemini tổng hợp theo đúng số buổi của chặng (CP1/CP2/CP3) để đổ thẳng vào Portal.
+ */
+export async function autoSyncAndSynthesizeForPortalStudent(params: {
+  studentId: string;
+  studentName: string;
+  honorific: string;
+  classCode?: string;
+  level: string;
+  program?: string;
+  cTotal?: number;
+  totalWeek?: number;
+  checkpoint: CheckpointKey;
+  forceRefresh?: boolean;
+}): Promise<{ found: boolean; synthesis?: BilingualMilestoneSynthesis }> {
+  const projects = loadProjectRegistry();
+  const enabledProjects = projects.filter((p) => p.enabled && p.sheetId);
+  if (enabledProjects.length === 0) {
+    return { found: false };
+  }
+
+  let dataset = loadRawIngestionDataset();
+  const hasFeedbackRows =
+    (dataset.teacherFeedback?.length || 0) > 0 || (dataset.coachFeedback?.length || 0) > 0;
+
+  if (params.forceRefresh || !hasFeedbackRows) {
+    try {
+      const synced = await syncEnabledProjectsFromSheets(projects);
+      dataset = {
+        ...dataset,
+        classAttendance: synced.dataset.classAttendance.length > 0 ? synced.dataset.classAttendance : dataset.classAttendance,
+        coachAttendance: synced.dataset.coachAttendance.length > 0 ? synced.dataset.coachAttendance : dataset.coachAttendance,
+        teacherFeedback: synced.dataset.teacherFeedback.length > 0 ? synced.dataset.teacherFeedback : dataset.teacherFeedback,
+        coachFeedback: synced.dataset.coachFeedback.length > 0 ? synced.dataset.coachFeedback : dataset.coachFeedback,
+        lastUpdated: new Date().toISOString(),
+      };
+      saveRawIngestionDataset(dataset);
+    } catch {
+      if (!hasFeedbackRows) return { found: false };
+    }
+  }
+
+  const coachingPerWeek = computeCoachingPerWeek(
+    undefined,
+    params.cTotal,
+    params.totalWeek,
+    params.program
+  );
+
+  const collected = collectMilestoneFeedbackRows(
+    dataset,
+    params.classCode || '',
+    params.studentName,
+    params.checkpoint,
+    coachingPerWeek
+  );
+
+  if (collected.teachFeedbacks.length === 0 && collected.coachFeedbacks.length === 0) {
+    return { found: false };
+  }
+
+  const synthesis = await synthesizeMilestoneFeedbackWithGemini({
+    studentId: params.studentId,
+    studentName: params.studentName,
+    honorific: params.honorific,
+    classCode: params.classCode || collected.matchedClassId || '',
+    level: params.level,
+    checkpoint: params.checkpoint,
+    coachingPerWeek,
+    dataset,
+  });
+
+  // Lưu thêm theo key không có classCode để Portal tra cứu ra ngay kể cả khi student.classCode trống
+  if (!params.classCode && collected.matchedClassId) {
+    saveSynthesisToCache(`${params.studentId}|${params.checkpoint}`, synthesis);
+  }
+
+  return { found: true, synthesis };
 }

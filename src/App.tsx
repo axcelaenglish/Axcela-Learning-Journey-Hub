@@ -399,7 +399,7 @@ export function App() {
       const next = { ...prev };
       enriched.reports.forEach((rep) => {
         if (!next[rep.reportId]) {
-          next[rep.reportId] = rep.honorific || inferHonorific(rep.fullName, rep.gender);
+          next[rep.reportId] = inferHonorific(rep.fullName, rep.gender);
         }
       });
       return next;
@@ -1640,12 +1640,12 @@ export function App() {
               type="button"
               onClick={() => setIsRawDataModalOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 text-xs sm:text-sm font-semibold text-amber-950 whitespace-nowrap transition-colors cursor-pointer shrink-0 shadow-xs"
-              title="Upload File Raw (Excel/CSV đa tabs) & Theo dõi Cảnh báo CP1 (Cột I = 5)"
+              title="Quản lý Link Google Sheet từng Dự án (STR, PBL... tick bật/tắt Learning Journey), Upload File Raw Excel/CSV & Tổng hợp mốc CP"
             >
               <FileSpreadsheet className="w-3.5 h-3.5 text-amber-600" />
-              <span className="hidden md:inline">Raw Data</span>
+              <span className="hidden md:inline">Dự án (STR/PBL)</span>
               <span className="px-1.5 py-0.2 rounded-full bg-amber-200 text-amber-900 text-[10px] font-bold">
-                Cột I=5
+                Sheet &amp; Raw
               </span>
             </button>
 

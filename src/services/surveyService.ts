@@ -1362,14 +1362,72 @@ export function getFourWeekFollowUpDueDate(submittedAt: string): Date {
   return new Date(valid.getTime() + 28 * 24 * 60 * 60 * 1000);
 }
 
+export interface FollowUpClickResponse {
+  id: string;
+  studentId: string;
+  studentName: string;
+  email: string;
+  checkpoint: string;
+  criterion: string;
+  previousRating: number;
+  previousDate: string;
+  newRating: number;
+  newLabel: string;
+  status: 'improved' | 'still_needs_attention';
+  comment: string;
+  clickedAt: string;
+}
+
+export async function fetchFollowUpResponsesFromServer(): Promise<FollowUpClickResponse[]> {
+  try {
+    const res = await fetch('/api/survey/followup-responses');
+    if (!res.ok) return [];
+    const json = await res.json();
+    return Array.isArray(json.data) ? json.data : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function sendFollowUpEmailViaServer(params: {
+  to: string;
+  subject: string;
+  htmlBody: string;
+  textBody: string;
+}): Promise<{ success: boolean; error?: string }> {
+  try {
+    const res = await fetch('/api/survey/send-followup-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    return await res.json();
+  } catch (e: any) {
+    return { success: false, error: e?.message || String(e) };
+  }
+}
+
+function formatViDateShort(rawDate?: string): string {
+  if (!rawDate) return '';
+  const d = new Date(rawDate.replace(' ', 'T'));
+  if (Number.isNaN(d.getTime())) return rawDate.slice(0, 10);
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yyyy = d.getFullYear();
+  return `${dd}/${mm}/${yyyy}`;
+}
+
 export function buildFourWeekFollowUpEmail(params: {
   studentName: string;
   honorific: 'Anh' | 'Chị' | 'Bạn';
   studentId?: string;
+  studentEmail?: string;
   classCode?: string;
   checkpoint: string;
+  submittedAt?: string;
   lowCriteria: LowRatingCriterionItem[];
   reSurveyUrl: string;
+  apiBaseUrl?: string;
 }): { subject: string; htmlBody: string; textBody: string } {
   const parts = params.studentName.trim().split(/\s+/);
   const shortName = parts[parts.length - 1] || params.studentName;
@@ -1381,117 +1439,110 @@ export function buildFourWeekFollowUpEmail(params: {
         ? `Ms. ${shortName}`
         : shortName;
 
-  const criteriaSummaryVi =
-    params.lowCriteria.length > 0
-      ? params.lowCriteria.map((c) => c.labelVi).join(', ')
-      : 'trải nghiệm học tập của lớp';
+  const submittedDateVi = formatViDateShort(params.submittedAt) || '4 tuần trước';
+  const baseUrl = (
+    params.apiBaseUrl ||
+    (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173')
+  ).replace(/\/+$/, '');
 
-  const subject = `[Axcela QA] Thăm hỏi trải nghiệm sau 4 tuần (${criteriaSummaryVi}) – ${addressVi} | 4-Week Follow-up`;
+  // Subject gọn, ấm áp, dễ mở
+  const subject = `[Axcela QA] Hỏi thăm trải nghiệm học tập – ${addressVi} 💬`;
 
-  const criteriaHtmlVi = params.lowCriteria
-    .map(
-      (c) => `
-      <li style="margin-bottom: 10px;">
-        <strong style="color: #0f172a;">${c.labelVi}</strong>
-        <span style="display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: ${
-          c.ratingLevel === 1 ? '#fee2e2; color: #991b1b' : '#fef3c7; color: #92400e'
-        };">${c.ratingTextVi}</span>
+  const buildClickUrl = (c: LowRatingCriterionItem, choice: 4 | 3 | 1) => {
+    const qs = new URLSearchParams({
+      sid: params.studentId || '',
+      name: params.studentName,
+      email: params.studentEmail || '',
+      cp: params.checkpoint,
+      criterion: c.labelVi,
+      prev: String(c.ratingLevel),
+      prevDate: submittedDateVi,
+      choice: String(choice),
+    });
+    return `${baseUrl}/api/survey/followup-click?${qs.toString()}`;
+  };
+
+  const criteriaCardsHtml = params.lowCriteria
+    .map((c) => {
+      const prevBadgeStyle =
+        c.ratingLevel === 1
+          ? 'background:#fee2e2;color:#991b1b;border:1px solid #fecaca;'
+          : 'background:#fef3c7;color:#92400e;border:1px solid #fde68a;';
+      return `
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #00764B;border-radius:10px;padding:13px 15px;margin:12px 0;">
+        <div style="margin-bottom:6px;">
+          <strong style="color:#0f172a;font-size:14px;">📌 ${c.labelVi}</strong>
+          <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;${prevBadgeStyle}">Trước đó: ${c.ratingTextVi}</span>
+        </div>
         ${
           c.adjustments.length > 0
-            ? `<div style="font-size: 12px; color: #475569; margin-top: 3px;">Góp ý trước đó: <em>${c.adjustments.join('; ')}</em></div>`
+            ? `<div style="font-size:12px;color:#475569;margin-bottom:4px;">Góp ý ngày ${submittedDateVi}: <em>${c.adjustments.join('; ')}</em></div>`
             : ''
         }
         ${
           c.comment
-            ? `<div style="font-size: 12px; color: #475569; margin-top: 2px;">Lời nhắn của ${params.honorific}: "${c.comment}"</div>`
+            ? `<div style="font-size:12px;color:#475569;margin-bottom:6px;">Lời nhắn của ${params.honorific}: <em>"${c.comment}"</em></div>`
             : ''
         }
-      </li>`
-    )
+        <div style="margin-top:10px;font-size:12px;font-weight:700;color:#182D4D;margin-bottom:7px;">👉 Hiện tại ${addressVi} cảm nhận thế nào về tiêu chí này? (Bấm chọn nhanh 1 chạm):</div>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td style="padding-right:6px;padding-bottom:4px;">
+              <a href="${buildClickUrl(c, 4)}" target="_blank" style="display:inline-block;background:#00764B;color:#ffffff;text-decoration:none;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:700;">😍 Rất hài lòng</a>
+            </td>
+            <td style="padding-right:6px;padding-bottom:4px;">
+              <a href="${buildClickUrl(c, 3)}" target="_blank" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:700;">😊 Hài lòng</a>
+            </td>
+            <td style="padding-bottom:4px;">
+              <a href="${buildClickUrl(c, 1)}" target="_blank" style="display:inline-block;background:#fff1f2;color:#be123c;border:1px solid #fecdd3;text-decoration:none;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:700;">⚠️ Vẫn cần cải thiện</a>
+            </td>
+          </tr>
+        </table>
+      </div>`;
+    })
     .join('');
 
-  const criteriaHtmlEn = params.lowCriteria
-    .map(
-      (c) => `
-      <li style="margin-bottom: 8px;">
-        <strong>${c.labelEn}</strong>
-        <span style="font-size: 11px; color: ${c.ratingLevel === 1 ? '#991b1b' : '#92400e'}; font-weight: 700;">(${c.ratingTextEn})</span>
-        ${c.adjustments.length > 0 ? `<div style="font-size: 12px; color: #475569;">Previous note: <em>${c.adjustments.join('; ')}</em></div>` : ''}
-      </li>`
-    )
-    .join('');
-
-  const htmlBody = `<div style="font-family: 'DM Sans', Arial, sans-serif; max-width: 620px; margin: 0 auto; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; background: #ffffff;">
-    <div style="background: #182D4D; color: #ffffff; padding: 22px 26px;">
-      <div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #34d399; font-weight: 700;">Axcela Quality Assurance (QA) · 4-Week Care Follow-up</div>
-      <h2 style="margin: 6px 0 4px; font-size: 20px; font-weight: 700;">Thăm hỏi &amp; Lắng nghe trải nghiệm của ${addressVi}</h2>
-      <p style="margin: 0; font-size: 13px; color: #cbd5e1;">${params.studentName}${params.studentId ? ` (${params.studentId})` : ''}${params.classCode ? ` · Lớp ${params.classCode}` : ''} · Sau 4 tuần từ ${params.checkpoint}</p>
+  const htmlBody = `<div style="font-family:'DM Sans',Arial,sans-serif;max-width:580px;margin:0 auto;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;background:#ffffff;">
+    <div style="background:linear-gradient(135deg,#182D4D 0%,#1e3a5f 100%);color:#ffffff;padding:18px 22px;">
+      <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#34d399;font-weight:700;">Axcela Quality Assurance (QA) · 4-Week Check-in</div>
+      <h2 style="margin:5px 0 3px;font-size:19px;font-weight:800;">Hỏi thăm trải nghiệm của ${addressVi} 💬</h2>
+      <p style="margin:0;font-size:12px;color:#cbd5e1;">${params.studentName}${params.studentId ? ` (${params.studentId})` : ''}${params.classCode ? ` · Lớp ${params.classCode}` : ''} · Chặng ${params.checkpoint}</p>
     </div>
 
-    <div style="padding: 24px 26px; color: #1e293b; font-size: 14px; line-height: 1.65;">
-      <p style="margin: 0 0 12px;">Thân chào ${addressVi},</p>
-      <p style="margin: 0 0 12px;">
-        Cách đây 4 tuần, trong bản khảo sát trải nghiệm chặng <strong>${params.checkpoint}</strong>, ${addressVi} đã chia sẻ những góp ý rất quý báu giúp Axcela kịp thời rà soát và điều chỉnh chất lượng đào tạo.
+    <div style="padding:20px 22px;color:#1e293b;font-size:14px;line-height:1.6;">
+      <p style="margin:0 0 10px;">Chào <strong>${addressVi}</strong> 👋</p>
+      <p style="margin:0 0 12px;">
+        Vào ngày <strong>${submittedDateVi}</strong> (khảo sát chặng <strong>${params.checkpoint}</strong>), ${addressVi} có chia sẻ góp ý giúp Axcela điều chỉnh chất lượng lớp học. Sau 4 tuần đồng hành, tụi em xin hỏi thăm <strong>hiện tại ${addressVi} đã cảm thấy hài lòng hơn chưa ạ?</strong>
       </p>
 
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #00764B; border-radius: 10px; padding: 14px 16px; margin: 16px 0;">
-        <div style="font-weight: 700; color: #182D4D; font-size: 13px; margin-bottom: 8px;">📌 Các tiêu chí ${addressVi} từng đánh giá cần cải thiện (Mức 1–2):</div>
-        <ul style="margin: 0; padding-left: 18px; font-size: 13px; color: #334155;">
-          ${criteriaHtmlVi}
-        </ul>
+      ${criteriaCardsHtml}
+
+      <p style="margin:14px 0 0;font-size:12.5px;color:#475569;">
+        ${addressVi} chỉ cần bấm 1 nút bên trên (hoặc reply trực tiếp email này) — phản hồi sẽ được gửi thẳng về đội ngũ <strong>Axcela QA</strong> để kịp thời hỗ trợ mình tốt nhất ạ!
+      </p>
+
+      <div style="margin-top:16px;padding:11px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #182D4D;border-radius:9px;font-size:12px;color:#334155;line-height:1.55;">
+        <div style="font-weight:700;color:#182D4D;margin-bottom:3px;">🇬🇧 Quick English Note</div>
+        Hi <strong>${salutationEn}</strong> — on <strong>${submittedDateVi}</strong> (${params.checkpoint}), you shared valuable feedback with us. After 4 weeks of adjustments, please tap one of the quick buttons above to let our QA team know how you feel now!
       </div>
 
-      <p style="margin: 0 0 12px;">
-        Sau 4 tuần đồng hành và điều chỉnh cùng đội ngũ học thuật, bộ phận Quản lý Chất lượng (QA) Axcela xin phép hỏi thăm:
-        <strong>hiện tại ${addressVi} đã cảm thấy hài lòng hơn với các tiêu chí trên chưa ạ?</strong>
-      </p>
-      <p style="margin: 0 0 16px;">
-        Nếu vẫn còn bất kỳ điểm nào chưa thật sự thoải mái hoặc cần hỗ trợ thêm, ${addressVi} chỉ cần bấm nút bên dưới (hoặc reply trực tiếp email này) để chia sẻ nhanh trong <strong>1 phút</strong> — Axcela QA sẽ ưu tiên xử lý ngay cho mình ạ!
-      </p>
-
-      <div style="text-align: center; margin: 22px 0;">
-        <a href="${params.reSurveyUrl}" target="_blank" style="display: inline-block; background: #00764B; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 14px; box-shadow: 0 2px 6px rgba(0, 118, 75, 0.25);">
-          ✨ Chia sẻ cảm nhận hiện tại (1 phút)
-        </a>
-        <div style="margin-top: 8px; font-size: 11px; color: #64748b;">Hoặc trả lời trực tiếp email này — Mọi phản hồi đều được bảo mật bởi Axcela QA</div>
-      </div>
-
-      <p style="margin: 0 0 10px;">
-        Cảm ơn ${addressVi} đã luôn thẳng thắn góp ý và tin tưởng đồng hành cùng Axcela. Chúc ${addressVi} có thật nhiều buổi học hiệu quả và hứng khởi!
-      </p>
-      <p style="margin: 0 0 18px;">Thân mến,<br/><strong>Bộ phận Quản lý Chất lượng (QA) · Axcela Vietnam</strong></p>
-
-      <div style="margin-top: 22px; padding-top: 16px; border-top: 2px dashed #cbd5e1;">
-        <div style="display: inline-block; background: #182D4D; color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;">🇬🇧 English Version</div>
-        <p style="margin: 0 0 10px;">Dear ${salutationEn},</p>
-        <p style="margin: 0 0 10px;">
-          Four weeks ago, you kindly shared valuable feedback during your <strong>${params.checkpoint}</strong> experience survey regarding:
-        </p>
-        <ul style="margin: 0 0 12px; padding-left: 18px; font-size: 13px; color: #334155;">
-          ${criteriaHtmlEn}
-        </ul>
-        <p style="margin: 0 0 12px;">
-          Following our adjustments over the past 4 weeks, we would love to check in: <strong>are you feeling more satisfied with these areas now?</strong> Please take 1 minute to click the button above or simply reply to this email so our QA team can continue supporting you in the best possible way.
-        </p>
-        <p style="margin: 0;">Warm regards,<br/><strong>Axcela Quality Assurance (QA) Team</strong> · Hotline: 0902 417 955</p>
-      </div>
+      <p style="margin:14px 0 0;font-size:13px;color:#334155;">Thân mến,<br/><strong>Axcela Quality Assurance (QA)</strong> · Hotline: 0902 417 955</p>
     </div>
   </div>`;
 
   const textBody = [
-    `Thân chào ${addressVi},`,
+    `Chào ${addressVi},`,
     '',
-    `Cách đây 4 tuần, trong khảo sát trải nghiệm chặng ${params.checkpoint}, ${addressVi} đã chia sẻ góp ý ở các tiêu chí cần cải thiện:`,
+    `Vào ngày ${submittedDateVi} (khảo sát chặng ${params.checkpoint}), ${addressVi} có chia sẻ góp ý ở các tiêu chí:`,
     ...params.lowCriteria.map(
-      (c) => `- ${c.labelVi} [${c.ratingTextVi}]${c.adjustments.length ? `: ${c.adjustments.join('; ')}` : ''}`
+      (c) =>
+        `- ${c.labelVi} (Trước đó: ${c.ratingTextVi})\n  • Rất hài lòng: ${buildClickUrl(c, 4)}\n  • Hài lòng: ${buildClickUrl(c, 3)}\n  • Vẫn cần cải thiện: ${buildClickUrl(c, 1)}`
     ),
     '',
-    `Sau 4 tuần đồng hành và điều chỉnh, bộ phận Quản lý Chất lượng (QA) Axcela xin hỏi thăm: hiện tại ${addressVi} đã cảm thấy hài lòng hơn với các tiêu chí trên chưa ạ?`,
-    `Mời ${addressVi} dành 1 phút chia sẻ cảm nhận hiện tại tại đây (hoặc reply trực tiếp email này):`,
-    params.reSurveyUrl,
+    `Sau 4 tuần đồng hành, ${addressVi} bấm nhanh 1 link trên (hoặc reply trực tiếp email này) để báo cảm nhận hiện tại cho Axcela QA nhé!`,
     '',
     `Thân mến,`,
-    `Bộ phận Quản lý Chất lượng (QA) · Axcela Vietnam`,
+    `Axcela Quality Assurance (QA) · Hotline: 0902 417 955`,
   ].join('\n');
 
   return { subject, htmlBody, textBody };

@@ -7,6 +7,13 @@ import {
   CheckpointKey,
 } from '../types/lj';
 import preloadedLarkRecords from '../data/larkBaseEntryRecords.json';
+import {
+  calculateOverallCambridge,
+  convertListeningToCambridge,
+  convertReadingToCambridge,
+  convertSpeakingToCambridge,
+  convertWritingToCambridge,
+} from './flexiQuizService';
 
 const ENTRY_FEEDBACK_STORAGE_KEY = 'axcela_entry_speaking_feedback_v1';
 export const LARK_BASE_ENTRY_URL =
@@ -231,38 +238,118 @@ export function decomposeFeedbackInto5Criteria(
 }
 
 // Generate Midterm 4 skills (Reading, Listening, Writing, Speaking) for CP2
-export function getOrCreateMidtermSkills(cpRecord?: CheckpointRecord): MidtermFourSkills {
-  if (cpRecord?.midtermSkills) return cpRecord.midtermSkills;
+export function resolveCambridgeTrack(level?: string): {
+  track: 'A2' | 'B1' | 'B2';
+  examLabel: string;
+  readingMax: number;
+  listeningMax: number;
+  writingMax: number;
+  speakingMax: number;
+} {
+  const upper = (level || '').toUpperCase();
+  if (upper.includes('B2') || upper.includes('FCE') || upper.includes('C1')) {
+    return {
+      track: 'B2',
+      examLabel: 'B2 First (FCE)',
+      readingMax: 42,
+      listeningMax: 30,
+      writingMax: 40,
+      speakingMax: 60,
+    };
+  }
+  if (upper.includes('A2') || upper.includes('KET') || upper.includes('A1')) {
+    return {
+      track: 'A2',
+      examLabel: 'A2 Key (KET)',
+      readingMax: 30,
+      listeningMax: 25,
+      writingMax: 30,
+      speakingMax: 45,
+    };
+  }
+  return {
+    track: 'B1',
+    examLabel: 'B1 Preliminary (PET)',
+    readingMax: 32,
+    listeningMax: 25,
+    writingMax: 40,
+    speakingMax: 30,
+  };
+}
 
-  // Derive reasonable scores from cpRecord or standard Cambridge Midterm format
+export function getOrCreateMidtermSkills(
+  cpRecord?: CheckpointRecord,
+  studentLevel?: string,
+  overrides?: {
+    reading?: number;
+    listening?: number;
+    writing?: number;
+    speaking?: number;
+  }
+): MidtermFourSkills & { examLabel?: string; track?: 'A2' | 'B1' | 'B2' } {
+  const spec = resolveCambridgeTrack(studentLevel || cpRecord?.testType);
+  const base = cpRecord?.midtermSkills;
+
   const fl = cpRecord?.fluency ?? 3.5;
   const gr = cpRecord?.grammar ?? 3.5;
   const vo = cpRecord?.vocabulary ?? 3.5;
+  const avgRatio = Math.max(0.45, Math.min(0.92, (fl + gr + vo) / 15));
 
-  const readingScore = Math.min(30, Math.round(18 + (gr - 3) * 4));
-  const listeningScore = Math.min(25, Math.round(16 + (fl - 3) * 3));
-  const writingScore = Math.min(30, Math.round(20 + (vo - 3) * 4));
-  const speakingScore = Math.min(45, Math.round(32 + (fl + gr + vo - 9) * 4));
+  const clamp = (val: number, max: number) => Math.max(0, Math.min(max, Math.round(val)));
+
+  const readingScore = clamp(
+    overrides?.reading ??
+      (base && base.readingMax === spec.readingMax ? base.readingScore : Math.round(spec.readingMax * avgRatio)),
+    spec.readingMax
+  );
+  const listeningScore = clamp(
+    overrides?.listening ??
+      (base && base.listeningMax === spec.listeningMax ? base.listeningScore : Math.round(spec.listeningMax * avgRatio)),
+    spec.listeningMax
+  );
+  const writingScore = clamp(
+    overrides?.writing ??
+      (base && base.writingMax === spec.writingMax ? base.writingScore : Math.round(spec.writingMax * avgRatio)),
+    spec.writingMax
+  );
+  const speakingScore = clamp(
+    overrides?.speaking ??
+      (base && base.speakingMax === spec.speakingMax ? base.speakingScore : Math.round(spec.speakingMax * avgRatio)),
+    spec.speakingMax
+  );
+
+  const rConv = convertReadingToCambridge(readingScore, spec.track);
+  const lConv = convertListeningToCambridge(listeningScore, spec.track);
+  const wConv = convertWritingToCambridge(writingScore, spec.track);
+  const sConv = convertSpeakingToCambridge(speakingScore, spec.track);
+  const overall = calculateOverallCambridge(
+    {
+      reading: rConv.scale,
+      listening: lConv.scale,
+      writing: wConv.scale,
+      speaking: sConv.scale,
+    },
+    spec.track
+  );
 
   const totalScore = readingScore + listeningScore + writingScore + speakingScore;
-  const totalMax = 130;
-  const pct = (totalScore / totalMax) * 100;
-  const scale = Math.round(100 + pct * 0.8);
-  const cefr = scale >= 160 ? 'CEFR B2' : scale >= 140 ? 'CEFR B1' : scale >= 120 ? 'CEFR A2' : 'CEFR A1';
+  const totalMax = spec.readingMax + spec.listeningMax + spec.writingMax + spec.speakingMax;
 
   return {
     readingScore,
-    readingMax: 30,
+    readingMax: spec.readingMax,
     listeningScore,
-    listeningMax: 25,
+    listeningMax: spec.listeningMax,
     writingScore,
-    writingMax: 30,
+    writingMax: spec.writingMax,
     speakingScore,
-    speakingMax: 45,
+    speakingMax: spec.speakingMax,
     totalScore,
     totalMax,
-    cambridgeScale: scale,
-    cefrLevel: cefr,
+    cambridgeScale: overall.overallScale,
+    cefrLevel: overall.overallGrade ? `${overall.overallCefr} (${overall.overallGrade})` : overall.overallCefr,
+    examLabel: spec.examLabel,
+    track: spec.track,
   };
 }
 

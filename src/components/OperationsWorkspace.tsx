@@ -36,6 +36,8 @@ import { MASTER_SHEET_URL, TEACHER_FEEDBACK_FORM_URL } from '../data/mockData';
 import { StaffAssignment, findStaffForStudent } from '../services/staffDirectory';
 import { buildCleanReportUrl } from '../services/gasApi';
 import {
+  ReportLanguage,
+  buildEmailHtmlPreview,
   buildZaloMessage,
   getCheckpointAverage,
   getDefaultOutreach,
@@ -165,6 +167,8 @@ export const OperationsWorkspace: React.FC<OperationsWorkspaceProps> = ({
   const [stageFilter, setStageFilter] = useState<PipelineStage>('all');
   const [cpFilter, setCpFilter] = useState<'All' | CheckpointKey>('All');
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('qc');
+  const [emailPreviewLang, setEmailPreviewLang] = useState<ReportLanguage>('bilingual');
+  const [isEditingEmailText, setIsEditingEmailText] = useState<boolean>(false);
   const [includeZaloLink, setIncludeZaloLink] = useState(true);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [quickCopiedZaloId, setQuickCopiedZaloId] = useState<string | null>(null);
@@ -376,11 +380,8 @@ export const OperationsWorkspace: React.FC<OperationsWorkspaceProps> = ({
   }, [selectedReport, portalBaseUrl]);
 
   const getReportHonorific = (rep: ReportRecord, st?: StudentRecord): HonorificOption => {
-    return (
-      honorificMap[rep.reportId] ||
-      rep.honorific ||
-      inferHonorific(rep.fullName, rep.gender || st?.gender)
-    );
+    if (honorificMap[rep.reportId]) return honorificMap[rep.reportId];
+    return inferHonorific(rep.fullName, rep.gender || st?.gender);
   };
 
   const getReportRecipients = (rep: ReportRecord, st?: StudentRecord): RecipientConfig => {
@@ -1044,11 +1045,11 @@ export const OperationsWorkspace: React.FC<OperationsWorkspaceProps> = ({
         </section>
 
         {/* Right Panel (5/12): Lean Tabbed Inspector */}
-        <section className="lg:col-span-5 lg:sticky lg:top-16 rounded-xl border border-slate-200 bg-white overflow-hidden">
+        <section className="lg:col-span-5 lg:sticky lg:top-20 rounded-xl border border-slate-200 bg-white overflow-hidden shadow-xs">
           {selectedReport && selectedStudent ? (
-            <div className="flex flex-col">
+            <div className="flex flex-col lg:max-h-[calc(100vh-96px)]">
               {/* Compact Student Header */}
-              <div className="p-4 border-b border-slate-200 bg-slate-50/70 space-y-2.5">
+              <div className="p-4 border-b border-slate-200 bg-slate-50/70 space-y-2.5 shrink-0">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -1136,8 +1137,8 @@ export const OperationsWorkspace: React.FC<OperationsWorkspaceProps> = ({
                 </div>
               </div>
 
-              {/* Tab Content Area */}
-              <div className="p-4 space-y-3.5">
+              {/* Tab Content Area (single smooth scroll inside panel, zero double-scroll) */}
+              <div className="p-4 space-y-3.5 flex-1 overflow-y-auto min-h-0">
                 {inspectorTab === 'qc' && (
                   <>
                     <div className="flex items-center justify-between text-xs">
@@ -1416,62 +1417,119 @@ export const OperationsWorkspace: React.FC<OperationsWorkspaceProps> = ({
                       )}
                     </div>
 
-                    {effectiveOutreach && (
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <label className="text-[11px] font-semibold text-slate-600">
-                            Nội dung Email ({selectedHonorific} · Axcela Team)
-                          </label>
-                          <button
-                            type="button"
-                            disabled={isAiBusy}
-                            onClick={() => onCustomizeSingle(selectedReport.reportId)}
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700 hover:text-sky-900 cursor-pointer"
-                          >
-                            <Sparkles className="w-3 h-3" />
-                            <span>{isAiBusy ? 'Đang viết...' : 'Gemini viết lại'}</span>
-                          </button>
+                    {effectiveOutreach && selectedStudent && (() => {
+                      const livePreview = buildEmailHtmlPreview(
+                        selectedStudent,
+                        selectedReport,
+                        buildCleanReportUrl(portalBaseUrl, selectedReport.reportId),
+                        effectiveOutreach,
+                        selectedHonorific,
+                        emailPreviewLang
+                      );
+                      return (
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <div className="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-[10px] font-bold">
+                              {(
+                                [
+                                  { id: 'bilingual', label: '🇻🇳+🇬🇧 Song ngữ' },
+                                  { id: 'vi', label: '🇻🇳 VI' },
+                                  { id: 'en', label: '🇬🇧 EN' },
+                                ] as const
+                              ).map((opt) => (
+                                <button
+                                  key={opt.id}
+                                  type="button"
+                                  onClick={() => setEmailPreviewLang(opt.id)}
+                                  className={`px-2 py-0.5 rounded-md cursor-pointer transition-colors ${
+                                    emailPreviewLang === opt.id
+                                      ? 'bg-[#182D4D] text-white shadow-2xs'
+                                      : 'text-slate-600 hover:text-slate-900'
+                                  }`}
+                                >
+                                  {opt.label}
+                                </button>
+                              ))}
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => setIsEditingEmailText((v) => !v)}
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border cursor-pointer ${
+                                  isEditingEmailText
+                                    ? 'bg-amber-100 text-amber-900 border-amber-300'
+                                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                                }`}
+                              >
+                                <span>{isEditingEmailText ? '👁️ Xem HTML' : '✏️ Sửa chữ'}</span>
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isAiBusy}
+                                onClick={() => onCustomizeSingle(selectedReport.reportId)}
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700 hover:text-sky-900 cursor-pointer"
+                              >
+                                <Sparkles className="w-3 h-3" />
+                                <span>{isAiBusy ? 'Đang viết...' : 'Gemini viết lại'}</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-1.5 text-[11px] text-slate-700">
+                            <span className="font-bold text-slate-500">Subject: </span>
+                            <span className="font-semibold text-slate-900">{livePreview.subject}</span>
+                          </div>
+
+                          {isEditingEmailText ? (
+                            <div className="space-y-2">
+                              <input
+                                type="text"
+                                value={effectiveOutreach.emailSubject}
+                                onChange={(e) =>
+                                  onUpdateOutreachDraft(selectedReport.reportId, {
+                                    emailSubject: e.target.value,
+                                    emailGreetingIntro: effectiveOutreach.emailGreetingIntro,
+                                    emailClosingNote: effectiveOutreach.emailClosingNote,
+                                    zaloMessage,
+                                    honorific: selectedHonorific,
+                                  })
+                                }
+                                className="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:border-sky-500 focus:outline-none"
+                              />
+                              <textarea
+                                rows={6}
+                                value={effectiveOutreach.emailGreetingIntro}
+                                onChange={(e) =>
+                                  onUpdateOutreachDraft(selectedReport.reportId, {
+                                    emailSubject: effectiveOutreach.emailSubject,
+                                    emailGreetingIntro: e.target.value,
+                                    emailClosingNote: effectiveOutreach.emailClosingNote,
+                                    zaloMessage,
+                                    honorific: selectedHonorific,
+                                  })
+                                }
+                                className="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-2 text-xs text-slate-800 leading-relaxed focus:border-sky-500 focus:outline-none"
+                              />
+                            </div>
+                          ) : (
+                            <div className="rounded-xl border border-slate-200 bg-slate-100/70 p-2 shadow-inner">
+                              <div dangerouslySetInnerHTML={{ __html: livePreview.htmlBody }} />
+                            </div>
+                          )}
                         </div>
-                        <input
-                          type="text"
-                          value={effectiveOutreach.emailSubject}
-                          onChange={(e) =>
-                            onUpdateOutreachDraft(selectedReport.reportId, {
-                              emailSubject: e.target.value,
-                              emailGreetingIntro: effectiveOutreach.emailGreetingIntro,
-                              emailClosingNote: effectiveOutreach.emailClosingNote,
-                              zaloMessage,
-                              honorific: selectedHonorific,
-                            })
-                          }
-                          className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900 focus:border-sky-500 focus:outline-none"
-                        />
-                        <textarea
-                          rows={5}
-                          value={effectiveOutreach.emailGreetingIntro}
-                          onChange={(e) =>
-                            onUpdateOutreachDraft(selectedReport.reportId, {
-                              emailSubject: effectiveOutreach.emailSubject,
-                              emailGreetingIntro: e.target.value,
-                              emailClosingNote: effectiveOutreach.emailClosingNote,
-                              zaloMessage,
-                              honorific: selectedHonorific,
-                            })
-                          }
-                          className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs text-slate-800 leading-relaxed focus:border-sky-500 focus:outline-none"
-                        />
-                      </div>
-                    )}
+                      );
+                    })()}
 
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => onOpenEmailPreview(selectedReport.reportId)}
                         className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 cursor-pointer shadow-xs transition-colors"
-                        title="Xem trước mẫu HTML và tùy chỉnh người nhận"
+                        title="Mở cửa sổ lớn để chỉnh sửa toàn văn & gửi thử"
                       >
                         <Mail className="w-3.5 h-3.5 text-slate-600" />
-                        <span>Xem HTML</span>
+                        <span>Mở to</span>
                       </button>
 
                       <button
@@ -1484,22 +1542,28 @@ export const OperationsWorkspace: React.FC<OperationsWorkspaceProps> = ({
                           }
                         }}
                         className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 text-xs font-bold cursor-pointer shadow-xs transition-colors"
-                        title="Mở thẳng tab soạn thư Gmail của bạn với To, CC, Tiêu đề và Nội dung sẵn sàng"
+                        title="Mở tab Gmail Web điền sẵn To, CC (GV & Coach), Tiêu đề và Nội dung để bạn kiểm tra lần cuối rồi tự bấm Send"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Mở Gmail gửi ngay (1-Click)</span>
+                        <span>Mở Gmail gửi (An toàn)</span>
                       </button>
 
                       <button
                         type="button"
                         disabled={isBusy}
-                        onClick={() => onSendEmail(selectedReport.reportId)}
+                        onClick={() => {
+                          const targetEmail = selectedRecipients?.toEmail || selectedReport.email || '(chưa có email)';
+                          const ok = window.confirm(
+                            `Xác nhận ${selectedReport.qcStatus === 'Approved' ? 'gửi thẳng' : 'Duyệt QC & gửi thẳng'} Email báo cáo ${selectedReport.checkpoint} cho ${selectedReport.fullName} (${targetEmail})?`
+                          );
+                          if (ok) onSendEmail(selectedReport.reportId);
+                        }}
                         className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 px-3 py-2 text-xs font-semibold text-white cursor-pointer transition-colors shadow-xs"
-                        title="Ghi nhận gửi email hoặc gửi qua Apps Script"
+                        title="Xác nhận trước khi duyệt QC và gửi thẳng qua hệ thống"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>
-                          {selectedReport.qcStatus === 'Approved' ? 'Chỉ Gửi Email' : 'Duyệt QC & Gửi'}
+                          {selectedReport.qcStatus === 'Approved' ? 'Gửi thẳng' : 'Duyệt QC & Gửi thẳng'}
                         </span>
                       </button>
                     </div>
@@ -1561,22 +1625,27 @@ export const OperationsWorkspace: React.FC<OperationsWorkspaceProps> = ({
                 )}
               </div>
 
-              {/* Pinned 1-Click Pipeline Footer */}
-              <div className="border-t border-slate-200 bg-slate-50 px-4 py-3 flex items-center justify-between gap-2">
+              {/* Pinned Status Footer (đã bỏ nút auto-send dễ bấm nhầm; gửi đồng loạt nhiều học viên vẫn dùng thanh tick chọn ở bảng trái) */}
+              <div className="border-t border-slate-200 bg-slate-50 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
                 <div className="text-[11px] text-slate-500 font-mono-num truncate">
                   {selectedReport.emailStatus} · {selectedReport.zaloStatus}
                 </div>
 
                 {!selectedReport.emailStatus.startsWith('SENT') ? (
-                  <button
-                    type="button"
-                    disabled={isBusy || isAiBusy}
-                    onClick={() => onAutoProcessPipeline([selectedReport.reportId])}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer shrink-0"
-                  >
-                    <Zap className="w-3.5 h-3.5" />
-                    <span>1-Click Duyệt + Gemini + Gửi</span>
-                  </button>
+                  inspectorTab !== 'email' ? (
+                    <button
+                      type="button"
+                      onClick={() => setInspectorTab('email')}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer shrink-0"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Xem Email &amp; Gửi</span>
+                    </button>
+                  ) : (
+                    <span className="text-[11px] font-semibold text-slate-500">
+                      Chọn nút gửi bên trên ☝️
+                    </span>
+                  )
                 ) : !selectedReport.zaloStatus.startsWith('Đã nhắc') ? (
                   <button
                     type="button"

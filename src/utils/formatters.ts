@@ -260,43 +260,49 @@ export function inferHonorific(
   fullName: string,
   explicitGender?: GenderType | string
 ): HonorificOption {
-  const g = (explicitGender || '').trim().toLowerCase();
-  if (g === 'male' || g === 'nam' || g === 'anh') return 'Anh';
-  if (g === 'female' || g === 'nữ' || g === 'nu' || g === 'chị') return 'Chị';
-
   const cleaned = cleanStudentFullName(fullName);
   const norm = cleaned.toLowerCase();
-  const parts = norm.split(/\s+/);
+  const parts = norm.split(/\s+/).filter(Boolean);
   const first = parts[parts.length - 1] || '';
+
+  // 1. Kiểm tra tên có dấu đặc trưng chắc chắn (tránh trường hợp data cũ gán nhầm 'female' cho tên Nam như Phong, Tiến...)
+  if (/\bthị\b/.test(norm)) return 'Chị';
 
   const femaleFirstNames = new Set([
     'hương', 'huong', 'giang', 'vân', 'van', 'thảo', 'thao', 'hà', 'ha', 'nhi', 'hạnh', 'hanh',
-    'thúy', 'thuy', 'thuý', 'trâm', 'tram', 'trang', 'tiên', 'tien', 'quỳnh', 'quynh',
+    'thúy', 'thuy', 'thuý', 'thủy', 'thuỷ', 'trâm', 'tram', 'trang', 'tiên', 'quỳnh', 'quynh',
     'ngân', 'ngan', 'ngọc', 'ngoc', 'mai', 'oanh', 'duyên', 'duyen', 'linh', 'châu', 'chau',
     'uyên', 'uyen', 'hoa', 'lan', 'phượng', 'phuong', 'nga', 'vy', 'my', 'như', 'nhu',
-    'ly', 'loan', 'sen', 'trưng', 'trung', 'hoà', 'hoa', 'hằng', 'hang', 'diễm', 'diem',
+    'ly', 'loan', 'sen', 'trưng', 'trung', 'hằng', 'hang', 'diễm', 'diem',
     'chi', 'tuyết', 'tuyet', 'nhung', 'dung', 'yến', 'yen', 'huyền', 'huyen', 'trinh',
+    'nguyệt', 'nguyet', 'hiền', 'điệp', 'diep', 'thương', 'thuong', 'hường', 'phương',
+    'nhàn', 'thắm', 'trúc', 'quyên', 'quyen', 'lệ', 'hồng', 'bích', 'hân',
   ]);
   const maleFirstNames = new Set([
-    'quân', 'quan', 'huy', 'khoa', 'nghĩa', 'nghia', 'dũng', 'dung', 'khương', 'khuong',
-    'hưng', 'hung', 'cường', 'cuong', 'thạnh', 'thanh', 'thuận', 'thuan', 'trung',
+    'phong', 'tiến', 'dũng', 'quân', 'quan', 'huy', 'khoa', 'nghĩa', 'nghia', 'khương', 'khuong',
+    'hưng', 'hung', 'cường', 'cuong', 'thạnh', 'thuận', 'thuan', 'trung',
     'chính', 'chinh', 'toàn', 'toan', 'thịnh', 'thinh', 'nhơn', 'nhon', 'duy', 'minh',
-    'sơn', 'son', 'tùng', 'tung', 'hiển', 'hien', 'khang', 'trà', 'tra', 'quang',
+    'sơn', 'son', 'tùng', 'tung', 'hiển', 'khang', 'quang',
     'tuấn', 'tuan', 'hoàng', 'hoang', 'nam', 'bình', 'binh', 'lộc', 'loc', 'bách', 'bach',
     'thắng', 'thang', 'đạt', 'dat', 'phúc', 'phuc', 'kiên', 'kien', 'long', 'đức', 'duc',
-    'phong', 'hải', 'hai', 'lâm', 'lam', 'chiến', 'chien', 'thành', 'thanh', 'thái', 'thai',
-    'phước', 'phuoc', 'tú', 'tu', 'hùng', 'hung', 'vinh', 'bảo', 'bao', 'trí', 'tri',
+    'hải', 'hai', 'lâm', 'lam', 'chiến', 'chien', 'thành', 'thái', 'thai',
+    'phước', 'phuoc', 'hùng', 'vinh', 'bảo', 'bao', 'trí', 'tri',
     'quý', 'quy', 'khôi', 'khoi', 'nguyên', 'nguyen', 'nhật', 'nhat', 'phát', 'phat',
-    'tiến', 'tien', 'hào', 'hao', 'hiếu', 'hieu', 'việt', 'viet', 'triết', 'triet',
+    'hào', 'hao', 'hiếu', 'hieu', 'việt', 'viet', 'triết', 'triet',
     'trường', 'truong', 'thọ', 'tho', 'thế', 'the', 'sáng', 'sang', 'chương', 'chuong',
-    'công', 'cong', 'an', 'đạo', 'dao',
+    'công', 'cong', 'đạo', 'dao', 'khánh', 'khanh', 'tài', 'tai', 'tân', 'tan', 'vũ', 'vu',
+    'luân', 'luan', 'nhân', 'nhan', 'phú', 'phu', 'thiện', 'thien', 'tín', 'tin', 'danh',
+    'ân', 'huân', 'huan', 'vĩnh', 'tuân', 'kiệt', 'kiet', 'mạnh', 'manh', 'hiệp', 'hiep',
+    'giảng', 'giang_m', 'dương', 'duong', 'hoàn', 'khải', 'tấn', 'tuệ', 'vượng',
   ]);
 
-  if (femaleFirstNames.has(first)) return 'Chị';
   if (maleFirstNames.has(first)) return 'Anh';
+  if (femaleFirstNames.has(first)) return 'Chị';
+  if (/\b(văn|đức|quốc|trọng|hữu|đình|đăng|bá|mạnh|công|quang|tấn)\b/.test(norm)) return 'Anh';
 
-  if (/\bthị\b/.test(norm)) return 'Chị';
-  if (/\b(văn|đức|quốc|trọng|hữu|đình|đăng|bá|thành|quang)\b/.test(norm)) return 'Anh';
+  const g = (explicitGender || '').trim().toLowerCase();
+  if (g === 'male' || g === 'nam' || g === 'anh') return 'Anh';
+  if (g === 'female' || g === 'nữ' || g === 'nu' || g === 'chị') return 'Chị';
 
   return 'Chị';
 }
@@ -744,13 +750,19 @@ export function extractZaloFeedbackHighlight(rawText?: string): string {
     return 'Tiến bộ rõ rệt và tinh thần học tập tích cực.';
   }
 
-  const clean = highlightItem.text.replace(/^Overall,\s*/i, '').trim();
+  const clean = highlightItem.text
+    .replace(/^#{1,4}\s*.*$/gm, '')
+    .replace(/^\d+[\.)]\s+/gm, '')
+    .replace(/^[•\-*+]\s+/gm, '')
+    .replace(/^Overall,\s*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
   const firstSentence = clean.split(/(?<=[.!?])\s+/)[0] || clean;
   const capitalized = firstSentence.charAt(0).toUpperCase() + firstSentence.slice(1);
-  if (capitalized.length > 130) {
-    return `${capitalized.slice(0, 125).trim()}...`;
+  if (capitalized.length > 140) {
+    return `${capitalized.slice(0, 135).trim()}...`;
   }
-  return capitalized;
+  return capitalized || 'Tiến bộ rõ rệt và tinh thần học tập tích cực.';
 }
 
 export function getDefaultOutreach(
@@ -790,7 +802,7 @@ export function getDefaultOutreach(
     `🌟 Điểm sáng nổi bật: ${zaloHighlight}`;
 
   const emailClosingNote =
-    `Mời ${address} mở Báo cáo trực tuyến bên trên để xem biểu đồ 5 kỹ năng, nhận xét chi tiết và lộ trình cho chặng tới nhé. Tụi em đã CC giáo viên (${formattedTeacher}) để đồng hành sát nhất cùng ${address}.\n\n` +
+    `Mời ${address} mở Báo cáo trực tuyến bên trên để xem biểu đồ 5 kỹ năng, nhận xét chi tiết và lộ trình cho chặng tới nhé. Tụi em đã CC Giáo viên & Coach đồng hành để theo sát và hỗ trợ tốt nhất cho ${address}.\n\n` +
     `Thân mến / Warm regards,\nAxcela team`;
 
   let zaloMessage =
@@ -1085,7 +1097,7 @@ export function buildEmailHtmlPreview(
           <div style="margin-top: 6px; font-size: 11px; color: #64748b;">Private report for ${cleanFullName} · ID ${student.studentId}</div>
         </div>
         ${compactSurveyHtml(true)}
-        <p style="margin: 12px 0 0; font-size: 13px; color: #475569;">We've CC'd <strong>${teacherName}</strong> so we can stay aligned and support your next milestone. Keep up the great momentum! 💪</p>
+        <p style="margin: 12px 0 0; font-size: 13px; color: #475569;">We've CC'd <strong>your Teacher &amp; Coach</strong> so we can stay aligned and support your next milestone. Keep up the great momentum! 💪</p>
         ${EMAIL_SIGNATURE_HTML}
       </div>
     </div>`;
@@ -1104,7 +1116,7 @@ export function buildEmailHtmlPreview(
       ? `
       <div style="margin: 14px 0 4px; padding: 11px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #182D4D; border-radius: 9px; font-size: 12px; color: #334155; line-height: 1.55;">
         <div style="font-weight: 700; color: #182D4D; margin-bottom: 3px;">🇬🇧 English Summary · For Learner &amp; CC'd Teacher / Coach</div>
-        Hi <strong>${salutation}</strong> — congrats on completing <strong>${cpLabelEn}</strong> (Week ${student.currentWeek}/${student.totalWeek})! Click the button above (or <a href="${enPortalUrl}" target="_blank" style="color: #0284c7; font-weight: 700; text-decoration: none;">view directly in English →</a>) for your 5-skill chart, full feedback, and next-step plan. <strong>${teacherName}</strong> is CC'd for continuity in upcoming sessions.
+        Hi <strong>${salutation}</strong> — congrats on completing <strong>${cpLabelEn}</strong> (Week ${student.currentWeek}/${student.totalWeek})! Click the button above (or <a href="${enPortalUrl}" target="_blank" style="color: #0284c7; font-weight: 700; text-decoration: none;">view directly in English →</a>) for your 5-skill chart, full feedback, and next-step plan. Your <strong>Teacher &amp; Coach</strong> are CC'd for continuity in upcoming sessions.
       </div>`
       : `
       <div style="margin: 12px 0 4px; padding: 9px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #64748b; border-radius: 8px; font-size: 11.5px; color: #475569; line-height: 1.5;">
@@ -1125,7 +1137,7 @@ export function buildEmailHtmlPreview(
         </div>
       </div>
       ${compactSurveyHtml(false)}
-      <p style="margin: 12px 0 0; font-size: 13px; color: #475569;">Tụi em đã CC <strong>${teacherName}</strong> trong email này để đồng hành sát nhất cùng ${address}. Chúc ${address} giữ vững năng lượng cho chặng bứt phá tiếp theo nhé! 💪</p>
+      <p style="margin: 12px 0 0; font-size: 13px; color: #475569;">Tụi em đã CC <strong>Giáo viên &amp; Coach đồng hành</strong> trong email này để theo sát và hỗ trợ tốt nhất cho ${address}. Chúc ${address} giữ vững năng lượng cho chặng bứt phá tiếp theo nhé! 💪</p>
       ${bilingualEnNoteHtml}
       ${EMAIL_SIGNATURE_HTML}
     </div>
@@ -1204,7 +1216,7 @@ export function buildEmailPlainText(
       '',
       `⭐ Quick Experience Survey (${report.checkpoint === 'CP3' ? '2 mins' : '1 min'}): ${enSurveyUrl}`,
       '',
-      `We've CC'd ${teacherName} to stay aligned for your upcoming sessions. Keep up the great momentum! 💪`,
+      `We've CC'd your Teacher & Coach to stay aligned for your upcoming sessions. Keep up the great momentum! 💪`,
       '',
       'Warm regards,',
       'Academic Team · Axcela Vietnam',
@@ -1232,12 +1244,12 @@ export function buildEmailPlainText(
     '',
     `⭐ Góp ý nhanh (${report.checkpoint === 'CP3' ? '2 phút' : '1 phút'}): ${viSurveyUrl}`,
     '',
-    `Tụi em đã CC ${teacherName} để đồng hành sát nhất cùng ${address}. Chúc ${address} giữ vững năng lượng cho chặng tiếp theo nhé! 💪`,
+    `Tụi em đã CC Giáo viên & Coach đồng hành để theo sát và hỗ trợ tốt nhất cho ${address}. Chúc ${address} giữ vững năng lượng cho chặng tiếp theo nhé! 💪`,
     ...(lang === 'bilingual'
       ? [
           '',
           '---',
-          `🇬🇧 English Summary: Hi ${salutation} — congrats on completing ${cpLabelEn} (Week ${student.currentWeek}/${student.totalWeek})! View your full report in English here: ${enPortalUrl}. ${teacherName} is CC'd for continuity in upcoming sessions.`,
+          `🇬🇧 English Summary: Hi ${salutation} — congrats on completing ${cpLabelEn} (Week ${student.currentWeek}/${student.totalWeek})! View your full report in English here: ${enPortalUrl}. Your Teacher & Coach are CC'd for continuity in upcoming sessions.`,
         ]
       : [
           '',

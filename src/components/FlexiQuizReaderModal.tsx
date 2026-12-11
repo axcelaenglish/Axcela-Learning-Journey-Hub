@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   BookOpen,
@@ -22,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  fetchFlexiQuizCacheFromServer,
   FlexiQuizResult,
   FlexiQuizScannedEmailLog,
   FlexiQuizSkillType,
@@ -32,6 +33,7 @@ import {
   parseFlexiQuizContent,
   saveFlexiQuizEmailLogs,
   saveFlexiQuizResults,
+  saveFlexiQuizStateToServer,
   syncFlexiQuizFromGmail,
   uploadAndParseFlexiQuizFile,
 } from '../services/flexiQuizService';
@@ -55,13 +57,28 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
   const [emailLogs, setEmailLogs] = useState<FlexiQuizScannedEmailLog[]>(() => getSavedFlexiQuizEmailLogs());
   const [scanLimit, setScanLimit] = useState<number>(100);
   const [lastInboxTotal, setLastInboxTotal] = useState<number | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [emailLogSkillFilter, setEmailLogSkillFilter] = useState<'all' | FlexiQuizSkillType>('all');
-  const [activeTab, setActiveTab] = useState<'results' | 'email_logs' | 'connect' | 'upload_pdf'>('connect');
+  const [activeTab, setActiveTab] = useState<'results' | 'email_logs' | 'connect' | 'upload_pdf'>(() =>
+    getSavedFlexiQuizResults().length > 0 ? 'results' : getSavedFlexiQuizEmailLogs().length > 0 ? 'email_logs' : 'connect'
+  );
   const [selectedResult, setSelectedResult] = useState<FlexiQuizResult | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedWritingId, setCopiedWritingId] = useState<string | null>(null);
   const [gradingWritingId, setGradingWritingId] = useState<string | null>(null);
   const [isBatchGrading, setIsBatchGrading] = useState(false);
+  const isAutoSyncingRef = useRef(false);
+
+  const persistAllState = useCallback(
+    (nextResults: FlexiQuizResult[], nextLogs: FlexiQuizScannedEmailLog[]) => {
+      setResults(nextResults);
+      setEmailLogs(nextLogs);
+      saveFlexiQuizResults(nextResults);
+      saveFlexiQuizEmailLogs(nextLogs);
+      void saveFlexiQuizStateToServer(nextResults, nextLogs);
+    },
+    []
+  );
 
   // Tự động chấm bài viết Writing bằng Gemini AI theo chuẩn khảo thí Cambridge
   const autoGradeResults = async (items: FlexiQuizResult[]): Promise<FlexiQuizResult[]> => {
@@ -79,6 +96,7 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
           const aiRes = await gradeWritingWithAi({
             studentName: item.studentName,
             targetLevel: item.targetLevel || 'B1',
+            writingPrompt: item.writingPrompt,
             writingSubmission: item.writingSubmission,
           });
           if (aiRes.success && typeof aiRes.scaleScore === 'number') {
@@ -125,6 +143,7 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
       const res = await gradeWritingWithAi({
         studentName: item.studentName,
         targetLevel: item.targetLevel || 'B1',
+        writingPrompt: item.writingPrompt,
         writingSubmission: item.writingSubmission,
       });
 
@@ -154,8 +173,7 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
         };
 
         const newResults = results.map((r) => (r.id === item.id ? updatedItem : r));
-        setResults(newResults);
-        saveFlexiQuizResults(newResults);
+        persistAllState(newResults, emailLogs);
         if (selectedResult?.id === item.id) {
           setSelectedResult(updatedItem);
         }
@@ -177,8 +195,7 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
     setIsBatchGrading(true);
     try {
       const graded = await autoGradeResults(results);
-      setResults(graded);
-      saveFlexiQuizResults(graded);
+      persistAllState(graded, emailLogs);
       onPushToast?.('success', 'Đã tự động chấm điểm xong toàn bộ bài viết Writing bằng Gemini AI!');
     } catch (e) {
       onPushToast?.('error', `Lỗi chấm bài tự động: ${String(e)}`);
@@ -187,100 +204,214 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
     }
   };
 
-  if (!isOpen) return null;
-
-  const handleSyncGmail = async () => {
-    if (!email || !appPassword) {
-      onPushToast?.('error', 'Vui lòng nhập email và mật khẩu (hoặc Mật khẩu ứng dụng).');
-      return;
-    }
-
-    setIsSyncingEmail(true);
-    try {
-      const res = await syncFlexiQuizFromGmail({ email, appPassword, limit: scanLimit });
-      if (res.success && res.data) {
-        setLastInboxTotal(typeof res.totalMatchedInInbox === 'number' ? res.totalMatchedInInbox : res.data.length);
-
-        const scannedLogs: FlexiQuizScannedEmailLog[] = [];
-        const rawResults: FlexiQuizResult[] = res.data.map((item: any, idx: number) => {
-          const combined = (item.bodyText || '') + '\n' + (item.pdfText || '');
-          const parsed = parseFlexiQuizContent(combined, item.subject || '');
-          parsed.source = 'email';
-          if (item.date) {
-            parsed.date = new Date(item.date).toLocaleDateString('vi-VN');
-          }
-
-          const hasValidWriting = Boolean(
-            parsed.writingSubmission &&
-              parsed.writingSubmission.length > 20 &&
-              !parsed.writingSubmission.includes('Chưa bóc tách')
-          );
-
-          let scoreSummary = '—';
-          if (typeof parsed.readingCorrect === 'number') {
-            scoreSummary = `Reading: ${parsed.readingCorrect}/${parsed.readingTotal || 32}${parsed.percentage ? ` (${parsed.percentage})` : ''}`;
-          } else if (typeof parsed.listeningCorrect === 'number') {
-            scoreSummary = `Listening: ${parsed.listeningCorrect}/${parsed.listeningTotal || 25}${parsed.percentage ? ` (${parsed.percentage})` : ''}`;
-          } else if (hasValidWriting) {
-            scoreSummary = `Có bài viết Writing (${parsed.writingSubmission.length} ký tự)`;
-          } else if (parsed.percentage) {
-            scoreSummary = parsed.percentage;
-          }
-
-          scannedLogs.push({
-            uid: String(item.uid || idx),
-            subject: item.subject || '(Không tiêu đề)',
-            from: item.from || '',
-            date: item.date ? new Date(item.date).toLocaleString('vi-VN') : parsed.date,
-            studentName: parsed.studentName,
-            studentEmail: parsed.studentEmail,
-            detectedSkill: parsed.detectedSkill || 'Unknown',
-            targetLevel: parsed.targetLevel || 'B1',
-            scoreSummary,
-            hasWritingSubmission: hasValidWriting,
-            status: parsed.studentEmail || parsed.studentName !== 'Học viên FlexiQuiz' ? 'parsed' : 'missing_student',
-          });
-
-          return parsed;
-        });
-
-        setEmailLogs(scannedLogs);
-        saveFlexiQuizEmailLogs(scannedLogs);
-
-        // Gộp các email kỹ năng lẻ (Reading + Listening + Writing) của CÙNG 1 học viên thành 1 hồ sơ hoàn chỉnh
-        const mergedByStudent = mergeFlexiQuizResultsByStudent([...rawResults, ...results]);
-
-        // TỰ ĐỘNG CHẤM BÀI WRITING BẰNG GEMINI AI
-        onPushToast?.(
-          'info',
-          `Đã quét ${scannedLogs.length} email (1 email = 1 kỹ năng) → gộp thành ${mergedByStudent.length} học viên. Đang chấm Writing bằng Gemini AI...`
-        );
-        const gradedResults = await autoGradeResults(mergedByStudent);
-
-        setResults(gradedResults);
-        saveFlexiQuizResults(gradedResults);
-        setActiveTab('email_logs');
-
-        if (scannedLogs.length === 0) {
-          onPushToast?.(
-            'info',
-            'Đã kết nối thành công vào Gmail! Hiện chưa có email FlexiQuiz nào trong Hộp thư đến.'
-          );
-        } else {
-          onPushToast?.(
-            'success',
-            `Đã quét ${scannedLogs.length} email (tổng ${res.totalMatchedInInbox ?? scannedLogs.length} email khớp trong hộp thư) và gộp thành ${gradedResults.length} học viên!`
-          );
-        }
-      } else {
-        onPushToast?.('error', res.message || 'Không thể đồng bộ email.');
+  const parseRawEmailsToLogsAndResults = useCallback((rawList: any[]) => {
+    const scannedLogs: FlexiQuizScannedEmailLog[] = [];
+    const rawResults: FlexiQuizResult[] = rawList.map((item: any, idx: number) => {
+      const combined = (item.bodyText || '') + '\n' + (item.pdfText || '');
+      const parsed = parseFlexiQuizContent(combined, item.subject || '');
+      parsed.source = 'email';
+      if (item.date) {
+        parsed.date = new Date(item.date).toLocaleDateString('vi-VN');
       }
-    } catch (e) {
-      onPushToast?.('error', `Lỗi: ${String(e)}`);
-    } finally {
-      setIsSyncingEmail(false);
-    }
-  };
+
+      const hasValidWriting = Boolean(
+        parsed.writingSubmission &&
+          parsed.writingSubmission.length > 20 &&
+          !parsed.writingSubmission.includes('Chưa bóc tách')
+      );
+
+      let scoreSummary = '—';
+      if (typeof parsed.readingCorrect === 'number') {
+        scoreSummary = `Reading: ${parsed.readingCorrect}/${parsed.readingTotal || 32}${parsed.percentage ? ` (${parsed.percentage})` : ''}`;
+      } else if (typeof parsed.listeningCorrect === 'number') {
+        scoreSummary = `Listening: ${parsed.listeningCorrect}/${parsed.listeningTotal || 25}${parsed.percentage ? ` (${parsed.percentage})` : ''}`;
+      } else if (hasValidWriting) {
+        scoreSummary = `Có bài viết Writing (${parsed.writingSubmission.length} ký tự)`;
+      } else if (parsed.percentage) {
+        scoreSummary = parsed.percentage;
+      }
+
+      scannedLogs.push({
+        uid: String(item.uid || idx),
+        subject: item.subject || '(Không tiêu đề)',
+        from: item.from || '',
+        date: item.date ? new Date(item.date).toLocaleString('vi-VN') : parsed.date,
+        studentName: parsed.studentName,
+        studentEmail: parsed.studentEmail,
+        detectedSkill: parsed.detectedSkill || 'Unknown',
+        targetLevel: parsed.targetLevel || 'B1',
+        scoreSummary,
+        hasWritingSubmission: hasValidWriting,
+        status: parsed.studentEmail || parsed.studentName !== 'Học viên FlexiQuiz' ? 'parsed' : 'missing_student',
+      });
+
+      return parsed;
+    });
+    return { scannedLogs, rawResults };
+  }, []);
+
+  const handleSyncGmail = useCallback(
+    async (opts?: { silent?: boolean; forceFull?: boolean }) => {
+      const silent = Boolean(opts?.silent);
+      const forceFull = Boolean(opts?.forceFull);
+      if (!email || !appPassword) {
+        if (!silent) onPushToast?.('error', 'Vui lòng nhập email và mật khẩu (hoặc Mật khẩu ứng dụng).');
+        return;
+      }
+      if (isAutoSyncingRef.current) return;
+      isAutoSyncingRef.current = true;
+      setIsSyncingEmail(true);
+
+      try {
+        const res = await syncFlexiQuizFromGmail({ email, appPassword, limit: scanLimit, forceFull });
+        if (res.success && res.data) {
+          setLastInboxTotal(typeof res.totalMatchedInInbox === 'number' ? res.totalMatchedInInbox : res.data.length);
+          if (res.lastSyncedAt) setLastSyncedAt(res.lastSyncedAt);
+
+          const newCount = typeof res.newCount === 'number' ? res.newCount : res.data.length;
+
+          // Nếu không có email mới và đã có kết quả lưu sẵn -> không cần parse/chấm lại
+          if (!forceFull && newCount === 0 && results.length > 0 && emailLogs.length > 0) {
+            if (!silent) {
+              onPushToast?.(
+                'info',
+                `Hòm thư đã cập nhật mới nhất (${emailLogs.length} email · ${results.length} học viên đang được lưu sẵn, chưa có email mới).`
+              );
+            }
+            return;
+          }
+
+          const sourceList = forceFull || results.length === 0 ? res.data : res.newEmails || res.data;
+          const { scannedLogs: incomingLogs, rawResults: incomingResults } =
+            parseRawEmailsToLogsAndResults(sourceList);
+
+          // Hợp nhất log email mới lên đầu, giữ nguyên log cũ (dedupe theo uid)
+          const mergedLogMap = new Map<string, FlexiQuizScannedEmailLog>();
+          for (const l of incomingLogs) mergedLogMap.set(l.uid, l);
+          if (!forceFull) {
+            for (const l of emailLogs) {
+              if (!mergedLogMap.has(l.uid)) mergedLogMap.set(l.uid, l);
+            }
+          }
+          const mergedLogs = Array.from(mergedLogMap.values());
+
+          // Gộp các email kỹ năng lẻ (Reading + Listening + Writing) của CÙNG 1 học viên, giữ nguyên điểm chấm AI cũ
+          const mergedByStudent = mergeFlexiQuizResultsByStudent(
+            forceFull ? incomingResults : [...incomingResults, ...results]
+          );
+
+          if (!silent || newCount > 0) {
+            onPushToast?.(
+              'info',
+              newCount > 0
+                ? `Phát hiện ${newCount} email FlexiQuiz mới → đang tự động tổng hợp & chấm Writing bằng Gemini AI...`
+                : `Đang nạp ${mergedLogs.length} email từ kho lưu trữ (${mergedByStudent.length} học viên)...`
+            );
+          }
+
+          const gradedResults = await autoGradeResults(mergedByStudent);
+          persistAllState(gradedResults, mergedLogs);
+
+          if (!silent && activeTab === 'connect') {
+            setActiveTab(gradedResults.length > 0 ? 'results' : 'email_logs');
+          }
+
+          if (newCount > 0) {
+            onPushToast?.(
+              'success',
+              `✨ Đã tự động cập nhật thêm ${newCount} email mới (tổng lưu ${mergedLogs.length} email · ${gradedResults.length} học viên)!`
+            );
+          } else if (!silent) {
+            onPushToast?.(
+              'success',
+              `Đã đồng bộ & lưu cố định ${mergedLogs.length} email (${gradedResults.length} học viên).`
+            );
+          }
+        } else if (!silent) {
+          onPushToast?.('error', res.message || 'Không thể đồng bộ email.');
+        }
+      } catch (e) {
+        if (!silent) onPushToast?.('error', `Lỗi: ${String(e)}`);
+      } finally {
+        isAutoSyncingRef.current = false;
+        setIsSyncingEmail(false);
+      }
+    },
+    [email, appPassword, scanLimit, results, emailLogs, activeTab, parseRawEmailsToLogsAndResults, persistAllState, onPushToast]
+  );
+
+  // Tự động nạp ngay kho dữ liệu đã lưu trên server + tự động kiểm tra email mới mỗi 3 phút (không cần đợi bấm quét)
+  useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
+
+    const hydrateAndAutoSync = async () => {
+      const cached = await fetchFlexiQuizCacheFromServer();
+      if (cancelled) return;
+
+      if (cached.success) {
+        if (cached.lastSyncedAt) setLastSyncedAt(cached.lastSyncedAt);
+        if (typeof cached.totalMatchedInInbox === 'number') setLastInboxTotal(cached.totalMatchedInInbox);
+
+        // Nếu server có rawEmails -> luôn re-parse & hợp nhất để cập nhật ngay bài Writing vừa bóc tách tốt hơn (giữ nguyên điểm AI đã chấm)
+        if (cached.rawEmails && cached.rawEmails.length > 0) {
+          const { scannedLogs, rawResults } = parseRawEmailsToLogsAndResults(cached.rawEmails);
+          const mergedRes = mergeFlexiQuizResultsByStudent([
+            ...(cached.results || []),
+            ...results,
+            ...rawResults,
+          ]);
+          setResults(mergedRes);
+          setEmailLogs(scannedLogs);
+          saveFlexiQuizResults(mergedRes);
+          saveFlexiQuizEmailLogs(scannedLogs);
+          setActiveTab((prev) => (prev === 'connect' ? 'results' : prev));
+          const needsGrading = mergedRes.some(
+            (r) =>
+              r.writingSubmission &&
+              r.writingSubmission.length > 25 &&
+              !r.writingSubmission.includes('Chưa bóc tách') &&
+              !r.writingScale
+          );
+          if (needsGrading) {
+            const graded = await autoGradeResults(mergedRes);
+            if (!cancelled) {
+              persistAllState(graded, scannedLogs);
+            }
+          }
+        } else if (cached.results && cached.results.length > 0) {
+          const mergedRes = mergeFlexiQuizResultsByStudent([...cached.results, ...results]);
+          const mergedLogMap = new Map<string, FlexiQuizScannedEmailLog>();
+          for (const l of cached.emailLogs || []) mergedLogMap.set(l.uid, l);
+          for (const l of emailLogs) if (!mergedLogMap.has(l.uid)) mergedLogMap.set(l.uid, l);
+          const mergedLogs = Array.from(mergedLogMap.values());
+          setResults(mergedRes);
+          setEmailLogs(mergedLogs);
+          saveFlexiQuizResults(mergedRes);
+          saveFlexiQuizEmailLogs(mergedLogs);
+          setActiveTab((prev) => (prev === 'connect' ? 'results' : prev));
+        }
+      }
+
+      // Tự động kiểm tra xem có email FlexiQuiz MỚI nào vừa về không (chỉ tải email mới, ~1 giây)
+      if (!cancelled) {
+        void handleSyncGmail({ silent: true, forceFull: false });
+      }
+    };
+
+    void hydrateAndAutoSync();
+    const timer = setInterval(() => {
+      void handleSyncGmail({ silent: true, forceFull: false });
+    }, 3 * 60 * 1000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  if (!isOpen) return null;
 
   const handleUploadFiles = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files ? Array.from(e.target.files) : [];
@@ -318,10 +449,8 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
       if (newlyParsed.length > 0) {
         onPushToast?.('info', `Đang dùng Gemini AI tự động chấm điểm bài Writing cho ${newlyParsed.length} file...`);
         const gradedNewlyParsed = await autoGradeResults(newlyParsed);
-        const merged = [...gradedNewlyParsed, ...results];
-        const unique = Array.from(new Map(merged.map((m) => [m.id, m])).values());
-        setResults(unique);
-        saveFlexiQuizResults(unique);
+        const merged = mergeFlexiQuizResultsByStudent([...gradedNewlyParsed, ...results]);
+        persistAllState(merged, emailLogs);
         setActiveTab('results');
         onPushToast?.(
           'success',
@@ -444,6 +573,29 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
               <span>Tổng hợp Học viên ({results.length})</span>
             </button>
           </div>
+
+          <div className="flex items-center gap-2 text-[11px]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+              <span className={`w-2 h-2 rounded-full ${isSyncingEmail ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'}`} />
+              <span>
+                {isSyncingEmail
+                  ? 'Đang kiểm tra email mới...'
+                  : lastSyncedAt
+                    ? `Tự động lưu · Sync ${new Date(lastSyncedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`
+                    : 'Tự động đồng bộ mỗi 3 phút'}
+              </span>
+            </span>
+            <button
+              type="button"
+              disabled={isSyncingEmail}
+              onClick={() => handleSyncGmail({ silent: false, forceFull: false })}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer disabled:opacity-50"
+              title="Chỉ tải thêm email mới, không quét lại dữ liệu đã lưu"
+            >
+              <RefreshCw className={`w-3 h-3 ${isSyncingEmail ? 'animate-spin' : ''}`} />
+              <span>Quét mail mới</span>
+            </button>
+          </div>
         </div>
 
         {/* Content */}
@@ -512,17 +664,28 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
                     </div>
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-wrap gap-2">
                     <button
                       type="button"
                       disabled={isSyncingEmail}
-                      onClick={handleSyncGmail}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+                      onClick={() => handleSyncGmail({ silent: false, forceFull: false })}
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
                     >
                       <RefreshCw className={`w-4 h-4 ${isSyncingEmail ? 'animate-spin' : ''}`} />
                       <span>
-                        {isSyncingEmail ? 'Đang kết nối & đọc email/PDF FlexiQuiz...' : 'Quét Email FlexiQuiz Ngay (Đọc cả PDF đính kèm)'}
+                        {isSyncingEmail
+                          ? 'Đang kiểm tra & tải email mới FlexiQuiz...'
+                          : 'Kiểm tra & cập nhật email FlexiQuiz mới ngay'}
                       </span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isSyncingEmail}
+                      onClick={() => handleSyncGmail({ silent: false, forceFull: true })}
+                      className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs cursor-pointer disabled:opacity-50"
+                      title="Quét lại toàn bộ từ đầu nếu cần làm mới hoàn toàn"
+                    >
+                      Quét lại toàn bộ
                     </button>
                   </div>
                 </div>
@@ -611,7 +774,7 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
                   </select>
                   <button
                     type="button"
-                    onClick={handleSyncGmail}
+                    onClick={() => handleSyncGmail({ silent: false, forceFull: false })}
                     disabled={isSyncingEmail}
                     className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer disabled:opacity-50"
                   >
@@ -922,6 +1085,19 @@ export const FlexiQuizReaderModal: React.FC<FlexiQuizReaderModalProps> = ({
 
             {/* Scrollable Body */}
             <div className="p-6 overflow-y-auto space-y-4 flex-1">
+              {/* 0. Đề bài / Câu hỏi Writing gốc (được Gemini đối chiếu trực tiếp khi chấm Content) */}
+              {selectedResult.writingPrompt && (
+                <details className="rounded-xl border border-indigo-200 bg-indigo-50/40 px-4 py-2.5">
+                  <summary className="text-xs font-bold text-indigo-900 cursor-pointer select-none flex items-center justify-between">
+                    <span>📋 Đề bài / Câu hỏi Writing gốc (đã gửi kèm cho AI đối chiếu khi chấm điểm)</span>
+                    <span className="text-[10px] font-semibold text-indigo-600">Bấm mở/thu gọn</span>
+                  </summary>
+                  <div className="mt-2 pt-2 border-t border-indigo-200/60 text-[11px] text-slate-700 whitespace-pre-wrap max-h-44 overflow-y-auto leading-relaxed font-sans">
+                    {selectedResult.writingPrompt}
+                  </div>
+                </details>
+              )}
+
               {/* 1. Đoạn bài viết học viên nộp */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">

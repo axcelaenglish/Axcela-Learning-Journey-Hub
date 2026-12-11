@@ -28,6 +28,7 @@ import {
 import { CheckpointKey, StudentRecord, MidtermFourSkills } from '../types/lj';
 import {
   getCheckpointAverage,
+  inferHonorific,
   isCambridgeProgram,
   isEnglishLevel,
 } from '../utils/formatters';
@@ -45,42 +46,32 @@ import {
 } from '../services/entryFeedbackService';
 import { polishFeedbackWithGemini, PolishedFeedbackResponse } from '../services/geminiApi';
 import { initGmailAuth } from '../services/gmailAuth';
-import { getSynthesisForStudentCheckpoint } from '../services/projectRegistry';
+import {
+  BilingualMilestoneSynthesis,
+  autoSyncAndSynthesizeForPortalStudent,
+  getSynthesisForStudentCheckpoint,
+} from '../services/projectRegistry';
 import {
   FinalReportData,
   PortalEditRecord,
   buildPortalEditKey,
   fetchPortalEditFromServer,
   fineTuneFieldWithGemini,
+  getRsAppDataCutoffInfo,
   loadPortalEditLocal,
   persistPortalEdit,
   sendAppConfirmRequestToLark,
   sendAppConfirmedNotifyToAdminLark,
 } from '../services/portalEditService';
+import { getSavedFlexiQuizResults } from '../services/flexiQuizService';
 import { FinalReportView } from './FinalReportView';
 
 function resolveHonorific(fullName: string, gender?: string): { title: 'Anh' | 'Chị'; lower: 'anh' | 'chị'; callName: string } {
-  const norm = fullName.trim().toLowerCase();
   const parts = fullName.trim().split(/\s+/);
   const callName = parts[parts.length - 1] || fullName;
-
-  const g = (gender || '').trim().toLowerCase();
-  if (g === 'female' || g === 'chị' || g === 'nữ' || g === 'nu') {
-    return { title: 'Chị', lower: 'chị', callName };
-  }
-  if (g === 'male' || g === 'anh' || g === 'nam') {
-    return { title: 'Anh', lower: 'anh', callName };
-  }
-
-  // Heuristics tiếng Việt chuẩn xác theo tên & tên đệm
-  if (
-    /\bthị\b|\bthuý\b|\bthúy\b|\bthu\b|\bhương\b|\blan\b|\btrang\b|\bmai\b|\bnga\b|\bngọc\b|\blinh\b|\bvy\b|\bmy\b|\bnhi\b|\bquỳnh\b|\bhằng\b|\bhoa\b|\bngân\b|\btrâm\b|\bthảo\b|\byến\b|\bhà\b|\bchâu\b|\bphương\b|\bánh\b|\btuyết\b|\bhân\b|\bduyên\b|\bbích\b|\bdiệp\b|\bnhung\b|\bloan\b|\bchi\b/.test(
-      norm
-    )
-  ) {
-    return { title: 'Chị', lower: 'chị', callName };
-  }
-  return { title: 'Anh', lower: 'anh', callName };
+  const inferred = inferHonorific(fullName, gender);
+  const title: 'Anh' | 'Chị' = inferred === 'Anh' ? 'Anh' : 'Chị';
+  return { title, lower: title === 'Anh' ? 'anh' : 'chị', callName };
 }
 
 interface StudentPortalProps {
@@ -315,7 +306,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
     }
   }, [isAdmin, showFinalReport, portalEdit.finalReport?.isReady]);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
-  const [fineTuningField, setFineTuningField] = useState<string | null>(null);
+  const [fineTuningFields, setFineTuningFields] = useState<Record<string, boolean>>({});
   const [portalNotice, setPortalNotice] = useState<{ tone: 'success' | 'error' | 'info'; text: string } | null>(null);
   const [appTeamName, setAppTeamName] = useState<string>('Team App');
   const [appTeamNote, setAppTeamNote] = useState<string>('');
@@ -445,10 +436,54 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
     savedEntry?.rawSpeakingFeedback ||
     'Học viên tham gia phỏng vấn đầu vào (Entry Speaking Assessment). Nắm được câu chào hỏi cơ bản, phản xạ cần thêm thời gian để mở rộng câu hoàn chỉnh.';
 
-  const milestoneSynthesis = useMemo(
-    () => getSynthesisForStudentCheckpoint(student.studentId, student.classCode, effectiveCp),
-    [student.studentId, student.classCode, effectiveCp]
+  const [milestoneSynthesis, setMilestoneSynthesis] = useState<BilingualMilestoneSynthesis | undefined>(() =>
+    getSynthesisForStudentCheckpoint(student.studentId, student.classCode, effectiveCp)
   );
+  const [isAutoSynthesizingSheet, setIsAutoSynthesizingSheet] = useState(false);
+
+  const runSheetFeedbackSync = async (forceRefresh = false) => {
+    setIsAutoSynthesizingSheet(true);
+    try {
+      const res = await autoSyncAndSynthesizeForPortalStudent({
+        studentId: student.studentId,
+        studentName: student.fullName,
+        honorific: honorific.title,
+        classCode: student.classCode,
+        level: student.level,
+        program: student.program,
+        cTotal: student.cTotal,
+        totalWeek: student.totalWeek,
+        checkpoint: effectiveCp,
+        forceRefresh,
+      });
+      if (res.found && res.synthesis) {
+        setMilestoneSynthesis(res.synthesis);
+        if (forceRefresh) {
+          setPortalNotice({
+            tone: 'success',
+            text: `📚 Đã tự động đọc & tổng hợp ${res.synthesis.teachCount} buổi Teach + ${res.synthesis.coachCount} buổi Coach Feedback (${effectiveCp}) từ Sheet Dự án!`,
+          });
+        }
+      } else if (forceRefresh) {
+        setPortalNotice({
+          tone: 'info',
+          text: `Không tìm thấy dòng Teach/Coach Feedback khớp "${student.fullName}"${student.classCode ? ` (${student.classCode})` : ''} trong các Project Sheet đang bật.`,
+        });
+      }
+    } finally {
+      setIsAutoSynthesizingSheet(false);
+    }
+  };
+
+  // Tự động đối chiếu Teach Feedback & Coach Feedback từ Project Sheets (STR, PBL...) khi mở Portal
+  useEffect(() => {
+    const cached = getSynthesisForStudentCheckpoint(student.studentId, student.classCode, effectiveCp);
+    setMilestoneSynthesis(cached);
+    if (!cached) {
+      void runSheetFeedbackSync(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [student.studentId, student.classCode, effectiveCp]);
 
   const portalEditKey = useMemo(
     () => buildPortalEditKey(student.studentId, student.classCode, effectiveCp),
@@ -488,6 +523,18 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           ...(prev.criterionOverrides || {}),
           ...(patch.criterionOverrides || {}),
         },
+        prevScores: {
+          ...(prev.prevScores || {}),
+          ...(patch.prevScores || {}),
+        },
+        currScores: {
+          ...(prev.currScores || {}),
+          ...(patch.currScores || {}),
+        },
+        midtermScores: {
+          ...(prev.midtermScores || {}),
+          ...(patch.midtermScores || {}),
+        },
         updatedAt: new Date().toISOString(),
       };
       persistPortalEdit(portalEditKey, next).finally(() => {
@@ -508,7 +555,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       setPortalNotice({ tone: 'error', text: 'Ô nhận xét đang trống, vui lòng nhập nội dung trước khi fine-tune.' });
       return;
     }
-    setFineTuningField(fieldId);
+    setFineTuningFields((prev) => ({ ...prev, [fieldId]: true }));
     setPortalNotice(null);
     try {
       const refined = await fineTuneFieldWithGemini({
@@ -531,7 +578,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         text: err instanceof Error ? err.message : 'Không thể kết nối Gemini Fine-tune.',
       });
     } finally {
-      setFineTuningField(null);
+      setFineTuningFields((prev) => {
+        const next = { ...prev };
+        delete next[fieldId];
+        return next;
+      });
     }
   };
 
@@ -733,9 +784,24 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   }, [effectiveCp, cpRecord, cp1Record, cp2Record, savedEntry, entryFeedbackText, milestoneSynthesis, isEn]);
 
   // Midterm 4 skills data (Reading, Listening, Writing, Speaking) for CP2
-  const midtermSkills: MidtermFourSkills = useMemo(() => {
-    return getOrCreateMidtermSkills(cpRecord);
-  }, [cpRecord]);
+  const midtermSkills = useMemo(() => {
+    // Tự động ghép điểm thật từ FlexiQuiz CP2 nếu học viên đã có bài thi lưu trong hệ thống
+    const fqList = getSavedFlexiQuizResults();
+    const stEmail = (student.email || '').trim().toLowerCase();
+    const stName = (student.fullName || '').trim().toLowerCase();
+    const matchedFq = fqList.find(
+      (f) =>
+        (stEmail && f.studentEmail && f.studentEmail.trim().toLowerCase() === stEmail) ||
+        (stName && f.studentName && f.studentName.trim().toLowerCase() === stName)
+    );
+    const activeLevel = portalEdit.level || student.level;
+    return getOrCreateMidtermSkills(cpRecord, activeLevel, {
+      reading: portalEdit.midtermScores?.reading ?? matchedFq?.readingCorrect,
+      listening: portalEdit.midtermScores?.listening ?? matchedFq?.listeningCorrect,
+      writing: portalEdit.midtermScores?.writing ?? matchedFq?.writingCorrect,
+      speaking: portalEdit.midtermScores?.speaking ?? matchedFq?.speakingScore,
+    });
+  }, [cpRecord, portalEdit.level, student.level, portalEdit.midtermScores, student.email, student.fullName]);
 
   // Course progress calculation (tính theo tiến độ buổi thực tế fAttended/fTotal; CP3 ở buổi 18/24 sẽ là 75%, chỉ 100% khi hoàn thành đủ số buổi)
   const completionPercentage = useMemo(() => {
@@ -845,16 +911,35 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
               <button
                 type="button"
-                onClick={() => setAdminEditMode((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold border cursor-pointer transition-colors ${
-                  adminEditMode
-                    ? 'bg-amber-500 text-white border-amber-600 shadow-xs'
-                    : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50'
+                role="switch"
+                aria-checked={isAdmin && adminEditMode}
+                onClick={() => {
+                  if (previewAsLearner) {
+                    setPreviewAsLearner(false);
+                    setAdminEditMode(true);
+                  } else {
+                    setAdminEditMode((prev) => !prev);
+                  }
+                }}
+                className={`inline-flex items-center gap-2 pl-2 pr-3 py-1 rounded-full text-xs font-bold border cursor-pointer select-none transition-all active:scale-95 ${
+                  isAdmin && adminEditMode
+                    ? 'bg-amber-500 text-white border-amber-600 shadow-sm'
+                    : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'
                 }`}
-                title="Chỉ Admin thấy nút này: sửa trực tiếp số & chữ trên Portal + trợ lý Gemini từng ô, tự động lưu"
+                title="Bật/Tắt nhanh chế độ Admin chỉnh sửa trực tiếp số, điểm & nhận xét trên Portal (tự động lưu)"
               >
-                <PenTool className="w-3.5 h-3.5" />
-                <span>{adminEditMode ? 'Đang bật Admin Edit (Auto-save)' : '✏️ Admin Sửa trực tiếp'}</span>
+                <span
+                  className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
+                    isAdmin && adminEditMode ? 'bg-amber-800/40' : 'bg-slate-300'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3 w-3 transform rounded-full bg-white shadow-xs transition-transform duration-150 ${
+                      isAdmin && adminEditMode ? 'translate-x-3.5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </span>
+                <span>{isAdmin && adminEditMode ? 'Chế độ Sửa: BẬT' : 'Chế độ Sửa: TẮT'}</span>
               </button>
 
               {saveState !== 'idle' && (
@@ -868,6 +953,23 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   {saveState === 'saving' ? 'Đang lưu...' : '✓ Đã tự động lưu'}
                 </span>
               )}
+
+              <button
+                type="button"
+                disabled={isAutoSynthesizingSheet}
+                onClick={() => void runSheetFeedbackSync(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-300 hover:bg-indigo-100 cursor-pointer transition-colors disabled:opacity-50"
+                title="Đọc trực tiếp tab Teach Feedback & Coach Feedback từ Google Sheet Dự án (STR, PBL...) theo đúng tên HV & mã lớp rồi tổng hợp bằng Gemini"
+              >
+                <Sparkles className={`w-3.5 h-3.5 ${isAutoSynthesizingSheet ? 'animate-spin' : ''}`} />
+                <span>
+                  {isAutoSynthesizingSheet
+                    ? 'Đang đọc Teach/Coach Sheet...'
+                    : milestoneSynthesis
+                      ? `📚 Teach(${milestoneSynthesis.teachCount}) + Coach(${milestoneSynthesis.coachCount})`
+                      : '📚 Tổng hợp Teach/Coach'}
+                </span>
+              </button>
 
               <button
                 type="button"
@@ -1744,9 +1846,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                             <div className="text-[10px] text-emerald-700">
                               Bởi {portalEdit.appConfirmedBy || 'Team App'}
                               {portalEdit.appConfirmedAt
-                                ? ` · ${new Date(portalEdit.appConfirmedAt).toLocaleString('vi-VN')}`
+                                ? ` · Cập nhật lúc ${new Date(portalEdit.appConfirmedAt).toLocaleString('vi-VN')}`
                                 : ''}
-                              {' · '}Sẵn sàng gửi Email cho học viên!
+                            </div>
+                            <div className="text-[10px] font-semibold text-emerald-800">
+                              📅 Data chốt hết Chủ Nhật {getRsAppDataCutoffInfo(portalEdit.appConfirmedAt ? new Date(portalEdit.appConfirmedAt) : new Date()).cutoffSundayStr} (Tuần {getRsAppDataCutoffInfo(portalEdit.appConfirmedAt ? new Date(portalEdit.appConfirmedAt) : new Date()).weekMondayStr}) · Sẵn sàng gửi Email!
                             </div>
                             {portalEdit.appConfirmNote && (
                               <div className="text-[10px] text-emerald-800 italic">Ghi chú: {portalEdit.appConfirmNote}</div>
@@ -1785,6 +1889,9 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                       <div className="pt-2.5 border-t border-sky-200 space-y-2">
                         <div className="text-[11px] font-bold text-sky-900">
                           Cập nhật số RS App (nếu lệch) &amp; Xác nhận:
+                        </div>
+                        <div className="text-[10px] font-semibold text-sky-800 bg-sky-50 border border-sky-200 rounded px-2 py-1">
+                          📅 Kỳ dữ liệu: <b>Tuần {getRsAppDataCutoffInfo().weekMondayStr}</b> · Đối chiếu số bài hoàn thành tính đến <b>hết Chủ Nhật {getRsAppDataCutoffInfo().cutoffSundayStr}</b>
                         </div>
                         <input
                           type="text"
@@ -1884,7 +1991,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                                 <div className="flex justify-end">
                                   <button
                                     type="button"
-                                    disabled={fineTuningField !== null}
+                                    disabled={Boolean(fineTuningFields[prevFieldId])}
                                     onClick={() =>
                                       handleGeminiFineTuneField(
                                         prevFieldId,
@@ -1898,8 +2005,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                                     }
                                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 cursor-pointer disabled:opacity-50"
                                   >
-                                    <Sparkles className={`w-3 h-3 ${fineTuningField === prevFieldId ? 'animate-spin' : ''}`} />
-                                    <span>{fineTuningField === prevFieldId ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
+                                    <Sparkles className={`w-3 h-3 ${fineTuningFields[prevFieldId] ? 'animate-spin' : ''}`} />
+                                    <span>{fineTuningFields[prevFieldId] ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
                                   </button>
                                 </div>
                               </div>
@@ -1923,7 +2030,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                                 <div className="flex justify-end">
                                   <button
                                     type="button"
-                                    disabled={fineTuningField !== null}
+                                    disabled={Boolean(fineTuningFields[fieldId])}
                                     onClick={() =>
                                       handleGeminiFineTuneField(
                                         fieldId,
@@ -1938,8 +2045,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 cursor-pointer disabled:opacity-50"
                                     title="Trợ lý Gemini sửa chính tả, grammar, văn phong cho riêng ô này"
                                   >
-                                    <Sparkles className={`w-3 h-3 ${fineTuningField === fieldId ? 'animate-spin' : ''}`} />
-                                    <span>{fineTuningField === fieldId ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
+                                    <Sparkles className={`w-3 h-3 ${fineTuningFields[fieldId] ? 'animate-spin' : ''}`} />
+                                    <span>{fineTuningFields[fieldId] ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
                                   </button>
                                 </div>
                               </div>
@@ -1987,33 +2094,68 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 >
                   <div className="space-y-4">
                     {CRITERIA_METADATA.map((crit) => {
-                      const pScore = comparisonData.prevScores[crit.key];
-                      const cScore = comparisonData.currScores[crit.key];
+                      const rawPrev = portalEdit.prevScores?.[crit.key] ?? comparisonData.prevScores[crit.key];
+                      const rawCurr = portalEdit.currScores?.[crit.key] ?? comparisonData.currScores[crit.key];
+                      const pScore = Math.max(0, Math.min(5, Number(rawPrev) || 0));
+                      const cScore = Math.max(0, Math.min(5, Number(rawCurr) || 0));
                       const pWidth = `${Math.min(100, (pScore / 5) * 100)}%`;
                       const cWidth = `${Math.min(100, (cScore / 5) * 100)}%`;
 
                       return (
                         <div key={crit.key} className="space-y-1.5">
-                          <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+                          <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-800">
                             <span>{crit.en}</span>
-                            <span className="text-slate-500 font-mono-num">
-                              {pScore.toFixed(1)} →{' '}
-                              <strong className="text-[#00764B]">{cScore.toFixed(1)}</strong> / 5.0
-                            </span>
+                            {isAdmin && adminEditMode ? (
+                              <span className="inline-flex items-center gap-1.5 font-mono-num">
+                                <input
+                                  type="number"
+                                  min={0}
+                                  max={5}
+                                  step={0.1}
+                                  value={pScore}
+                                  onChange={(e) => {
+                                    const v = Math.max(0, Math.min(5, parseFloat(e.target.value) || 0));
+                                    applyPortalEditPatch({ prevScores: { [crit.key]: Number(v.toFixed(1)) } });
+                                  }}
+                                  className="w-14 rounded-md border border-slate-300 bg-slate-50 px-1.5 py-0.5 text-center text-xs font-bold text-[#2E5E4E] focus:border-emerald-500 focus:bg-white focus:outline-none"
+                                  title={`Điểm ${comparisonData.stagePrevLabel} (0 - 5.0)`}
+                                />
+                                <span className="text-slate-400">→</span>
+                                <input
+                                  type="number"
+                                  min={0}
+                                  max={5}
+                                  step={0.1}
+                                  value={cScore}
+                                  onChange={(e) => {
+                                    const v = Math.max(0, Math.min(5, parseFloat(e.target.value) || 0));
+                                    applyPortalEditPatch({ currScores: { [crit.key]: Number(v.toFixed(1)) } });
+                                  }}
+                                  className="w-14 rounded-md border border-amber-400 bg-amber-50/40 px-1.5 py-0.5 text-center text-xs font-extrabold text-[#00764B] focus:border-emerald-500 focus:bg-white focus:outline-none"
+                                  title={`Điểm ${comparisonData.stageCurrLabel} (0 - 5.0)`}
+                                />
+                                <span className="text-slate-400">/ 5.0</span>
+                              </span>
+                            ) : (
+                              <span className="text-slate-500 font-mono-num">
+                                {pScore.toFixed(1)} →{' '}
+                                <strong className="text-[#00764B]">{cScore.toFixed(1)}</strong> / 5.0
+                              </span>
+                            )}
                           </div>
 
                           <div className="space-y-1">
                             {/* Prev Stage Bar */}
                             <div className="h-3 bg-slate-100 rounded-sm overflow-hidden flex">
                               <div
-                                className="bg-[#2E5E4E] h-full rounded-sm transition-all duration-500"
+                                className="bg-[#2E5E4E] h-full rounded-sm transition-all duration-300"
                                 style={{ width: pWidth }}
                               />
                             </div>
                             {/* Curr Stage Bar */}
                             <div className="h-3 bg-slate-100 rounded-sm overflow-hidden flex">
                               <div
-                                className="bg-[#00764B] h-full rounded-sm transition-all duration-500"
+                                className="bg-[#00764B] h-full rounded-sm transition-all duration-300"
                                 style={{ width: cWidth }}
                               />
                             </div>
@@ -2053,11 +2195,18 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   <div className="lg:col-span-5 bg-gradient-to-br from-emerald-50/50 via-teal-50/40 to-sky-50/40 rounded-2xl border border-emerald-200/80 p-5 shadow-xs space-y-4">
                     <div className="flex items-center justify-between border-b border-emerald-200/60 pb-3">
                       <div>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wide bg-[#00764B] text-white">
-                          Mid-term Checkpoint
-                        </span>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wide bg-[#00764B] text-white">
+                            Mid-term Checkpoint
+                          </span>
+                          {midtermSkills.examLabel && (
+                            <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                              {midtermSkills.examLabel}
+                            </span>
+                          )}
+                        </div>
                         <h3 className="font-display text-base font-extrabold text-[#182D4D] mt-1">
-                          Kết quả Đánh giá 4 Kỹ năng
+                          {isEn ? '4-Skill Assessment Results' : 'Kết quả Đánh giá 4 Kỹ năng'}
                         </h3>
                       </div>
                       <div className="text-right">
@@ -2083,46 +2232,80 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                         Nói
                       </div>
 
-                      {/* Scores */}
-                      <div className="bg-white border border-slate-200 rounded-b-lg py-3 font-mono-num font-extrabold text-sm text-slate-900 shadow-2xs">
-                        {midtermSkills.readingScore}{' '}
-                        <span className="text-[11px] text-slate-400 font-normal">
-                          / {midtermSkills.readingMax}
-                        </span>
-                      </div>
-                      <div className="bg-white border border-slate-200 rounded-b-lg py-3 font-mono-num font-extrabold text-sm text-slate-900 shadow-2xs">
-                        {midtermSkills.listeningScore}{' '}
-                        <span className="text-[11px] text-slate-400 font-normal">
-                          / {midtermSkills.listeningMax}
-                        </span>
-                      </div>
-                      <div className="bg-white border border-slate-200 rounded-b-lg py-3 font-mono-num font-extrabold text-sm text-slate-900 shadow-2xs">
-                        {midtermSkills.writingScore}{' '}
-                        <span className="text-[11px] text-slate-400 font-normal">
-                          / {midtermSkills.writingMax}
-                        </span>
-                      </div>
-                      <div className="bg-white border border-slate-200 rounded-b-lg py-3 font-mono-num font-extrabold text-sm text-slate-900 shadow-2xs">
-                        {midtermSkills.speakingScore}{' '}
-                        <span className="text-[11px] text-slate-400 font-normal">
-                          / {midtermSkills.speakingMax}
-                        </span>
-                      </div>
+                      {/* Scores (Admin sửa trực tiếp -> Tổng, Cambridge Scale & CEFR tự nhảy chuẩn FCE/PET/KET) */}
+                      {(
+                        [
+                          { key: 'reading', val: midtermSkills.readingScore, max: midtermSkills.readingMax },
+                          { key: 'listening', val: midtermSkills.listeningScore, max: midtermSkills.listeningMax },
+                          { key: 'writing', val: midtermSkills.writingScore, max: midtermSkills.writingMax },
+                          { key: 'speaking', val: midtermSkills.speakingScore, max: midtermSkills.speakingMax },
+                        ] as const
+                      ).map((sk) => (
+                        <div
+                          key={sk.key}
+                          className="bg-white border border-slate-200 rounded-b-lg py-2.5 px-1 font-mono-num font-extrabold text-sm text-slate-900 shadow-2xs flex items-center justify-center gap-0.5"
+                        >
+                          {isAdmin && adminEditMode ? (
+                            <input
+                              type="number"
+                              min={0}
+                              max={sk.max}
+                              value={sk.val}
+                              onChange={(e) => {
+                                const n = Math.max(0, Math.min(sk.max, parseInt(e.target.value, 10) || 0));
+                                applyPortalEditPatch({ midtermScores: { [sk.key]: n } });
+                              }}
+                              className="w-11 rounded border border-amber-400 bg-amber-50/40 px-1 py-0.5 text-center text-xs font-extrabold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none"
+                            />
+                          ) : (
+                            <span>{sk.val}</span>
+                          )}
+                          <span className="text-[11px] text-slate-400 font-normal">/ {sk.max}</span>
+                        </div>
+                      ))}
                     </div>
 
-                    <div className="pt-2 text-xs text-slate-600 space-y-1 bg-white/70 rounded-xl p-3 border border-emerald-100 font-medium">
+                    <div className="pt-2 text-xs text-slate-600 space-y-1.5 bg-white/70 rounded-xl p-3 border border-emerald-100 font-medium">
                       <div className="flex items-center justify-between">
-                        <span>Tổng điểm 4 kỹ năng:</span>
+                        <span>{isEn ? 'Total 4-Skill Score:' : 'Tổng điểm 4 kỹ năng:'}</span>
                         <span className="font-extrabold font-mono text-slate-900">
-                          {midtermSkills.totalScore || 61} / {midtermSkills.totalMax || 130}
+                          {midtermSkills.totalScore} / {midtermSkills.totalMax}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Cambridge Scale Score:</span>
                         <span className="font-extrabold font-mono text-[#00764B]">
-                          {midtermSkills.cambridgeScale || 140} pts
+                          {midtermSkills.cambridgeScale} pts
                         </span>
                       </div>
+                      {(() => {
+                        const track = midtermSkills.track || 'B1';
+                        const passMin = track === 'B2' ? 160 : track === 'A2' ? 120 : 140;
+                        const exceedMin = track === 'B2' ? 180 : track === 'A2' ? 140 : 160;
+                        const sc = midtermSkills.cambridgeScale || 0;
+                        if (sc >= exceedMin) {
+                          return (
+                            <div className="pt-1.5 border-t border-emerald-100 text-[11px] font-bold text-emerald-800">
+                              🌟 {isEn ? `Exceeds Study Level ${track} target (≥ ${exceedMin} pts)` : `Vượt chuẩn Study Level ${track} (≥ ${exceedMin} pts)`}
+                            </div>
+                          );
+                        }
+                        if (sc >= passMin) {
+                          return (
+                            <div className="pt-1.5 border-t border-emerald-100 text-[11px] font-bold text-emerald-700">
+                              ✅ {isEn ? `Meets Study Level ${track} standard (≥ ${passMin} pts)` : `Đạt chuẩn Study Level ${track} (≥ ${passMin} pts)`}
+                            </div>
+                          );
+                        }
+                        const gap = Math.max(1, passMin - sc);
+                        return (
+                          <div className="pt-1.5 border-t border-amber-200/70 text-[11px] font-bold text-amber-800">
+                            📈 {isEn
+                              ? `Approaching Study Level ${track} (need +${gap} pts to reach ${passMin} pts)`
+                              : `Đang tiệm cận Study Level ${track} (cần thêm +${gap} pts để đạt mốc ${passMin} pts)`}
+                          </div>
+                        );
+                      })()}
                     </div>
                   </div>
                 )}
@@ -2150,7 +2333,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                         </span>
                         <button
                           type="button"
-                          disabled={fineTuningField !== null}
+                          disabled={Boolean(fineTuningFields['action_attitude'])}
                           onClick={() => {
                             const val =
                               portalEdit.generalAttitude ??
@@ -2165,8 +2348,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                           }}
                           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 cursor-pointer disabled:opacity-50"
                         >
-                          <Sparkles className={`w-3 h-3 ${fineTuningField === 'action_attitude' ? 'animate-spin' : ''}`} />
-                          <span>{fineTuningField === 'action_attitude' ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
+                          <Sparkles className={`w-3 h-3 ${fineTuningFields['action_attitude'] ? 'animate-spin' : ''}`} />
+                          <span>{fineTuningFields['action_attitude'] ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
                         </button>
                       </div>
                       <textarea
@@ -2203,7 +2386,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     {isAdmin && adminEditMode && (
                       <button
                         type="button"
-                        disabled={fineTuningField !== null}
+                        disabled={Boolean(fineTuningFields['action_improvements'])}
                         onClick={() => {
                           const val =
                             portalEdit.improvements ??
@@ -2219,8 +2402,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                         }}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 cursor-pointer disabled:opacity-50"
                       >
-                        <Sparkles className={`w-3 h-3 ${fineTuningField === 'action_improvements' ? 'animate-spin' : ''}`} />
-                        <span>{fineTuningField === 'action_improvements' ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
+                        <Sparkles className={`w-3 h-3 ${fineTuningFields['action_improvements'] ? 'animate-spin' : ''}`} />
+                        <span>{fineTuningFields['action_improvements'] ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
                       </button>
                     )}
                   </div>
@@ -2230,6 +2413,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                       rows={4}
                       value={
                         portalEdit.improvements ??
+                        (milestoneSynthesis ? (isEn ? milestoneSynthesis.en.improvements : milestoneSynthesis.vi.improvements) : undefined) ??
                         aiPolishedMap[`${student.studentId}_${effectiveCp}`]?.improvements ??
                         cpRecord?.improvements ??
                         ''
@@ -2238,9 +2422,16 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                       placeholder="Nhập điểm cần cải thiện (tự động lưu)..."
                       className="w-full rounded-xl border border-amber-300 bg-amber-50/30 p-3 text-xs text-slate-900 leading-relaxed focus:border-emerald-500 focus:bg-white focus:outline-none"
                     />
-                  ) : (portalEdit.improvements || aiPolishedMap[`${student.studentId}_${effectiveCp}`]?.improvements) ? (
+                  ) : (portalEdit.improvements ||
+                    (milestoneSynthesis ? (isEn ? milestoneSynthesis.en.improvements : milestoneSynthesis.vi.improvements) : '') ||
+                    aiPolishedMap[`${student.studentId}_${effectiveCp}`]?.improvements) ? (
                     <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
-                      {(portalEdit.improvements || aiPolishedMap[`${student.studentId}_${effectiveCp}`]?.improvements || '')
+                      {(
+                        portalEdit.improvements ||
+                        (milestoneSynthesis ? (isEn ? milestoneSynthesis.en.improvements : milestoneSynthesis.vi.improvements) : '') ||
+                        aiPolishedMap[`${student.studentId}_${effectiveCp}`]?.improvements ||
+                        ''
+                      )
                         .split('\n')
                         .map((line, idx) => (
                           <div key={idx} className="leading-relaxed">
@@ -2287,7 +2478,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     {isAdmin && adminEditMode && (
                       <button
                         type="button"
-                        disabled={fineTuningField !== null}
+                        disabled={Boolean(fineTuningFields['action_focus'])}
                         onClick={() => {
                           const val =
                             portalEdit.recommendedFocus ??
@@ -2303,8 +2494,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                         }}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 cursor-pointer disabled:opacity-50"
                       >
-                        <Sparkles className={`w-3 h-3 ${fineTuningField === 'action_focus' ? 'animate-spin' : ''}`} />
-                        <span>{fineTuningField === 'action_focus' ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
+                        <Sparkles className={`w-3 h-3 ${fineTuningFields['action_focus'] ? 'animate-spin' : ''}`} />
+                        <span>{fineTuningFields['action_focus'] ? 'Đang fine-tune...' : '✨ Gemini Fine-tune'}</span>
                       </button>
                     )}
                   </div>

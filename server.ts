@@ -1,9 +1,13 @@
 import 'dotenv/config';
+import dns from 'node:dns';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+
+// Ưu tiên IPv4 trên macOS/Node để tránh delay DNS IPv6 khi gọi Google Gemini & Lark
+dns.setDefaultResultOrder('ipv4first');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -202,34 +206,70 @@ function inferGenderFromHints(fullName: string, feedbackText = '', explicitGende
   if (exp === 'male' || exp === 'nam' || exp === 'anh') return 'male';
   if (exp === 'female' || exp === 'nữ' || exp === 'nu' || exp === 'chị') return 'female';
 
+  // 1. Ưu tiên đại từ tiếng Anh rõ ràng trong nhận xét giáo viên (Mr./he/him vs Ms./Mrs./she/her)
   const fbLower = ` ${feedbackText.toLowerCase()} `;
-  const femaleHits = (fbLower.match(/\b(chị|ms\.?|she|her|herself)\b/g) || []).length;
+  const femaleHits = (fbLower.match(/\b(chị|ms\.?|mrs\.?|she|her|herself)\b/g) || []).length;
   const maleHits = (fbLower.match(/\b(anh|mr\.?|he|him|himself)\b/g) || []).length;
   if (femaleHits > maleHits && femaleHits >= 1) return 'female';
   if (maleHits > femaleHits && maleHits >= 1) return 'male';
 
-  const norm = normalizeName(fullName);
-  const parts = norm.split(/\s+/);
-  const first = parts[parts.length - 1] || '';
+  // 2. Giữ dấu tiếng Việt để phân biệt chuẩn (VD: "Tiến" = Nam vs "Tiên" = Nữ, "Dũng" = Nam vs "Dung" = Nữ, "Thị Hiếu" = Nữ)
+  const cleanAccented = fullName
+    .replace(/^N\s*[-–—:]\s*/i, '')
+    .replace(/(?:^|\s+)[\(\[\/–—\-]?\s*(RS|Cam|CAM|App|PBL|AX|1-1|1:1)\s*[\)\]]?$/i, '')
+    .trim()
+    .toLowerCase();
+  const accParts = cleanAccented.split(/\s+/).filter(Boolean);
+  const accFirst = accParts[accParts.length - 1] || '';
 
-  if (/\bthị\b/.test(norm)) return 'female';
-  if (/\bvăn\b|\bđức\b|\bquốc\b|\btrọng\b|\bhữu\b|\bđình\b|\bđăng\b/.test(norm)) return 'male';
+  // Tên đệm "Thị" gần như 100% là Nữ (vd: Trịnh Thị Hiếu, Trần Thị Mai Việt)
+  if (/\bthị\b/.test(cleanAccented)) return 'female';
 
-  const femaleMarkers = new Set([
-    'hương', 'giang', 'vân', 'thảo', 'hà', 'nhi', 'hạnh', 'thúy', 'thuý',
-    'trâm', 'trang', 'tiên', 'quỳnh', 'ngân', 'ngọc', 'mai', 'oanh', 'duyên',
-    'linh', 'châu', 'uyên', 'hoa', 'lan', 'phượng', 'nga', 'vy', 'my', 'như',
+  // Tên riêng phân biệt theo dấu thanh
+  const strictFemaleAccented = new Set([
+    'tiên', 'dung', 'hương', 'giang', 'vân', 'thảo', 'hà', 'nhi', 'hạnh', 'thúy', 'thuý', 'thủy', 'thuỷ',
+    'trâm', 'trang', 'quỳnh', 'ngân', 'ngọc', 'mai', 'oanh', 'duyên', 'linh', 'châu', 'uyên', 'hoa',
+    'lan', 'phượng', 'nga', 'vy', 'my', 'như', 'ly', 'loan', 'sen', 'trưng', 'hằng', 'diễm', 'chi',
+    'tuyết', 'nhung', 'yến', 'huyền', 'trinh', 'nguyệt', 'hiền', 'điệp', 'thương', 'hường', 'phương',
+    'nhàn', 'tâm', 'thắm', 'trúc', 'tú', 'quyên', 'khuê', 'mi', 'mỹ', 'lệ', 'hồng', 'bích', 'diệp',
+    'ánh', 'hân', 'thơ', 'nhã', 'kỳ', 'nghi', 'nhung', 'phụng', 'thu', 'xuân', 'yên',
   ]);
-  const maleMarkers = new Set([
-    'huy', 'khoa', 'nghĩa', 'dũng', 'khương', 'hưng', 'cường', 'thạnh', 'thuận',
-    'trung', 'chính', 'toàn', 'thịnh', 'nhơn', 'duy', 'minh', 'sơn', 'tùng',
-    'hiển', 'khang', 'trà', 'quang', 'tuấn', 'hoàng', 'nam', 'bình',
+  const strictMaleAccented = new Set([
+    'phong', 'tiến', 'dũng', 'quân', 'huy', 'khoa', 'nghĩa', 'khương', 'hưng', 'cường', 'thạnh',
+    'thuận', 'trung', 'chính', 'toàn', 'thịnh', 'nhơn', 'duy', 'minh', 'sơn', 'tùng', 'hiển',
+    'khang', 'quang', 'tuấn', 'hoàng', 'nam', 'bình', 'lộc', 'bách', 'thắng', 'đạt', 'phúc', 'kiên',
+    'long', 'đức', 'hải', 'lâm', 'chiến', 'thành', 'thái', 'phước', 'hùng', 'vinh', 'bảo', 'trí',
+    'quý', 'khôi', 'nguyên', 'nhật', 'phát', 'hào', 'hiếu', 'việt', 'triết', 'trường', 'thọ', 'thế',
+    'sáng', 'chương', 'công', 'đạo', 'khánh', 'tài', 'tân', 'vũ', 'luân', 'nhân', 'phú', 'thiện',
+    'tín', 'tình', 'tuyến', 'danh', 'ân', 'huân', 'vĩnh', 'tuân', 'kết', 'kiệt', 'bằng', 'chí',
+    'cảnh', 'dương', 'giảng', 'hiệp', 'hòa', 'hoàn', 'khải', 'mạnh', 'nghiêm', 'nhật', 'phi', 'quốc',
+    'sinh', 'sĩ', 'tấn', 'thạch', 'thiện', 'thuần', 'tiệp', 'trọng', 'tuệ', 'tường', 'vượng',
   ]);
 
-  if (femaleMarkers.has(first) || parts.some((p) => ['ngọc', 'thu', 'minh', 'hồng', 'mỹ', 'phương', 'như', 'thanh', 'thân'].includes(p) && femaleMarkers.has(first))) {
-    return 'female';
+  if (strictMaleAccented.has(accFirst)) return 'male';
+  if (strictFemaleAccented.has(accFirst)) return 'female';
+
+  // Tên đệm đặc trưng Nam (Văn, Đình, Đức, Quốc, Trọng, Hữu, Đăng, Bá, Mạnh, Công, Thế, Quang)
+  if (/\b(văn|đình|đức|quốc|trọng|hữu|đăng|bá|mạnh|công|thế|quang|tấn|đại)\b/.test(cleanAccented)) {
+    return 'male';
   }
-  if (maleMarkers.has(first)) return 'male';
+
+  // Fallback không dấu nếu tên gốc bị gõ không dấu
+  const norm = normalizeName(cleanAccented);
+  const parts = norm.split(/\s+/).filter(Boolean);
+  const first = parts[parts.length - 1] || '';
+  if (/\bthi\b/.test(norm)) return 'female';
+  if (/\b(van|dinh|duc|quoc|trong|huu|dang|ba|manh|cong|tan)\b/.test(norm)) return 'male';
+
+  const maleNoAccent = new Set([
+    'phong', 'quan', 'huy', 'khoa', 'nghia', 'khuong', 'hung', 'cuong', 'thanh', 'thuan', 'trung',
+    'chinh', 'toan', 'thinh', 'nhon', 'duy', 'minh', 'son', 'tung', 'hien', 'khang', 'quang',
+    'tuan', 'hoang', 'nam', 'binh', 'loc', 'bach', 'thang', 'dat', 'phuc', 'kien', 'long', 'duc',
+    'hai', 'lam', 'chien', 'thai', 'phuoc', 'vinh', 'bao', 'tri', 'quy', 'khoi', 'nhat', 'phat',
+    'hao', 'hieu', 'viet', 'triet', 'truong', 'tho', 'sang', 'chuong', 'cong', 'dao', 'khanh',
+    'tai', 'tan', 'vu', 'luan', 'nhan', 'phu', 'thien', 'tin', 'danh', 'huan', 'kiet', 'manh',
+  ]);
+  if (maleNoAccent.has(first)) return 'male';
   return 'female';
 }
 
@@ -1114,42 +1154,50 @@ async function syncMasterAndFeedbackDataset(sheetId: string, includeRecentForm =
 function createGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') return null;
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
+  return new GoogleGenAI({ apiKey });
 }
 
-// Tự động retry & fallback model dự phòng khi Gemini 503 (high demand / UNAVAILABLE) hoặc 429
+// Tự động retry & fallback model dự phòng khi Gemini 503 (high demand / UNAVAILABLE), 429 hoặc phản hồi chậm (>9s)
 async function generateContentWithFallback(
   ai: GoogleGenAI,
-  request: Parameters<GoogleGenAI['models']['generateContent']>[0]
+  request: Parameters<GoogleGenAI['models']['generateContent']>[0],
+  perAttemptTimeoutMs = 12000
 ) {
   const primaryModel = request.model || 'gemini-3.8-flash';
   const fallbackModels = Array.from(
-    new Set([primaryModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite'])
+    new Set([primaryModel, 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'])
   );
 
   let lastErr: unknown;
   for (const model of fallbackModels) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      return await ai.models.generateContent({ ...request, model });
+      const result = await Promise.race([
+        ai.models.generateContent({ ...request, model }),
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(
+            () => reject(new Error(`TIMEOUT_MODEL_${model}_${perAttemptTimeoutMs}ms`)),
+            perAttemptTimeoutMs
+          );
+        }),
+      ]);
+      if (timer) clearTimeout(timer);
+      return result;
     } catch (err) {
+      if (timer) clearTimeout(timer);
       lastErr = err;
       const msg = err instanceof Error ? err.message : String(err);
       const isTransient =
+        msg.includes('TIMEOUT_MODEL_') ||
         msg.includes('503') ||
         msg.includes('UNAVAILABLE') ||
         msg.includes('high demand') ||
         msg.includes('429') ||
         msg.includes('RESOURCE_EXHAUSTED') ||
-        msg.includes('NOT_FOUND');
+        msg.includes('NOT_FOUND') ||
+        msg.includes('404');
       if (!isTransient) throw err;
-      console.warn(`[Gemini] Model ${model} busy/unavailable, falling back...`);
+      console.warn(`[Gemini] Model ${model} busy/slow (${msg.slice(0, 80)}), falling back...`);
     }
   }
   throw lastErr;
@@ -1438,9 +1486,9 @@ async function startServer() {
         ? `You are a senior Academic Editor at Axcela Vietnam.
 Fine-tune the following learner progress feedback for the field "${fieldLabel}" (Learner: ${studentName}, Level: ${level}, Milestone: ${checkpoint}).
 CRITICAL RULES:
-- If the admin typed an inline instruction or editing request inside/at the end of the text (e.g., "make it more positive", "shorter", "add motivation", "viết sao cho tích cực hơn", "rút gọn lại"), FOLLOW THAT INSTRUCTION to rewrite the feedback AND REMOVE the meta-instruction from your final output!
+- If the admin typed an inline instruction or editing note inside/at the end of the text — even in Vietnamese with or without accents (e.g., "viet dai hon xiu", "make it longer", "shorter", "more positive", "viết sao cho tích cực hơn", "rút gọn lại") — FOLLOW THAT INSTRUCTION to rewrite/expand/shorten the feedback AND COMPLETELY REMOVE the meta-instruction from your final output!
 - Fix all spelling, grammar, punctuation, and repetition errors.
-- Make the tone warm, professional, encouraging, and natural (do NOT invent fake facts or fake scores).
+- Make the tone warm, professional, encouraging, and natural (do NOT invent fake scores or fake events).
 - Output ONLY the final refined English text (no markdown fences, no quotes, no commentary).
 
 Input text:
@@ -1448,23 +1496,61 @@ ${text}`
         : `Bạn là Biên tập viên Học thuật tại Axcela Vietnam.
 Hãy tinh chỉnh (fine-tune) đoạn nhận xét cho mục "${fieldLabel}" (Học viên: ${studentName}, xưng hô đúng: "${honorific}", Trình độ: ${level}, Chặng: ${checkpoint}).
 QUY TẮC BẮT BUỘC:
-- Nếu trong đoạn văn bản có ghi chú/yêu cầu chỉnh sửa trực tiếp của Admin (ví dụ: "viết sao cho tích cực hơn", "ngắn gọn hơn", "thêm lời động viên", "mềm mại hơn", "đổi xưng hô", "dịch sang tiếng Anh"...), HÃY THỰC HIỆN ĐÚNG YÊU CẦU ĐÓ để viết lại đoạn nhận xét và XÓA BỎ câu lệnh ghi chú đó khỏi kết quả cuối cùng!
-- Sửa toàn bộ lỗi chính tả, ngữ pháp, dấu câu (như ".,") và chuẩn hóa xưng hô đúng thành "${honorific}".
-- Văn phong chuyên nghiệp, ấm áp, tích cực, giàu động lực, tự nhiên chuẩn Axcela (không bịa số liệu/điểm số không có).
+- Nếu trong hoặc ở cuối đoạn văn bản có ghi chú/yêu cầu chỉnh sửa của Admin — kể cả viết KHÔNG DẤU (ví dụ: "viet dai hon xiu", "viet dai hon", "viet ngan lai", "tich cuc hon", "viết sao cho tích cực hơn", "thêm ví dụ", "mềm mại hơn", "đổi xưng hô", "dịch sang tiếng Anh"...) — HÃY THỰC HIỆN ĐÚNG YÊU CẦU ĐÓ (ví dụ "viet dai hon xiu" -> mở rộng thêm 1-2 câu chi tiết, tự nhiên, giàu động lực bám sát ý gốc) và XÓA SẠCH phần ghi chú lệnh đó khỏi kết quả cuối cùng!
+- Sửa toàn bộ lỗi chính tả, ngữ pháp, dấu câu và chuẩn hóa xưng hô đúng thành "${honorific}".
+- Văn phong chuyên nghiệp, ấm áp, tích cực, tự nhiên chuẩn Axcela (không bịa điểm số không có).
 - Chỉ trả về ĐÚNG đoạn văn bản hoàn chỉnh bằng Tiếng Việt (không giải thích thêm, không dấu ngoặc kép, không markdown).
 
 Nội dung đầu vào:
 ${text}`;
 
-      const response = await generateContentWithFallback(ai, {
-        model: 'gemini-3.8-flash',
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        config: {
-          temperature: 0.4,
-        },
-      });
+      // Đua song song 2 model nhẹ nhất (3.1-flash-lite tắt thinking + 3.5-flash-lite LOW) -> model nào về trước lấy ngay!
+      const apiKey = process.env.GEMINI_API_KEY?.trim() || '';
+      const callFastRest = async (
+        model: string,
+        thinkingConfig: Record<string, any>,
+        signal: AbortSignal
+      ): Promise<string> => {
+        const r = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal,
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                temperature: 0.35,
+                maxOutputTokens: 512,
+                thinkingConfig,
+              },
+            }),
+          }
+        );
+        if (!r.ok) {
+          const errBody = await r.text().catch(() => '');
+          throw new Error(`${model} HTTP ${r.status}: ${errBody.slice(0, 120)}`);
+        }
+        const json = await r.json();
+        const out = String(json?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+        if (!out) throw new Error(`${model} returned empty text`);
+        return out;
+      };
 
-      const refined = (response.text || '').trim().replace(/^["']|["']$/g, '');
+      const raceCtrl = new AbortController();
+      const raceTimer = setTimeout(() => raceCtrl.abort(), 22000);
+      let rawRefined = '';
+      try {
+        rawRefined = await Promise.any([
+          callFastRest('gemini-3.1-flash-lite', { thinkingBudget: 0 }, raceCtrl.signal),
+          callFastRest('gemini-3.5-flash-lite', { thinkingLevel: 'LOW' }, raceCtrl.signal),
+        ]);
+      } finally {
+        clearTimeout(raceTimer);
+        raceCtrl.abort();
+      }
+
+      const refined = rawRefined.trim().replace(/^["']|["']$/g, '');
       res.json({ success: true, text: refined || text });
     } catch (err) {
       res.status(500).json({
@@ -1935,15 +2021,507 @@ Chỉ trả về JSON hợp lệ đúng cấu trúc:
     }
   });
 
+  // ==========================================
+  // 4-WEEK FOLLOW-UP 1-CLICK FEEDBACK (EMAIL -> SERVER -> LARK -> DASHBOARD)
+  // ==========================================
+  const followUpResponsesFile = path.join(process.cwd(), 'src', 'data', 'followupResponses.json');
+
+  interface FollowUpClickRecord {
+    id: string;
+    studentId: string;
+    studentName: string;
+    email: string;
+    checkpoint: string;
+    criterion: string;
+    previousRating: number;
+    previousDate: string;
+    newRating: number;
+    newLabel: string;
+    status: 'improved' | 'still_needs_attention';
+    comment: string;
+    clickedAt: string;
+  }
+
+  const readFollowUpResponses = (): FollowUpClickRecord[] => {
+    try {
+      if (fs.existsSync(followUpResponsesFile)) {
+        const parsed = JSON.parse(fs.readFileSync(followUpResponsesFile, 'utf-8'));
+        return Array.isArray(parsed) ? parsed : [];
+      }
+    } catch {}
+    return [];
+  };
+
+  const writeFollowUpResponses = (list: FollowUpClickRecord[]) => {
+    try {
+      fs.mkdirSync(path.dirname(followUpResponsesFile), { recursive: true });
+      fs.writeFileSync(followUpResponsesFile, JSON.stringify(list, null, 2), 'utf-8');
+    } catch (e) {
+      console.error('Failed to write followupResponses.json:', e);
+    }
+  };
+
+  const notifyFollowUpToLark = async (rec: FollowUpClickRecord, isCommentUpdate = false) => {
+    const webhookUrl = readSavedLarkWebhook();
+    if (!webhookUrl) return;
+    const isAlert = rec.newRating <= 2;
+    const prevLabel = rec.previousRating === 1 ? 'Chưa hài lòng (1/4)' : 'Bình thường (2/4)';
+    const title = isCommentUpdate
+      ? `💬 [FOLLOW-UP GÓP Ý THÊM] ${rec.studentName} (${rec.criterion})`
+      : isAlert
+        ? `🚨 [FOLLOW-UP CẦN XỬ LÝ] ${rec.studentName} chọn "${rec.newLabel}"`
+        : `✅ [FOLLOW-UP 4 TUẦN] ${rec.studentName} phản hồi "${rec.newLabel}"`;
+
+    const card = {
+      config: { wide_screen_mode: true },
+      header: {
+        title: { tag: 'plain_text', content: title },
+        template: isAlert ? 'red' : 'green',
+      },
+      elements: [
+        {
+          tag: 'div',
+          text: {
+            tag: 'lark_md',
+            content:
+              `**🎓 Học viên:** ${rec.studentName}${rec.studentId ? ` (\`${rec.studentId}\`)` : ''}\n` +
+              `**📌 Tiêu chí:** ${rec.criterion} (${rec.checkpoint}${rec.previousDate ? ` · Góp ý ngày ${rec.previousDate}` : ''})\n` +
+              `**📊 Thay đổi cảm nhận:** ${prevLabel} → **${rec.newLabel}**\n` +
+              (rec.comment ? `**💬 Ghi chú thêm từ học viên:** _"${rec.comment}"_\n` : '') +
+              `**⏰ Ghi nhận lúc:** ${new Date(rec.clickedAt).toLocaleString('vi-VN')}`,
+          },
+        },
+      ],
+    };
+
+    try {
+      await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ msg_type: 'interactive', card }),
+      });
+    } catch (e) {
+      console.warn('Follow-up Lark notify failed:', e);
+    }
+  };
+
+  const escapeHtmlSimple = (s: string) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  // Học viên bấm 1-Click trực tiếp từ Email Follow-up 4 tuần -> Lưu vào hệ thống + Báo Lark ngay + Hiện trang cảm ơn
+  app.get('/api/survey/followup-click', async (req, res) => {
+    const q = req.query || {};
+    const studentId = String(q.sid || '').trim();
+    const studentName = String(q.name || 'Học viên').trim();
+    const email = String(q.email || '').trim();
+    const checkpoint = String(q.cp || 'CP1').trim();
+    const criterion = String(q.criterion || 'Trải nghiệm khóa học').trim();
+    const previousRating = Number(q.prev) === 1 ? 1 : 2;
+    const previousDate = String(q.prevDate || '').trim();
+    const choiceNum = Number(q.choice);
+    const newRating = choiceNum === 4 ? 4 : choiceNum === 3 ? 3 : 1;
+    const newLabel =
+      newRating === 4
+        ? '😍 Rất hài lòng'
+        : newRating === 3
+          ? '😊 Hài lòng'
+          : '⚠️ Vẫn cần cải thiện';
+
+    const record: FollowUpClickRecord = {
+      id: `FU_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      studentId,
+      studentName,
+      email,
+      checkpoint,
+      criterion,
+      previousRating,
+      previousDate,
+      newRating,
+      newLabel,
+      status: newRating >= 3 ? 'improved' : 'still_needs_attention',
+      comment: '',
+      clickedAt: new Date().toISOString(),
+    };
+
+    const existing = readFollowUpResponses();
+    writeFollowUpResponses([record, ...existing].slice(0, 500));
+    void notifyFollowUpToLark(record, false);
+
+    const badgeBg = newRating === 4 ? '#00764B' : newRating === 3 ? '#0284c7' : '#dc2626';
+    const html = `<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Axcela QA · Cảm ơn phản hồi của bạn</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f1f5f9; margin: 0; padding: 24px 16px; color: #0f172a; }
+    .card { max-width: 520px; margin: 24px auto; background: #fff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 12px 32px rgba(15,23,42,0.08); overflow: hidden; }
+    .head { background: #182D4D; color: #fff; padding: 22px 24px; }
+    .kicker { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #34d399; font-weight: 700; }
+    .body { padding: 24px; line-height: 1.6; font-size: 14px; }
+    .pill { display: inline-block; background: ${badgeBg}; color: #fff; font-weight: 700; padding: 5px 14px; border-radius: 999px; font-size: 13px; margin: 6px 0 12px; }
+    textarea { width: 100%; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-family: inherit; resize: vertical; }
+    button { margin-top: 10px; background: #00764B; color: #fff; border: 0; border-radius: 9px; padding: 10px 18px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    button:hover { background: #005c3a; }
+    .ok { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-weight: 600; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <div class="kicker">Axcela Quality Assurance (QA)</div>
+      <h2 style="margin: 6px 0 0; font-size: 19px;">Cảm ơn ${escapeHtmlSimple(studentName)} đã phản hồi!</h2>
+    </div>
+    <div class="body">
+      <p style="margin-top: 0;">Hệ thống Axcela QA đã ghi nhận ngay đánh giá của mình cho tiêu chí <strong>${escapeHtmlSimple(criterion)}</strong>:</p>
+      <div class="pill">${escapeHtmlSimple(newLabel)}</div>
+      <p style="color: #475569; font-size: 13px; margin-top: 4px;">
+        ${
+          newRating >= 3
+            ? 'Axcela rất vui vì trải nghiệm của mình đã cải thiện tích cực hơn! Đội ngũ sẽ tiếp tục duy trì chất lượng tốt nhất cho các buổi học tiếp theo.'
+            : 'Axcela QA đã nhận được tín hiệu ưu tiên và sẽ liên hệ hỗ trợ xử lý ngay cho mình trong thời gian sớm nhất.'
+        }
+      </p>
+      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+        <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px;">💬 Bạn có muốn nhắn thêm 1 câu cho đội ngũ QA không? (Không bắt buộc)</label>
+        <textarea id="note" rows="3" placeholder="Ví dụ: Giáo viên đã sửa phát âm kỹ hơn rất nhiều / Mình mong muốn thêm bài tập nói..."></textarea>
+        <button type="button" onclick="sendNote()">Gửi thêm góp ý</button>
+        <div id="ok" class="ok">✅ Đã gửi góp ý bổ sung đến đội ngũ Axcela QA. Cảm ơn bạn rất nhiều!</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    async function sendNote() {
+      const comment = document.getElementById('note').value.trim();
+      if (!comment) return;
+      await fetch('/api/survey/followup-comment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: ${JSON.stringify(record.id)}, comment })
+      });
+      document.getElementById('ok').style.display = 'block';
+    }
+  </script>
+</body>
+</html>`;
+
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.send(html);
+  });
+
+  app.post('/api/survey/followup-comment', async (req, res) => {
+    const { id = '', comment = '' } = req.body || {};
+    const list = readFollowUpResponses();
+    const idx = list.findIndex((r) => r.id === id);
+    if (idx === -1) {
+      res.status(404).json({ success: false, error: 'Không tìm thấy bản ghi phản hồi.' });
+      return;
+    }
+    list[idx] = { ...list[idx], comment: String(comment).trim() };
+    writeFollowUpResponses(list);
+    void notifyFollowUpToLark(list[idx], true);
+    res.json({ success: true, record: list[idx] });
+  });
+
+  app.get('/api/survey/followup-responses', (_req, res) => {
+    res.json({ success: true, data: readFollowUpResponses() });
+  });
+
+  app.post('/api/survey/send-followup-email', async (req, res) => {
+    try {
+      const { to, subject, htmlBody, textBody } = req.body || {};
+      if (!to || !subject || !htmlBody) {
+        res.status(400).json({ success: false, error: 'Thiếu thông tin người nhận hoặc nội dung email.' });
+        return;
+      }
+      const nodemailer = (await import('nodemailer')).default;
+      const transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+          user: process.env.SMTP_USER || 'axcelavietnam2022@gmail.com',
+          pass: (process.env.SMTP_PASS || 'qtifmjypkkurreft').replace(/\s+/g, ''),
+        },
+      });
+      const info = await transporter.sendMail({
+        from: '"Axcela Quality Assurance (QA)" <axcelavietnam2022@gmail.com>',
+        to: String(to).trim(),
+        subject: String(subject),
+        text: String(textBody || ''),
+        html: String(htmlBody),
+      });
+      res.json({ success: true, messageId: info.messageId, accepted: info.accepted });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err?.message || String(err) });
+    }
+  });
+
+  // ==========================================
+  // FLEXIQUIZ PERSISTENT CACHE + INCREMENTAL AUTO-SYNC
+  // ==========================================
+  const flexiQuizCacheFile = path.join(process.cwd(), 'src', 'data', 'flexiquizCache.json');
+
+  interface FlexiQuizDiskCache {
+    lastSyncedAt: string | null;
+    totalMatchedInInbox: number;
+    seenUids: string[];
+    rawEmails: any[];
+    results: any[];
+    emailLogs: any[];
+  }
+
+  const readFlexiQuizCache = (): FlexiQuizDiskCache => {
+    try {
+      if (fs.existsSync(flexiQuizCacheFile)) {
+        const parsed = JSON.parse(fs.readFileSync(flexiQuizCacheFile, 'utf-8'));
+        return {
+          lastSyncedAt: parsed.lastSyncedAt || null,
+          totalMatchedInInbox: Number(parsed.totalMatchedInInbox) || 0,
+          seenUids: Array.isArray(parsed.seenUids) ? parsed.seenUids.map(String) : [],
+          rawEmails: Array.isArray(parsed.rawEmails) ? parsed.rawEmails : [],
+          results: Array.isArray(parsed.results) ? parsed.results : [],
+          emailLogs: Array.isArray(parsed.emailLogs) ? parsed.emailLogs : [],
+        };
+      }
+    } catch {}
+    return {
+      lastSyncedAt: null,
+      totalMatchedInInbox: 0,
+      seenUids: [],
+      rawEmails: [],
+      results: [],
+      emailLogs: [],
+    };
+  };
+
+  const writeFlexiQuizCache = (cache: FlexiQuizDiskCache) => {
+    try {
+      fs.mkdirSync(path.dirname(flexiQuizCacheFile), { recursive: true });
+      fs.writeFileSync(flexiQuizCacheFile, JSON.stringify(cache, null, 2), 'utf-8');
+    } catch (e) {
+      console.error('Failed to write flexiquizCache.json:', e);
+    }
+  };
+
+  let isFlexiQuizSyncRunning = false;
+
+  const runFlexiQuizImapSync = async (opts: {
+    email?: string;
+    appPassword?: string;
+    limit?: number;
+    forceFull?: boolean;
+  }) => {
+    const email = (opts.email || 'axcelavietnam2022@gmail.com').trim();
+    const effectivePassword = String(opts.appPassword || 'qtif mjyp kkur reft').trim();
+    const maxEmails = Math.min(250, Math.max(20, Number(opts.limit) || 100));
+    const forceFull = Boolean(opts.forceFull);
+
+    const cache = readFlexiQuizCache();
+    const seenSet = forceFull ? new Set<string>() : new Set<string>(cache.seenUids);
+
+    const { ImapFlow } = await import('imapflow');
+    const { simpleParser } = await import('mailparser');
+    const { PDFParse } = await import('pdf-parse');
+
+    const cleanPass = effectivePassword.replace(/\s+/g, '').trim();
+    const client = new ImapFlow({
+      host: 'imap.gmail.com',
+      port: 993,
+      secure: true,
+      auth: { user: email, pass: cleanPass },
+      logger: false,
+    });
+
+    await client.connect();
+
+    const lock = await client.getMailboxLock('INBOX');
+    const newEmails: any[] = [];
+    let totalMatchedInInbox = 0;
+
+    const stripHtml = (html: string): string =>
+      html
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/(p|div|tr|li|h[1-6])>/gi, '\n')
+        .replace(/<\/(td|th)>/gi, ' | ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&')
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&quot;/gi, '"')
+        .replace(/[ \t]+/g, ' ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+
+    try {
+      const searchCriteria = {
+        or: [
+          { from: 'flexiquiz' },
+          { subject: 'flexiquiz' },
+          { subject: 'quiz' },
+          { subject: 'reading' },
+          { subject: 'listening' },
+          { subject: 'writing' },
+          { body: 'flexiquiz' },
+        ],
+      };
+
+      let uids = await client.search(searchCriteria, { uid: true });
+      if (!uids || uids.length === 0) {
+        const fallbackUids = await client.search(
+          { or: [{ subject: 'quiz' }, { subject: 'result' }, { subject: 'test' }] },
+          { uid: true }
+        );
+        if (fallbackUids && fallbackUids.length > 0) {
+          uids = fallbackUids;
+        }
+      }
+      totalMatchedInInbox = (uids || []).length;
+      const latestUids = (uids || []).slice(-maxEmails).reverse();
+      // Chỉ tải các email MỚI chưa từng quét (tiết kiệm 95% thời gian & không mất data cũ)
+      const uidsToDownload = latestUids.filter((u) => !seenSet.has(String(u)));
+
+      for (const uid of uidsToDownload) {
+        const message = await client.download(String(uid), undefined, { uid: true });
+        if (!message?.content) continue;
+
+        const parsed = await simpleParser(message.content);
+        const htmlPlain = parsed.html ? stripHtml(String(parsed.html)) : '';
+        const combinedText = ((parsed.text || '') + '\n' + htmlPlain).trim();
+        let pdfExtractedText = '';
+
+        if (parsed.attachments && parsed.attachments.length > 0) {
+          for (const att of parsed.attachments) {
+            if (
+              att.contentType === 'application/pdf' ||
+              att.filename?.toLowerCase().endsWith('.pdf')
+            ) {
+              try {
+                const parser = new PDFParse({ data: att.content });
+                const pResult = await parser.getText();
+                await parser.destroy();
+                const pText = typeof pResult === 'string' ? pResult : pResult?.text || '';
+                pdfExtractedText += '\n--- ATTACHMENT PDF: ' + att.filename + ' ---\n' + pText;
+              } catch (pdfErr) {
+                console.error('Error parsing attached PDF:', pdfErr);
+              }
+            }
+          }
+        }
+
+        const item = {
+          uid: String(uid),
+          subject: parsed.subject || '',
+          from: parsed.from?.text || '',
+          date: parsed.date ? parsed.date.toISOString() : new Date().toISOString(),
+          bodyText: combinedText,
+          pdfText: pdfExtractedText,
+        };
+        newEmails.push(item);
+        seenSet.add(String(uid));
+      }
+    } finally {
+      lock.release();
+    }
+
+    await client.logout();
+
+    // Hợp nhất email mới với kho đã lưu (không bao giờ mất data cũ)
+    const mergedRawMap = new Map<string, any>();
+    for (const em of newEmails) mergedRawMap.set(String(em.uid), em);
+    if (!forceFull) {
+      for (const em of cache.rawEmails) {
+        if (!mergedRawMap.has(String(em.uid))) mergedRawMap.set(String(em.uid), em);
+      }
+    }
+    const allRawEmails = Array.from(mergedRawMap.values()).sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+    );
+
+    const updatedCache: FlexiQuizDiskCache = {
+      ...cache,
+      lastSyncedAt: new Date().toISOString(),
+      totalMatchedInInbox,
+      seenUids: Array.from(seenSet),
+      rawEmails: allRawEmails.slice(0, 300),
+    };
+    writeFlexiQuizCache(updatedCache);
+
+    return {
+      newCount: newEmails.length,
+      newEmails,
+      allEmails: updatedCache.rawEmails,
+      totalMatchedInInbox,
+      lastSyncedAt: updatedCache.lastSyncedAt,
+    };
+  };
+
+  // Tự động quét nền mỗi 5 phút để có email mới là cập nhật sẵn vào cache trên server
+  setTimeout(() => {
+    const bgTick = async () => {
+      if (isFlexiQuizSyncRunning) return;
+      isFlexiQuizSyncRunning = true;
+      try {
+        const out = await runFlexiQuizImapSync({ limit: 100, forceFull: false });
+        if (out.newCount > 0) {
+          console.log(`[FlexiQuiz Auto-Sync] Đã tự động tải thêm ${out.newCount} email mới (tổng lưu ${out.allEmails.length}).`);
+        }
+      } catch (e) {
+        console.warn('[FlexiQuiz Auto-Sync] Background poll skipped:', e instanceof Error ? e.message : e);
+      } finally {
+        isFlexiQuizSyncRunning = false;
+      }
+    };
+    void bgTick();
+    setInterval(() => void bgTick(), 5 * 60 * 1000);
+  }, 12_000);
+
+  // Trả về ngay toàn bộ dữ liệu FlexiQuiz đã lưu trên server (không cần quét lại)
+  app.get('/api/flexiquiz/cached', (_req, res) => {
+    const cache = readFlexiQuizCache();
+    res.json({
+      success: true,
+      lastSyncedAt: cache.lastSyncedAt,
+      totalMatchedInInbox: cache.totalMatchedInInbox,
+      seenCount: cache.seenUids.length,
+      rawEmails: cache.rawEmails,
+      results: cache.results,
+      emailLogs: cache.emailLogs,
+    });
+  });
+
+  // Lưu trạng thái kết quả đã parse & chấm Writing AI xuống đĩa để không bao giờ mất data
+  app.post('/api/flexiquiz/save-state', (req, res) => {
+    try {
+      const { results, emailLogs } = req.body || {};
+      const cache = readFlexiQuizCache();
+      const next: FlexiQuizDiskCache = {
+        ...cache,
+        results: Array.isArray(results) ? results : cache.results,
+        emailLogs: Array.isArray(emailLogs) ? emailLogs : cache.emailLogs,
+      };
+      writeFlexiQuizCache(next);
+      res.json({ success: true, savedResults: next.results.length, savedLogs: next.emailLogs.length });
+    } catch (err: any) {
+      res.status(500).json({ success: false, message: err?.message || String(err) });
+    }
+  });
+
   app.post('/api/flexiquiz/sync-emails', async (req, res) => {
     const {
       email = 'axcelavietnam2022@gmail.com',
       password,
       appPassword,
       limit = 100,
+      forceFull = false,
     } = req.body || {};
     const effectivePassword = String(appPassword || password || 'qtif mjyp kkur reft').trim();
-    const maxEmails = Math.min(250, Math.max(20, Number(limit) || 100));
     if (!effectivePassword) {
       res.status(400).json({
         success: false,
@@ -1952,117 +2530,37 @@ Chỉ trả về JSON hợp lệ đúng cấu trúc:
       return;
     }
 
-    try {
-      const { ImapFlow } = await import('imapflow');
-      const { simpleParser } = await import('mailparser');
-      const { PDFParse } = await import('pdf-parse');
-
-      const cleanPass = effectivePassword.replace(/\s+/g, '').trim();
-      const client = new ImapFlow({
-        host: 'imap.gmail.com',
-        port: 993,
-        secure: true,
-        auth: { user: (email || 'axcelavietnam2022@gmail.com').trim(), pass: cleanPass },
-        logger: false,
-      });
-
-      await client.connect();
-
-      const lock = await client.getMailboxLock('INBOX');
-      const results: any[] = [];
-      let totalMatchedInInbox = 0;
-
-      const stripHtml = (html: string): string =>
-        html
-          .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-          .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-          .replace(/<br\s*\/?>/gi, '\n')
-          .replace(/<\/(p|div|tr|li|h[1-6])>/gi, '\n')
-          .replace(/<\/(td|th)>/gi, ' | ')
-          .replace(/<[^>]+>/g, ' ')
-          .replace(/&nbsp;/gi, ' ')
-          .replace(/&amp;/gi, '&')
-          .replace(/&lt;/gi, '<')
-          .replace(/&gt;/gi, '>')
-          .replace(/&quot;/gi, '"')
-          .replace(/[ \t]+/g, ' ')
-          .replace(/\n{3,}/g, '\n\n')
-          .trim();
-
-      try {
-        const searchCriteria = {
-          or: [
-            { from: 'flexiquiz' },
-            { subject: 'flexiquiz' },
-            { subject: 'quiz' },
-            { subject: 'reading' },
-            { subject: 'listening' },
-            { subject: 'writing' },
-            { body: 'flexiquiz' },
-          ],
-        };
-
-        let uids = await client.search(searchCriteria, { uid: true });
-        if (!uids || uids.length === 0) {
-          const fallbackUids = await client.search(
-            { or: [{ subject: 'quiz' }, { subject: 'result' }, { subject: 'test' }] },
-            { uid: true }
-          );
-          if (fallbackUids && fallbackUids.length > 0) {
-            uids = fallbackUids;
-          }
-        }
-        totalMatchedInInbox = (uids || []).length;
-        const latestUids = (uids || []).slice(-maxEmails).reverse();
-
-        for (const uid of latestUids) {
-          const message = await client.download(String(uid), undefined, { uid: true });
-          if (!message?.content) continue;
-
-          const parsed = await simpleParser(message.content);
-          const htmlPlain = parsed.html ? stripHtml(String(parsed.html)) : '';
-          const combinedText = ((parsed.text || '') + '\n' + htmlPlain).trim();
-          let pdfExtractedText = '';
-
-          if (parsed.attachments && parsed.attachments.length > 0) {
-            for (const att of parsed.attachments) {
-              if (
-                att.contentType === 'application/pdf' ||
-                att.filename?.toLowerCase().endsWith('.pdf')
-              ) {
-                try {
-                  const parser = new PDFParse({ data: att.content });
-                  const pResult = await parser.getText();
-                  await parser.destroy();
-                  const pText = typeof pResult === 'string' ? pResult : pResult?.text || '';
-                  pdfExtractedText += '\n--- ATTACHMENT PDF: ' + att.filename + ' ---\n' + pText;
-                } catch (pdfErr) {
-                  console.error('Error parsing attached PDF:', pdfErr);
-                }
-              }
-            }
-          }
-
-          results.push({
-            uid: String(uid),
-            subject: parsed.subject || '',
-            from: parsed.from?.text || '',
-            date: parsed.date ? parsed.date.toISOString() : new Date().toISOString(),
-            bodyText: combinedText,
-            pdfText: pdfExtractedText,
-          });
-        }
-      } finally {
-        lock.release();
-      }
-
-      await client.logout();
+    if (isFlexiQuizSyncRunning) {
+      const cache = readFlexiQuizCache();
       res.json({
         success: true,
-        count: results.length,
-        totalMatchedInInbox,
-        limit: maxEmails,
-        data: results,
+        alreadyRunning: true,
+        newCount: 0,
+        count: cache.rawEmails.length,
+        totalMatchedInInbox: cache.totalMatchedInInbox,
+        lastSyncedAt: cache.lastSyncedAt,
+        newEmails: [],
+        data: cache.rawEmails,
+      });
+      return;
+    }
+
+    isFlexiQuizSyncRunning = true;
+    try {
+      const out = await runFlexiQuizImapSync({
+        email,
+        appPassword: effectivePassword,
+        limit,
+        forceFull: Boolean(forceFull),
+      });
+      res.json({
+        success: true,
+        newCount: out.newCount,
+        count: out.allEmails.length,
+        totalMatchedInInbox: out.totalMatchedInInbox,
+        lastSyncedAt: out.lastSyncedAt,
+        newEmails: out.newEmails,
+        data: out.allEmails,
       });
     } catch (err: any) {
       console.error('IMAP sync error:', err);
@@ -2076,6 +2574,8 @@ Chỉ trả về JSON hợp lệ đúng cấu trúc:
           'Google đã từ chối mật khẩu thông thường vì tài khoản có bật bảo mật 2 lớp (2FA). Bạn cần tạo "Mật khẩu ứng dụng" (App Password gồm 16 chữ cái) tại: https://myaccount.google.com/apppasswords rồi nhập vào để kết nối an toàn.';
       }
       res.json({ success: false, message: errorMsg, isAuthFail });
+    } finally {
+      isFlexiQuizSyncRunning = false;
     }
   });
 
@@ -2137,6 +2637,7 @@ Chỉ trả về JSON hợp lệ đúng cấu trúc:
       const {
         studentName = 'Học viên',
         targetLevel = 'B1',
+        writingPrompt = '',
         writingSubmission = '',
       } = req.body || {};
 
@@ -2174,35 +2675,39 @@ Chỉ trả về JSON hợp lệ đúng cấu trúc:
 
       const prompt = `
 Bạn là chuyên gia giám khảo khảo thí tiếng Anh Cambridge (Cambridge English Writing Examiner) của Axcela Vietnam.
-Hãy đọc kỹ nội dung từ email/bài thi FlexiQuiz dưới đây, tách lấy ĐÚNG ĐOẠN HỌC VIÊN VIẾT (loại bỏ tiêu đề/đề bài/metadata FlexiQuiz nếu bị lẫn vào), và chấm điểm chi tiết theo đúng chuẩn Cambridge Assessment English:
+Hãy ĐỐI CHIẾU TRỰC TIẾP ĐỀ BÀI (CÂU HỎI) VỚI BÀI LÀM CỦA HỌC VIÊN dưới đây để chấm điểm thật khách quan và chuẩn xác theo đúng chuẩn Cambridge Assessment English:
 
 - Họ tên học viên: ${studentName}
-- Cấp độ mục tiêu: Cambridge ${targetLevel} (${targetLevel === 'A2' ? 'A2 Key - KET, Thang điểm tối đa: 30' : targetLevel === 'B2' ? 'B2 First - FCE, Thang điểm tối đa: 40' : 'B1 Preliminary - PET, Thang điểm tối đa: 40'})
-- Văn bản bóc tách từ bài thi Writing:
+- Cấp độ mục tiêu: Cambridge ${targetLevel} (${targetLevel === 'A2' ? 'A2 Key - KET, Thang điểm tối đa: 30, độ dài chuẩn ~25-35 từ/part' : targetLevel === 'B2' ? 'B2 First - FCE, Thang điểm tối đa: 40, độ dài chuẩn ~140-190 từ/part' : 'B1 Preliminary - PET, Thang điểm tối đa: 40, độ dài chuẩn ~100 từ/part'})
+${
+  writingPrompt
+    ? `- ĐỀ BÀI / CÂU HỎI GỐC TRÊN FLEXIQUIZ:\n"""\n${writingPrompt}\n"""\n`
+    : ''
+}- ĐOẠN BÀI VIẾT CỦA HỌC VIÊN:
 """
 ${writingSubmission}
 """
 
-Tiêu chí chấm điểm Cambridge (4 tiêu chí chuẩn, mỗi tiêu chí chấm trên thang 0-5):
-1. Content (Nội dung truyền tải, độ đầy đủ ý & bám sát yêu cầu đề bài)
-2. Communicative Achievement (Văn phong, độ tự nhiên, đúng mục đích giao tiếp & thể loại)
-3. Organisation (Bố cục, phân đoạn, dùng từ nối & liên kết mạch lạc)
-4. Language (Độ chuẩn xác ngữ pháp, thì động từ, chính tả & độ phong phú từ vựng)
+QUY TẮC CHẤM ĐIỂM BẮT BUỘC (ĐỐI CHIẾU CÂU HỎI <-> CÂU TRẢ LỜI):
+1. Content (0-5): Học viên có trả lời ĐÚNG TRỌNG TÂM đề bài không? Đã đề cập đủ các ý bắt buộc trong đề chưa (VD: Part 1 đủ cả 3 mục Notes 1, 2 và ý riêng 3; Part 2 trả lời đủ các câu hỏi phụ trong đề)? Có bị lạc đề hay sót ý nào không?
+2. Communicative Achievement (0-5): Đúng thể loại đề yêu cầu chưa (Essay / Email thân mật / Report trang trọng / Review...)? Văn phong có phù hợp với đối tượng người đọc đề yêu cầu không?
+3. Organisation (0-5): Bố cục, phân đoạn, từ nối mạch lạc, độ dài có đạt ngưỡng chuẩn ${targetLevel} không? (Nếu đề Part 2 chỉ yêu cầu chọn 1 câu nhưng học viên viết nhiều câu, hãy ghi nhận rõ và chấm công bằng theo chất lượng các phần đã hoàn thành tốt nhất).
+4. Language (0-5): Độ chuẩn xác ngữ pháp, thì động từ, chính tả, collocation và độ phong phú từ vựng so với chuẩn ${targetLevel}.
 
-Yêu cầu xuất kết quả theo định dạng JSON (viết giải thích bằng tiếng Việt rõ ràng, dễ hiểu, có dẫn chứng tiếng Anh nguyên văn từ bài của học viên):
+Yêu cầu xuất kết quả theo định dạng JSON (giải thích tiếng Việt rõ ràng, có dẫn chứng tiếng Anh nguyên văn từ bài học viên):
 - rawScore: Điểm thô thực tế (từ 0 đến ${maxScore}).
 - maxScore: ${maxScore}
 - wordCount: Tổng số từ thực tế học viên đã viết.
-- cleanedStudentEssay: Nguyên văn đoạn bài viết của học viên (giữ nguyên lỗi của học viên để đối chiếu, chỉ bỏ phần header/metadata/đề bài nếu bị lẫn).
-- levelJustification: Giải thích 2-3 câu THẬT CỤ THỂ "Tại sao bài viết này đạt mức điểm / CEFR level đó?" (chỉ rõ điểm mạnh kéo điểm lên và hạn chế cụ thể nào khiến chưa lên được bậc cao hơn).
+- cleanedStudentEssay: Nguyên văn đoạn bài viết của học viên (giữ nguyên lỗi gốc để đối chiếu, giữ rõ các nhãn [Part 1], [Part 2] nếu có).
+- levelJustification: Giải thích 2-3 câu THẬT CỤ THỂ "Tại sao bài viết này đạt mức điểm / CEFR level đó?" (nêu rõ mức độ bám sát đề bài/câu hỏi, điểm mạnh kéo điểm lên và hạn chế cụ thể nào khiến chưa lên được bậc cao hơn).
 - criteriaBreakdown: Mảng đúng 4 phần tử tương ứng 4 tiêu chí ["Content", "Communicative Achievement", "Organisation", "Language"], mỗi phần tử gồm:
   + criterion: tên tiêu chí
   + score: điểm từ 0 đến 5 (có thể dùng số thập phân như 3.5)
   + maxScore: 5
-  + reason: 1-2 câu giải thích cụ thể vì sao chấm mức điểm này (kèm dẫn chứng ngắn từ bài viết).
+  + reason: 1-2 câu giải thích cụ thể vì sao chấm mức điểm này (chỉ rõ đối chiếu với yêu cầu đề bài & dẫn chứng từ bài viết).
 - annotatedQuotes: Mảng từ 3 đến 6 mục trích dẫn NGUYÊN VĂN các câu/cụm từ trong bài của học viên để chỉ rõ CHẤM CHỖ NÀO:
   + quote: trích nguyên văn câu/cụm từ học viên đã viết
-  + type: "strength" (chỗ viết tốt, được cộng điểm) hoặc "error" (chỗ mắc lỗi ngữ pháp/từ vựng/diễn đạt, bị trừ điểm)
+  + type: "strength" (chỗ viết tốt, được cộng điểm) hoặc "error" (chỗ mắc lỗi ngữ pháp/từ vựng/lạc đề, bị trừ điểm)
   + criterion: thuộc tiêu chí nào ("Content" | "Communicative Achievement" | "Organisation" | "Language")
   + explanation: giải thích ngắn gọn vì sao tốt hoặc vì sao bị trừ điểm
   + suggestion: (nếu type="error") gợi ý cách viết lại chuẩn/tự nhiên hơn ở level ${targetLevel} (nếu type="strength" thì để chuỗi rỗng "").
@@ -2211,14 +2716,17 @@ Yêu cầu xuất kết quả theo định dạng JSON (viết giải thích b�
 - detailedFeedback: Nhận xét tổng kết học thuật 2-3 câu theo chuẩn Cambridge.
 `.trim();
 
-      const response = await generateContentWithFallback(ai, {
-        model: 'gemini-3.8-flash',
-        contents: prompt,
-        config: {
-          systemInstruction:
-            'You are a strict, transparent Cambridge English Writing Examiner. Always cite exact quotes from the learner essay to justify the score and CEFR level. Respond in valid JSON.',
-          responseMimeType: 'application/json',
-          responseSchema: {
+      const response = await generateContentWithFallback(
+        ai,
+        {
+          model: 'gemini-3.5-flash-lite',
+          contents: prompt,
+          config: {
+            systemInstruction:
+              'You are a strict, transparent Cambridge English Writing Examiner. Always compare the exact exam prompt against the learner essay and cite exact quotes to justify the score and CEFR level. Respond in valid JSON.',
+            responseMimeType: 'application/json',
+            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            responseSchema: {
             type: Type.OBJECT,
             properties: {
               rawScore: { type: Type.NUMBER, description: `Score between 0 and ${maxScore}` },
@@ -2271,7 +2779,9 @@ Yêu cầu xuất kết quả theo định dạng JSON (viết giải thích b�
             ],
           },
         },
-      });
+        },
+        25000
+      );
 
       const parsed = JSON.parse((response.text || '{}').trim());
       res.json({ success: true, data: parsed });
